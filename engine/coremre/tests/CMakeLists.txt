@@ -18,6 +18,16 @@ endif()
 add_library(vxpgdx_test_runtime STATIC
     "${CORE_DIR}/src/graphics/VxpColorGrade.cpp"
     "${CORE_DIR}/src/graphics/VxpRender2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpAnim2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpPalette2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpPosterize2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpBlend2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpDitherPattern.cpp"
+    "${CORE_DIR}/src/graphics/VxpToneMap2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpOutline2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpReplace2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpSubpix2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpSurface2D.cpp"
     "${CORE_DIR}/src/graphics/VxpSpriteFx.cpp"
     "${CORE_DIR}/src/graphics/VxpSoft3D.cpp"
     "${CORE_DIR}/src/graphics/VxpActorSprite2D.cpp"
@@ -39,6 +49,189 @@ add_library(vxpgdx_test_runtime STATIC
 )
 target_include_directories(vxpgdx_test_runtime PUBLIC "${CORE_DIR}/include")
 target_compile_features(vxpgdx_test_runtime PUBLIC cxx_std_17)
+
+# Indexed-colour pixel-art layer. The C file is the compile gate that keeps the
+# header usable from the default C game template.
+add_executable(vxpe_palette2d_regression vxpe_palette2d_regression.cpp)
+target_link_libraries(vxpe_palette2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_palette2d_runtime COMMAND vxpe_palette2d_regression)
+add_executable(vxpe_palette2d_c_api vxpe_palette2d_c_api.c)
+set_target_properties(vxpe_palette2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_palette2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_palette2d_c_api COMMAND vxpe_palette2d_c_api)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_palette2d_regression PRIVATE -Wall -Wextra)
+endif()
+
+# The screen-space Bayer lattice: the blitter, the overlay fade and the gradient
+# must threshold against one matrix, or overlapping dithered layers beat into
+# noise. Cell-by-cell rather than by counter, because a counter passes on a
+# pattern that is visibly wrong.
+add_executable(vxpe_dither2d_regression vxpe_dither2d_regression.cpp)
+target_link_libraries(vxpe_dither2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_dither2d_runtime COMMAND vxpe_dither2d_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_dither2d_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_dither2d_c_api vxpe_dither2d_c_api.c)
+set_target_properties(vxpe_dither2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_dither2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_dither2d_c_api COMMAND vxpe_dither2d_c_api)
+
+# Pixelorama's layer blend modes as integer RGB565 math. The gate grades every
+# separable mode against the shader's float formula for every pair of channel
+# values, not a sample, and pins the four legacy modes to the blitter's historic
+# bit patterns. The guard-band case is what proves the clipping: an unclipped
+# layer writes past the framebuffer, which no assertion inside it can observe.
+add_executable(vxpe_blend2d_regression vxpe_blend2d_regression.cpp)
+target_link_libraries(vxpe_blend2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_blend2d_runtime COMMAND vxpe_blend2d_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_blend2d_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_blend2d_c_api vxpe_blend2d_c_api.c)
+set_target_properties(vxpe_blend2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_blend2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_blend2d_c_api COMMAND vxpe_blend2d_c_api)
+
+# Pixelorama's dither-matrix library as byte thresholds. The four shipped tables
+# are compared against a literal transcribed from the decoded PNGs, the tile is
+# graded cell by cell rather than by counter, and the ownership rule is the
+# shader's `value >= threshold` step - a tie moved to the lower level changes one
+# pixel in 256 at every cell, which reads as a shifted dither edge. The C file is
+# the gate that keeps VxpeDitherPattern usable as a hand-filled stack struct from
+# the default C game template.
+add_executable(vxpe_dither_pattern_regression vxpe_dither_pattern_regression.cpp)
+target_link_libraries(vxpe_dither_pattern_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_dither_pattern_runtime COMMAND vxpe_dither_pattern_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_dither_pattern_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_dither_pattern_c_api vxpe_dither_pattern_c_api.c)
+set_target_properties(vxpe_dither_pattern_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_dither_pattern_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_dither_pattern_c_api COMMAND vxpe_dither_pattern_c_api)
+
+# Pixelorama's Gradient Map and Posterize as integer RGB565 tone ops. The LUT rows
+# are golden literals emitted from the shader's own rationals (tmp/golden_emit.py),
+# the ramp index is graded by the cross-multiplied band law rather than by the
+# core's divide, and the RGB565-grid laws - colors + 1 bands, the differing-cell
+# counts, the non-fixed-point counts that are band aliasing - are the measured
+# numbers from tmp/tm_law.py rather than a sample. The two files restate the same
+# reference with different arithmetic on purpose, so a mutation has to fool both.
+add_executable(vxpe_tonemap2d_regression vxpe_tonemap2d_regression.cpp)
+target_link_libraries(vxpe_tonemap2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_tonemap2d_runtime COMMAND vxpe_tonemap2d_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_tonemap2d_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_tonemap2d_c_api vxpe_tonemap2d_c_api.c)
+set_target_properties(vxpe_tonemap2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_tonemap2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_tonemap2d_c_api COMMAND vxpe_tonemap2d_c_api)
+
+# Pixelorama's Outline and Drop Shadow as blits. The differential is a literal
+# transcription of the shader's two boolean tests over a padded shape array, with
+# the kernel half-extent from the float formula and the offset running on the axis
+# the core does not use, so a transposed table or a dropped body test disagrees.
+# The ring around one pixel (4, 8, 8, 12, 20, 24), the 16-pixel eaten border of a
+# solid block and the 221/349/441 sample counts are arithmetic from the tables, not
+# screenshots. Guard bands matter more here than anywhere else in the suite: the
+# destination rectangle is inflated by the width on all four sides.
+add_executable(vxpe_outline2d_regression vxpe_outline2d_regression.cpp)
+target_link_libraries(vxpe_outline2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_outline2d_runtime COMMAND vxpe_outline2d_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_outline2d_regression PRIVATE -Wall -Wextra)
+endif()
+# The C twin: the same two blits graded by a counting neighbour test instead of the
+# core's early-exit scan, a rebased composite, /-and-% mask indexing and the circle
+# brush proven by cross multiplication rather than by a square-root loop. It also
+# names all fourteen VxpeOutlineOp fields positionally and pins sizeof/offsetof,
+# which is the contract a hand-filled stack struct in a C game depends on. Codes name
+# the law; the arm that broke is written to stderr.
+add_executable(vxpe_outline2d_c_api vxpe_outline2d_c_api.c)
+set_target_properties(vxpe_outline2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_outline2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_outline2d_c_api COMMAND vxpe_outline2d_c_api)
+
+# Pixelorama's "find this colour within a tolerance, write another one": the four
+# abs() terms of DrawingAlgos.gd:754-764 and ColorSelect.gdshader:10-17, ported to
+# widened 0..255 channels and resolved once into three half-open code ranges so the
+# pixel test is shifts, subtracts and compares. The regression scans all 65536
+# colours against literal widening tables, hand-counts the accepted cells of its own
+# fixture (10 accepted, 7 changed, 9 holes, 5 stale on the index plane), re-derives
+# the band by brute force at every one of the 256 slider settings, and proves the
+# stride, aliasing, repeated-pass and refused-destination laws. Tolerance 100 is the
+# editor's own tool default, so the arms recolour something real instead of nothing.
+add_executable(vxpe_replace2d_regression vxpe_replace2d_regression.cpp)
+target_link_libraries(vxpe_replace2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_replace2d_runtime COMMAND vxpe_replace2d_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_replace2d_regression PRIVATE -Wall -Wextra)
+endif()
+# The C twin: the same recolour graded by SOLVING the band (ceil/floor of the
+# inverted widening) instead of scanning the 32 or 64 candidates, a quotient-split
+# widening (8c + (7c+15)/31) instead of the core's (c*255+15)/31, and a different
+# slope fixture, so a mutation has to fool two derivations at once. It also fills the
+# ten struct fields positionally and reads the result back as bytes, which is the
+# contract a hand-filled stack VxpeReplaceColor565 in a C game depends on. Codes name
+# the law; the arm that broke is printed on stdout.
+add_executable(vxpe_replace2d_c_api vxpe_replace2d_c_api.c)
+set_target_properties(vxpe_replace2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_replace2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_replace2d_c_api COMMAND vxpe_replace2d_c_api)
+
+# Pixelorama's timeline: named frame regions, a per-frame duration multiplier, the
+# three cursor modes the loop button cycles through and afterimage layers with the
+# opacity/i falloff. The regression walks every mode over every region of a six-tag,
+# eight-frame table against a forward-summing reference cursor - 2488 compared arms,
+# 2758 invariant observations - and checks the region the cursor stays inside, the
+# one-tick floor, the 65535 saturations, the snap on a region switch and the exact
+# ghost rectangle drawn through vxpe2d_blit. The four appended clip fields all default
+# to "no change", so a clip written before this module plays byte for byte as before;
+# vxpe2d_anim_update only hands off to the new step when a mode or a scale is named.
+add_executable(vxpe_anim2d_regression vxpe_anim2d_regression.cpp)
+target_link_libraries(vxpe_anim2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_anim2d_runtime COMMAND vxpe_anim2d_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_anim2d_regression PRIVATE -Wall -Wextra)
+endif()
+# The C twin: the same cursor reached by feeding one exact duration per call instead
+# of accumulating deltas, a triangle-wave visit order with no carried direction, a
+# quotient-split duration scale rather than a shifted wide product, a period solved as
+# 2n-2 and proved minimal, the falloff as a count of subtractions plus the two-sided
+# floor identity, the onion offset walked frame by frame, and the tints parsed back
+# into their three fields. It also builds VxpeAnimClip positionally and compares the
+# new fields' offsets, which is what a C atlas table depends on. Codes name the law;
+# the arm that broke is printed on stdout.
+add_executable(vxpe_anim2d_c_api vxpe_anim2d_c_api.c)
+set_target_properties(vxpe_anim2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_anim2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_anim2d_c_api COMMAND vxpe_anim2d_c_api)
+
+# Sub-pixel motion quantised to whole destination pixels. The exactness of the
+# carry and the evenness of the step cadence are both sequence assertions, so a
+# walker that truncates or drops the remainder shows up immediately.
+add_executable(vxpe_subpix2d_regression vxpe_subpix2d_regression.cpp)
+target_link_libraries(vxpe_subpix2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_subpix2d_runtime COMMAND vxpe_subpix2d_regression)
+add_executable(vxpe_subpix2d_c_api vxpe_subpix2d_c_api.c)
+set_target_properties(vxpe_subpix2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_subpix2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_subpix2d_c_api COMMAND vxpe_subpix2d_c_api)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_subpix2d_regression PRIVATE -Wall -Wextra)
+endif()
+
+add_executable(vxpe_surface2d_regression vxpe_surface2d_regression.cpp)
+target_link_libraries(vxpe_surface2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_surface2d_runtime COMMAND vxpe_surface2d_regression)
+add_executable(vxpe_surface2d_c_api vxpe_surface2d_c_api.c)
+set_target_properties(vxpe_surface2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_surface2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_surface2d_c_api COMMAND vxpe_surface2d_c_api)
+
 add_executable(vxpe_story2d_regression vxpe_story2d_regression.cpp)
 target_link_libraries(vxpe_story2d_regression PRIVATE vxpgdx_test_runtime)
 add_test(NAME vxpe_story2d_runtime COMMAND vxpe_story2d_regression)
@@ -220,3 +413,24 @@ add_test(
 # stays out of CTest so timing noise never affects the regression suite.
 add_executable(vxpe_graphics_benchmark vxpe_graphics_benchmark.cpp)
 target_link_libraries(vxpe_graphics_benchmark PRIVATE vxpgdx_test_runtime)
+
+# Pixel-art contact sheet. Out of CTest like the benchmark, because it writes an
+# image; reports/harness_pixelart_sheet.py builds and runs it and converts the
+# PPM to PNG, and its own assertions still gate it with a non-zero exit.
+add_executable(vxpe_pixelart_sheet vxpe_pixelart_sheet.cpp)
+target_link_libraries(vxpe_pixelart_sheet PRIVATE vxpgdx_test_runtime)
+target_compile_options(vxpe_pixelart_sheet PRIVATE -Wall -Wextra)
+
+add_executable(vxpe_posterize2d_regression vxpe_posterize2d_regression.cpp)
+target_link_libraries(vxpe_posterize2d_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_posterize2d_runtime COMMAND vxpe_posterize2d_regression)
+add_executable(vxpe_posterize2d_c_api vxpe_posterize2d_c_api.c)
+set_target_properties(vxpe_posterize2d_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_posterize2d_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_posterize2d_c_api COMMAND vxpe_posterize2d_c_api)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_posterize2d_regression PRIVATE -Wall -Wextra)
+endif()
+
+add_executable(vxpe_posterize2d_lab vxpe_posterize2d_lab.cpp)
+target_link_libraries(vxpe_posterize2d_lab PRIVATE vxpgdx_test_runtime)

@@ -1,0 +1,23 @@
+[Main] [info] Vxp path from args: D:/MRE/VXPEngine/examples/PocketGearDemo/build-arm/main/pocket_gear.vxp 
+[Main] [debug] vm_get_sym_entry(armodule_free) -> 00a201cd
+[Main] [debug] vm_get_sym_entry(armodule_realloc) -> 00a201cb
+[Main] [debug] vm_get_sym_entry(armodule_malloc) -> 00a201c9
+[Main] [debug] vm_get_sym_entry(vm_get_sym_entry) -> 00a20001
+[pocket_gear] [debug] vm_get_sym_entry(vm_reg_sysevt_callback) -> 00a20015
+[pocket_gear] [debug] vm_get_sym_entry(vm_reg_keyboard_callback) -> 00a2003d
+[pocket_gear] [debug] vm_get_sym_entry(vm_reg_pen_callback) -> 00a2003f
+[pocket_gear] [debug] vm_get_sym_entry(vm_graphic_get_screen_width) -> 00a2008d
+[pocket_gear] [debug] vm_get_sym_entry(vm_graphic_get_screen_height) -> 00a2008f
+[pocket_gear] [debug] vm_get_sym_entry(vm_graphic_create_layer) -> 00a20091
+[pocket_gear] [debug] vm_get_sym_entry(vm_get_removeable_driver) -> 00a2006b
+[pocket_gear] [debug] vm_get_sym_entry(vm_ascii_to_ucs2) -> 00a20159
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_mkdir) -> 00a20057
+[pocket_gear] [debug] vm_get_sym_entry(vm_create_timer) -> 00a20035
+[pocket_gear] [debug] vm_get_sym_entry(vm_graphic_get_layer_buffer) -> 00a20097
+[pocket_gear] [debug] vm_get_sym_entry(vm_graphic_flush_layer) -> 00a2009b
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_open) -> 00a20041
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_write) -> 00a20047
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_commit) -> 00a20049
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_close) -> 00a20043
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_delete) -> 00a20053
+[pocket_gear] [debug] vm_get_sym_entry(vm_file_rename) -> 00a20055

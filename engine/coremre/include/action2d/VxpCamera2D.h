@@ -80,6 +80,18 @@ int vxpe_cam_y(const VxpeCamera2D* cam);
 int vxpe_cam_to_screen_x(const VxpeCamera2D* cam, int world_x);
 int vxpe_cam_to_screen_y(const VxpeCamera2D* cam, int world_y);
 
+/*
+ * The same mapping for a body whose position is still Q8.8, which is what
+ * vxpe_body_update leaves behind. Snapping here rather than at the call site
+ * matters twice over: rounding the body and the integer camera separately can
+ * put the sprite a whole pixel out, and a body moving 3 px/s under an easing
+ * camera otherwise lands on the same pixel for twenty frames and then jumps.
+ * The result is always a whole destination pixel, so the sprite is never drawn
+ * half-covered - pixel art has no in-between, it has to choose.
+ */
+int vxpe_cam_to_screen_x_q8(const VxpeCamera2D* cam, int32_t world_x_q8);
+int vxpe_cam_to_screen_y_q8(const VxpeCamera2D* cam, int32_t world_y_q8);
+
 /* 1 when the world rect touches the viewport. Used to cull entities. */
 int vxpe_cam_visible(const VxpeCamera2D* cam, int x, int y, int w, int h);
 

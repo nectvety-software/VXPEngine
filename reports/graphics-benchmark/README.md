@@ -54,3 +54,65 @@ The playable `examples/LostLatencyMallDemo` uses the same 120×160 software 3D t
 ![3D exact depth, 240×320](3d_exact_240x320.png)
 
 ![3D affine depth, 240×320](3d_affine_240x320.png)
+
+## Pixel-art paths
+
+The same `vxpe_graphics_benchmark` binary measures the indexed-colour, dithered
+and sub-pixel paths added for pixel art (`VxpPalette2D`, `VxpSubpix2D`, the
+Bayer rule in `VxpRender2D`). Full stdout, including a re-run of every 2.5D/3D
+row above: `pixelart_run_log.txt` (16-frame median, host clock, 2026-10-22).
+That run reproduces the documented `2.5D ground+batch` reference checksums
+exactly (`1E6C0940283BFD9A` at 120×160, `181D66D8710A1531` at 240×320), so the
+pixel-art rows below and the 2026-10-11 table above come from the same renderer;
+its timings land within about 10% of that table (largest gap: 3D exact depth at
+240×320, 4.706 ms then vs 5.189 ms now). Reproduce with
+`python reports/harness_pixelart_sheet.py --benchmark`.
+
+| Path | Blended | Bayer-dithered | Off-palette colours invented (copy / blend / dither) |
+|---|---:|---:|---|
+| 16×24 masked sprite, alpha 136 | 0.0081 ms | 0.0044 ms | 0 / 190 / 0 |
+| 16×24 ADD flash, alpha 128 | 0.0058 ms | 0.0062 ms | — |
+| Full-screen 240×320 dusk fade | 0.900 ms | 0.282 ms | 76,800 / 0 |
+| Full-screen 240×320 sky gradient (no palette) | 0.120 ms plain | 0.192 ms (+60.2%) | — |
+
+The invented-colour columns are exact counts, not timings, and are the reason to
+pick the dithered path. The gradient row is the counter-case: dithering is only
+worth it against a locked palette, where it also pays for itself — 3.19× faster
+than the blend on the full-screen fade. At 384 pixels the two paths are inside
+each other's run-to-run band: the previous run measured the ADD flash blend at
+1.28× the dither, this one measures 0.93×, so do not read a small blit's order
+as a result.
+
+| Path | Cost | Note |
+|---|---:|---|
+| indexed 1:1 blit | 0.0036 ms | 32×24×2-frame art: 768 B index plane + 96 B mask vs 1,536 B RGB565 |
+| indexed blit + dither | 0.0032 ms | |
+| RGB565 copy | 0.0041 ms | same pixels |
+| RGB565 rescaled to 48×72 | 0.0713 ms | ~20× — why `VxpeBlitPal` has no destination size |
+| palette lock 240×320, one pass | 26.294 ms / 0.526 ms / 3.011 ms | no cache (342.4 ns/px) / cache reset per pass (6.8 ns/px) / dithered (39.2 ns/px) |
+| palette lock, warm cache on locked art | 0.546 ms plain, 0.531 ms dithered | once the art is on-palette the dither is free |
+| camera map per sprite call (1400 calls) | 3.9 ns floor, 5.8 ns round-once | the 1.9 ns buys the eliminated half-pixel bias |
+| sub-pixel walker tick | 4.6 ns | |
+| 32-step hue-drifted ramp | 1.3 µs | build once per palette, not per frame |
+| atlas quantise 768 px onto 32 entries | 0.258 ms uncached, 0.004 ms cached | |
+
+Fixture checksum (dithered blit + indexed blit over `4A5A`): `8CDC127A32C5A4A9`.
+
+## Pixel-art contact sheet
+
+`engine/coremre/tests/vxpe_pixelart_sheet.cpp` draws a 640×768 six-panel sheet
+(blended vs dithered sprite, blended vs dithered fade, plain vs dithered
+gradient, re-skin, palette lock, floor-vs-round draw sites) and asserts on the
+pixels it actually wrote; `reports/harness_pixelart_sheet.py` rebuilds the
+binary from scratch, runs it, checks every panel against a derived backdrop,
+converts the PPM to PNG with stdlib only, and records the panel census to
+`pixelart_sheet_log.txt`. Panel census and per-blend invented counts there are
+the artifact the documentation quotes.
+
+![Pixel-art core contact sheet: palette, dither, re-skin, sub-pixel](pixelart_sheet.png)
+
+Single-panel crops, converted from the per-panel PPMs the probe writes:
+[pixelart_blit.png](pixelart_blit.png),
+[pixelart_fade_blended.png](pixelart_fade_blended.png),
+[pixelart_fade_dithered.png](pixelart_fade_dithered.png),
+[pixelart_sky_dithered.png](pixelart_sky_dithered.png).

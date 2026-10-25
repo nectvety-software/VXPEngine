@@ -1,0 +1,527 @@
+{
+  "source": {
+    "repo": "https://github.com/ESPboy-edu/ESPboy_GameGear",
+    "branch": "main",
+    "commit": "abe2b6ce6b6591c5d3c08d23e936b5753fd86480",
+    "fetched": "2026-10-23",
+    "snapshot_dir": "reports/reference/ESPboy_GameGear",
+    "license": "no LICENSE file at this commit; README credits SMS Plus (Charles Mac Donald / Eke-Eke) and Juergen Buchmueller's Z80 core",
+    "why_not_in_docs": "packaging/windows/build_release.ps1 stages docs/ into the MSI; upstream sources stay evidence-only",
+    "files": {
+      "render.c": {
+        "bytes": 15830,
+        "sha256": "deae5bca6eb3d486196f766bc14884b29304df5c874fe9b2111944368e98fd3d"
+      },
+      "render.h": {
+        "bytes": 970,
+        "sha256": "50f990041385360f9c33a0e04e8d174781168d1e069f0d51bdcfd119c507f408"
+      },
+      "ESPboy_GameGear.ino": {
+        "bytes": 6403,
+        "sha256": "fe544809f24471665dbe790c29d47645cf566c83ebfac7307fb7e1e2c747d4a7"
+      },
+      "vdp.h": {
+        "bytes": 1351,
+        "sha256": "43252726f7d848652b2288621b92aa171e337ae9d50d928ad521f3c249b8842c"
+      },
+      "shared.h": {
+        "bytes": 339,
+        "sha256": "e875aca68cd29485b56ac3c3e09bbbb0923e383bb5876a0323a63fc48a5b36f4"
+      },
+      "system.c": {
+        "bytes": 2894,
+        "sha256": "96da6aed4caa1fb4e7673ce9c1c9fce640e7d5d432743a8180d4eb52e8b161ce"
+      },
+      "ESPboyMCP.cpp": {
+        "bytes": 2613,
+        "sha256": "8de93a5e4cdeb504fbdf83637f5d0bc4d1b3d19f6b4775f76f7f0b41737a2e59"
+      },
+      "README.md": {
+        "bytes": 5050,
+        "sha256": "6c598644e9f5dcd8c3aea13a9999b2fccbaff477770315f6670f98bb88db281d"
+      }
+    }
+  },
+  "hardware": {
+    "mcu": "ESP8266 @ 160 MHz",
+    "display": "ST7735 128x128 SPI TFT",
+    "io": "MCP23017 over I2C",
+    "audio_pin": "D3, sigma-delta channel 0"
+  },
+  "native_frame": {
+    "width": 160,
+    "height": 144,
+    "vdp_line_pixels": 256,
+    "first_visible_line": 24
+  },
+  "modes": {
+    "scaled_fullscreen": {
+      "dst": [
+        128,
+        128
+      ],
+      "src_visible": [
+        160,
+        144
+      ],
+      "src_x_formula": "48 + (i * 160) / 128",
+      "src_y_formula": "24 + (i * 144) / 128",
+      "src_x_first": 48,
+      "src_x_last": 206,
+      "src_y_first": 24,
+      "src_y_last": 166,
+      "columns_kept": 128,
+      "columns_dropped": 32,
+      "rows_kept": 128,
+      "rows_dropped": 16,
+      "dropped_columns": [
+        52,
+        57,
+        62,
+        67,
+        72,
+        77,
+        82,
+        87,
+        92,
+        97,
+        102,
+        107,
+        112,
+        117,
+        122,
+        127,
+        132,
+        137,
+        142,
+        147,
+        152,
+        157,
+        162,
+        167,
+        172,
+        177,
+        182,
+        187,
+        192,
+        197,
+        202,
+        207
+      ],
+      "dropped_rows": [
+        32,
+        41,
+        50,
+        59,
+        68,
+        77,
+        86,
+        95,
+        104,
+        113,
+        122,
+        131,
+        140,
+        149,
+        158,
+        167
+      ],
+      "blend_partner_columns": 32,
+      "horizontal_only_aa": true,
+      "note": "the vertical axis is a pure subsample; only X gets the 50/50 tap"
+    },
+    "pixel_perfect_crop": {
+      "dst": [
+        128,
+        128
+      ],
+      "src_first_column": 64,
+      "src_last_column": 191,
+      "visible_first_column": 48,
+      "visible_last_column": 207,
+      "columns_cut_left": 16,
+      "columns_cut_right": 16,
+      "columns_cut_each_side": 16,
+      "rows_cut_total": 16,
+      "y_offsets": {
+        "0": {
+          "name": "top-anchored",
+          "rows_cut_above": 0,
+          "rows_cut_below": 16
+        },
+        "8": {
+          "name": "centered",
+          "rows_cut_above": 8,
+          "rows_cut_below": 8
+        },
+        "16": {
+          "name": "bottom-anchored",
+          "rows_cut_above": 16,
+          "rows_cut_below": 0
+        }
+      },
+      "note": "1:1 pixel aspect, so a HUD line placed outside the kept window is gone"
+    }
+  },
+  "blend": {
+    "mask_parsed_from_source": "0xDEF6",
+    "pairs_measured": 5115,
+    "measured": {
+      "native_pixels_native_mask_0xF7DE": {
+        "mask": "0xF7DE",
+        "byte_order": "native",
+        "bits_dropped": [
+          0,
+          5,
+          11
+        ],
+        "pairs": 5115,
+        "max_error": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "mean_error": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0
+        }
+      },
+      "native_pixels_0x7BEF": {
+        "mask": "0x7BEF",
+        "byte_order": "native",
+        "bits_dropped": [
+          4,
+          10,
+          15
+        ],
+        "pairs": 5115,
+        "max_error": {
+          "r": 8,
+          "g": 33,
+          "b": 16
+        },
+        "mean_error": {
+          "r": 0.7851,
+          "g": 3.5941,
+          "b": 5.5977
+        }
+      },
+      "native_pixels_upstream_mask": {
+        "mask": "0xDEF6",
+        "byte_order": "native",
+        "bits_dropped": [
+          0,
+          3,
+          8,
+          13
+        ],
+        "pairs": 5115,
+        "max_error": {
+          "r": 2,
+          "g": 36,
+          "b": 20
+        },
+        "mean_error": {
+          "r": 0.2186,
+          "g": 3.8583,
+          "b": 4.7914
+        }
+      },
+      "swapped_pixels_upstream_mask": {
+        "mask": "0xDEF6",
+        "byte_order": "swapped",
+        "bits_dropped": [
+          0,
+          3,
+          8,
+          13
+        ],
+        "pairs": 5115,
+        "max_error": {
+          "r": 0,
+          "g": 4,
+          "b": 0
+        },
+        "mean_error": {
+          "r": 0.0,
+          "g": 0.897,
+          "b": 0.0
+        }
+      },
+      "swapped_pixels_native_mask_0xF7DE": {
+        "mask": "0xF7DE",
+        "byte_order": "swapped",
+        "bits_dropped": [
+          0,
+          5,
+          11
+        ],
+        "pairs": 5115,
+        "max_error": {
+          "r": 18,
+          "g": 36,
+          "b": 20
+        },
+        "mean_error": {
+          "r": 9.6684,
+          "g": 3.8583,
+          "b": 4.7767
+        }
+      }
+    },
+    "relation": "byteswap(0xF7DE) == 0xDEF7. Upstream's DEF6 is that mask with one more bit cleared, and that bit is native green bit 8 - worth 4 of the 64 green steps, which is exactly the residual the swapped-space measurement reports (r=0, b=0, g<=4).",
+    "upstream_reason": "README: 'tuned for little-endian SPI byte order' - the panel is fed bytes, so each 565 pixel reaches it swapped",
+    "verdict": "the blend is byte-order dependent and the mask has to travel with it: 0xF7DE is exact on a native RGB565 framebuffer (the MRE layer buffer) and wrong in swapped space, 0xDEF6 is near-exact in swapped space and loses up to 36 green steps in native space. A port that copies the macro without the byte order gets a colour drift, not an anti-alias."
+  },
+  "controls": {
+    "dpad": "up/down/left/right pass through",
+    "ACT": "Button 1 (and Start on GG)",
+    "ESC": "Button 2",
+    "RGT": "Start",
+    "LFT": "suppressed on GG, Pause on Master System",
+    "LFT+RGT": "toggle display mode, latched once per press, 2-frame debounce before a lone side key sends Start"
+  },
+  "audio": {
+    "sample_rate_hz": 11025,
+    "carrier_hz": 312500,
+    "ring_bytes": 1024,
+    "silence_code": 128
+  },
+  "facts": [
+    {
+      "id": "lcd_width",
+      "claim": "the panel is written 128 px wide in every chunk",
+      "file": "ESPboy_GameGear.ino",
+      "line": 36,
+      "quote": "myESPboy.tft.setAddrWindow(0, y, 128, lines);"
+    },
+    {
+      "id": "chunk_lines",
+      "claim": "one SPI chunk holds CHUNK_LINES screen rows",
+      "file": "render.c",
+      "line": 30,
+      "quote": "#define CHUNK_LINES 16"
+    },
+    {
+      "id": "native_start_line",
+      "claim": "line 24 is the first visible Game Gear row",
+      "file": "render.c",
+      "line": 27,
+      "quote": "#define VDP_START_LINE (24 + ESPBOY_Y_OFFSET)"
+    },
+    {
+      "id": "native_visible_rows",
+      "claim": "the crop mode shows 128 of the 144 visible rows",
+      "file": "render.c",
+      "line": 28,
+      "quote": "#define VDP_END_LINE   (VDP_START_LINE + 128)"
+    },
+    {
+      "id": "crop_x_offset",
+      "claim": "the crop mode reads the 256-px VDP line from byte 64",
+      "file": "render.c",
+      "line": 292,
+      "quote": "uint32_t *src32 = (uint32_t *)&internal_buffer[64];"
+    },
+    {
+      "id": "scale_lut_x",
+      "claim": "scale_x_lut maps 128 dest columns into the 160-wide frame",
+      "file": "render.c",
+      "line": 14,
+      "quote": "static uint8_t scale_x_lut[128] __attribute__((aligned(4)));"
+    },
+    {
+      "id": "scale_lut_y",
+      "claim": "scale_y_lut/render_this_gg_line mark the rows to keep",
+      "file": "render.c",
+      "line": 15,
+      "quote": "static uint8_t scale_y_lut[192] __attribute__((aligned(4)));"
+    },
+    {
+      "id": "blend_macro",
+      "claim": "BLEND_50 is the two-op integer mean of two RGB565 pixels",
+      "file": "render.c",
+      "line": 7,
+      "quote": "#define BLEND_50(c1, c2) (((c1 & c2) + (((c1 ^ c2) & 0xDEF6) >> 1)))"
+    },
+    {
+      "id": "blend_neighbour",
+      "claim": "scaled mode blends each pixel with its right neighbour",
+      "file": "render.c",
+      "line": 273,
+      "quote": "dst16[x] = (p1 == p2) ? p1 : BLEND_50(p1, p2);"
+    },
+    {
+      "id": "indexed_line_buffer",
+      "claim": "the console draws 8-bit palette indices per line, RGB565 only appears at the LCD stage",
+      "file": "render.c",
+      "line": 52,
+      "quote": "static uint8_t internal_buffer[512] __attribute__((aligned(4))); // \u0414\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u043e \u0432\u044b\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u043d\u0438\u0435"
+    },
+    {
+      "id": "pixel_lut",
+      "claim": "one small LUT converts index -> RGB565 at present time",
+      "file": "render.c",
+      "line": 55,
+      "quote": "static uint16_t pixel[PALETTE_SIZE] __attribute__((aligned(4)));"
+    },
+    {
+      "id": "merge_lut",
+      "claim": "sprite priority + transparency is a precomputed 256x16 table",
+      "file": "render.c",
+      "line": 70,
+      "quote": "static uint8_t merge_lut[256][16] __attribute__((aligned(4)));"
+    },
+    {
+      "id": "gg_palette_bits",
+      "claim": "Game Gear colour is 4 bits per channel from CRAM",
+      "file": "render.c",
+      "line": 451,
+      "quote": "r = (r << 4) | r;"
+    },
+    {
+      "id": "mode_flag_default",
+      "claim": "the build boots in scaled mode",
+      "file": "ESPboy_GameGear.ino",
+      "line": 89,
+      "quote": "uint8_t scale_fullscreen = 1;"
+    },
+    {
+      "id": "mode_flag_reads",
+      "claim": "render_line branches on the flag per line",
+      "file": "render.c",
+      "line": 251,
+      "quote": "if (scale_fullscreen) {"
+    },
+    {
+      "id": "toggle_combo",
+      "claim": "LFT+RGT together flips the display mode",
+      "file": "ESPboy_GameGear.ino",
+      "line": 121,
+      "quote": "scale_fullscreen = !scale_fullscreen;"
+    },
+    {
+      "id": "toggle_latch",
+      "claim": "the combo fires once per press - a latch, not an edge timer",
+      "file": "ESPboy_GameGear.ino",
+      "line": 122,
+      "quote": "combo_handled = true;"
+    },
+    {
+      "id": "combo_debounce",
+      "claim": "a single side key needs 2 frames before it sends Start",
+      "file": "ESPboy_GameGear.ino",
+      "line": 136,
+      "quote": "if (side_keys_timer < 2) {"
+    },
+    {
+      "id": "key_act",
+      "claim": "ACT maps to Game Gear Button 1",
+      "file": "ESPboy_GameGear.ino",
+      "line": 107,
+      "quote": "if (keys & PAD_ACT)   input.pad[0] |= INPUT_BUTTON1;"
+    },
+    {
+      "id": "key_esc",
+      "claim": "ESC maps to Game Gear Button 2",
+      "file": "ESPboy_GameGear.ino",
+      "line": 108,
+      "quote": "if (keys & PAD_ESC)   input.pad[0] |= INPUT_BUTTON2;"
+    },
+    {
+      "id": "key_rgt",
+      "claim": "RGT alone maps to Start",
+      "file": "ESPboy_GameGear.ino",
+      "line": 139,
+      "quote": "if (rgt) input.system |= INPUT_START;"
+    },
+    {
+      "id": "key_lft",
+      "claim": "LFT alone is suppressed on GG - the NMI crash guard",
+      "file": "ESPboy_GameGear.ino",
+      "line": 141,
+      "quote": "if (lft && !IS_GG) input.system |= INPUT_PAUSE;"
+    },
+    {
+      "id": "audio_rate",
+      "claim": "PSG samples are produced at 11025 Hz",
+      "file": "ESPboy_GameGear.ino",
+      "line": 44,
+      "quote": "#define AUDIO_SAMPLE_RATE 11025 // \u0421\u043d\u0438\u0436\u0430\u0435\u043c \u0434\u043e 11 \u043a\u0413\u0446."
+    },
+    {
+      "id": "audio_carrier",
+      "claim": "the sigma-delta carrier runs ultrasonically at 312500 Hz",
+      "file": "ESPboy_GameGear.ino",
+      "line": 69,
+      "quote": "sigmaDeltaSetup(0, 312500);"
+    },
+    {
+      "id": "audio_ring",
+      "claim": "audio crosses domains through a 1024-byte ring buffer",
+      "file": "ESPboy_GameGear.ino",
+      "line": 46,
+      "quote": "#define AUDIO_BUFFER_SIZE 1024"
+    },
+    {
+      "id": "audio_isr",
+      "claim": "the ISR writes the sample register directly, no framework call",
+      "file": "ESPboy_GameGear.ino",
+      "line": 60,
+      "quote": "GPSD = (GPSD & 0xFFFFFF00) | sample;"
+    },
+    {
+      "id": "audio_silence",
+      "claim": "an empty ring emits code 128, the mid-point of the 8-bit DAC",
+      "file": "ESPboy_GameGear.ino",
+      "line": 63,
+      "quote": "GPSD = (GPSD & 0xFFFFFF00) | 128;"
+    },
+    {
+      "id": "frame_skip",
+      "claim": "the loop renders every other frame when the audio ring drains",
+      "file": "ESPboy_GameGear.ino",
+      "line": 195,
+      "quote": "system_frame(skip);"
+    },
+    {
+      "id": "boot_title",
+      "claim": "the boot string is drawn by the board init",
+      "file": "ESPboy_GameGear.ino",
+      "line": 152,
+      "quote": "myESPboy.begin(\"SEGA GameGear\");"
+    }
+  ],
+  "doc_drift": {
+    "readme_claim": "8-line chunks",
+    "readme_chunk_lines": 8,
+    "source_chunk_lines": 16,
+    "agree": false,
+    "free_heap_claim": "README says '~45+ KB of free heap at cold boot'",
+    "ram_claim": "README title block says ESP8266 @ 160 MHz, ~80 KB RAM"
+  },
+  "vdp": {
+    "file": "vdp.h",
+    "vram_bytes": 16384,
+    "cram_bytes": 64,
+    "note": "the emulated console carries 16 KB of VRAM plus a 64-byte CRAM; the 160x144 frame PocketGearDemo recreates is a snapshot of that state, not a Z80 port"
+  },
+  "transfer_to_vxpengine": {
+    "adopt": [
+      "index-plane console frame (1 byte per pixel) + a palette LUT at present time, which is how the frame stays 23 KB instead of 46 KB",
+      "merge_lut[256][16]-style precomputed sprite priority merge",
+      "two presentation modes over one frame: LUT-scaled whole screen vs 1:1 centered crop, with the crop's vertical anchor selectable",
+      "the whole-screen scaled mode's cheap AA: blend the sampled pixel with its right neighbour only when they differ",
+      "a latched, debounced side-button combo as the mode switch"
+    ],
+    "correct": [
+      "BLEND_50's 0xDEF6 mask is tied to the panel's byte order, not to RGB565 itself. VXPEngine blends in a native-order layer buffer, so the same two-op floor mean uses 0xF7DE, where it measures exact (max channel error 0 over 5115 pairs); 0xDEF6 there loses up to 36 of 64 green steps."
+    ],
+    "out_of_scope": [
+      "the Z80 / VDP / SN76489 emulation itself - this sample ships a fake cartridge, not an emulator",
+      "sigma-delta audio and nbSPI chunked DMA - MRE has neither; the PSG panel is a visualiser, not a sound path",
+      "heap/IRAM placement tricks; the MRE app gets one .bss budget"
+    ]
+  }
+}

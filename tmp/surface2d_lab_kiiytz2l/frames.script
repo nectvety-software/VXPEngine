@@ -1,0 +1,12 @@
+wait 1200
+key 55
+wait 400
+hash card
+key 53
+wait 400
+hash card-clip-off
+key 53
+wait 400
+key 48
+wait 400
+hash card-palette

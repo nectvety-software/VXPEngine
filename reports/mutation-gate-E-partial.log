@@ -1,0 +1,54 @@
+== module E ==
+CAUGHT        the red field is extracted one bit low               FAIL: tolerance 0: 0 of 65536 colours matched, want only 2861
+CAUGHT        the green field is read as five bits                 FAIL: tolerance 0: 2 of 65536 colours matched, want only 2861
+CAUGHT        the blue field keeps a shift                         FAIL: tolerance 0: 0 of 65536 colours matched, want only 2861
+CAUGHT        the half-open range becomes inclusive                FAIL: tolerance 0: 2 of 65536 colours matched, want only 2861
+CAUGHT        a code below the band origin counts as inside        FAIL: tolerance 0: 48 of 65536 colours matched, want only 2861
+CAUGHT        the scan skips code zero                             FAIL: tol 0 red code 0: core [0,0), scan [0,1]
+CAUGHT        the scan stops one code early                        FAIL: tol 0 red code 31: core [0,0), scan [31,32]
+CAUGHT        the band length excludes its last code               FAIL: tol 0 red code 0: core [0,0), scan [0,1]
+CAUGHT        the tolerance test is strict                         FAIL: tol 0 red code 0: core [0,0), scan [0,1]
+CAUGHT        the channel distance is signed, not absolute         FAIL: tol 0 red code 1: core [0,2), scan [1,2]
+CAUGHT        five-bit widening loses its rounding bias            FAIL: tol 8 red code 2: core [1,4), scan [1,3]
+CAUGHT        six-bit widening loses its rounding bias             FAIL: tol 4 green code 10: core [9,12), scan [9,11]
+CAUGHT        the green scan is solved as a five-bit field         FAIL: tol 4 green code 0: core [0,1), scan [0,2]
+CAUGHT        init accepts a tolerance past the slider             FAIL: and one above the range
+CAUGHT        a rejected init leaves the caller's bytes            FAIL: a rejected init left byte 0 at 5A
+CAUGHT        init still reports failure as success                FAIL: a negative tolerance is refused
+CAUGHT        the rect writes the matched colour, not the replacement FAIL: (6,0): source F046 became E82B, want 2965 at tolerance 100
+SURVIVED-GAP   the rect drops the far clip                         
+SURVIVED-GAP   an offscreen origin is used unclamped               
+SURVIVED-GAP   a window that misses the plane still draws          
+CAUGHT        a narrow pitch is honoured anyway                    FAIL: a stride narrower than the plane is refused
+CAUGHT        the palette walk runs the whole table                FAIL: a zero-count palette writes nothing
+CAUGHT        the palette rewrite paints the matched colour        FAIL: every entry is the reference answer
+CAUGHT        the palette rewrite reports a write it did not make  FAIL: the rewrite reports the entries it wrote
+CAUGHT        stale index bytes become palette entries             FAIL: and a stale index is never read as a colour
+CAUGHT        holes are recoloured like any other index            FAIL: a transparent index never moves, even onto its own colour
+CAUGHT        the transparent destination is allowed               FAIL: refused destination index arm 2 draws nothing
+CAUGHT        the index remap writes the transparent slot          FAIL: the index plane is the reference remap, byte by byte
+CAUGHT        a null struct is dereferenced by the predicate       
+== module E99 ==
+CAUGHT        twin: the origin is stored in the count's byte       FAIL code=11 ctx=11
+CAUGHT        twin: the tolerance byte is the spare                FAIL code=11 ctx=11
+CAUGHT        twin: the replacement is not remembered              FAIL code=11 ctx=11
+CAUGHT        twin: the blue field is scanned as six bits          FAIL code=11 ctx=11
+CAUGHT        twin: the widening is the raw code scaled by eight   FAIL code=20 ctx=5
+CAUGHT        twin: the six-bit widening uses the five-bit divisor FAIL code=11 ctx=11
+CAUGHT        twin: the source row is read at the plane width      FAIL code=12 ctx=11
+CAUGHT        twin: the destination row is written at the plane width FAIL code=12 ctx=11
+CAUGHT        twin: the index row is read at the plane width       FAIL code=90 ctx=4
+CAUGHT        twin: the column loop runs one past the clip         FAIL code=51 ctx=29
+CAUGHT        twin: the row loop runs one past the clip            FAIL code=51 ctx=29
+CAUGHT        twin: the index test compares the byte, not its colour FAIL code=90 ctx=18
+SURVIVED-GAP   twin: the palette rewrite stops at the count clamp  
+CAUGHT        twin: the match helper inverts its answer            FAIL code=12 ctx=11
+equivalent-expected twin: the empty-band answer is the whole field      
+equivalent-expected twin: the final empty-window test is load-bearing   
+
+mutations 45  caught 39  surviving gaps 4  pattern misses 0  expected-equivalent 2
+  ! E: the rect drops the far clip (survived)
+  ! E: an offscreen origin is used unclamped (survived)
+  ! E: a window that misses the plane still draws (survived)
+  ! E99: twin: the palette rewrite stops at the count clamp (survived)
+artifact: reports/mutation-gate/mutation.json

@@ -9,6 +9,8 @@
  */
 #include "action2d/VxpCamera2D.h"
 
+#include "graphics/VxpSubpix2D.h"
+
 #include <stddef.h>
 #include <string.h>
 
@@ -215,6 +217,22 @@ int vxpe_cam_to_screen_x(const VxpeCamera2D* cam, int world_x) {
 
 int vxpe_cam_to_screen_y(const VxpeCamera2D* cam, int world_y) {
     return world_y - vxpe_cam_y(cam);
+}
+
+/*
+ * Both axes subtract the shake before rounding, then round once: the origin is
+ * x_q8 + shake, not round(x_q8) + round(shake), because a shaking camera would
+ * otherwise quantise its own jitter and the sprite would step two pixels when
+ * the shake crosses a boundary and the body fraction crosses one too.
+ */
+int vxpe_cam_to_screen_x_q8(const VxpeCamera2D* cam, int32_t world_x_q8) {
+    if (cam == nullptr) return vxpe_spx_round_q8(world_x_q8);
+    return vxpe_spx_screen_q8(world_x_q8, cam->x_q8 + cam->shake_x_q8);
+}
+
+int vxpe_cam_to_screen_y_q8(const VxpeCamera2D* cam, int32_t world_y_q8) {
+    if (cam == nullptr) return vxpe_spx_round_q8(world_y_q8);
+    return vxpe_spx_screen_q8(world_y_q8, cam->y_q8 + cam->shake_y_q8);
 }
 
 int vxpe_cam_visible(const VxpeCamera2D* cam, int x, int y, int w, int h) {

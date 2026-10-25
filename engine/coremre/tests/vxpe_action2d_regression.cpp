@@ -7,6 +7,7 @@
 #include "action2d/VxpTilemap2D.h"
 #include "action2d/VxpCamera2D.h"
 #include "action2d/VxpBody2D.h"
+#include "graphics/VxpSubpix2D.h"
 
 #include <assert.h>
 #include <stdio.h>
@@ -447,6 +448,75 @@ static void test_camera(void) {
     printf("camera ok\n");
 }
 
+/* The Q8.8 -> whole-pixel sprite mapping: the body keeps its fraction and the
+ * camera keeps its own, so the pair has to be subtracted before rounding. */
+static void test_camera_subpixel_mapping(void) {
+    VxpeCamera2D c;
+    vxpe_cam_init(&c, FB_W, FB_H, 4000, 4000);
+    vxpe_cam_snap(&c, 300, 200);
+
+    /* An integer camera and an integer body must agree with the classic mapping
+     * exactly, or every existing sample would move when this lands. */
+    const int cx = vxpe_cam_x(&c), cy = vxpe_cam_y(&c);
+    assert(vxpe_cam_to_screen_x_q8(&c, (int32_t)(cx + 7) << 8) == 7);
+    assert(vxpe_cam_to_screen_y_q8(&c, (int32_t)(cy + 0) << 8) == 0);
+    assert(vxpe_cam_to_screen_x_q8(&c, (int32_t)(cx - 3) << 8) == -3);
+
+    /* Camera at 200.78 px, body at 210.00 px: truth is 9.22, so pixel 9. The
+     * integer camera floors the origin to 200 and hands back 10 - a whole pixel
+     * of slop on every sprite, in the same direction, every frame. */
+    c.x_q8 = 200 * 256 + 200;
+    c.shake_x_q8 = 0;
+    assert(vxpe_cam_x(&c) == 200);
+    assert(vxpe_cam_to_screen_x(&c, 210) == 10);
+    assert(vxpe_cam_to_screen_x_q8(&c, 210 * 256) == 9);
+
+    /* The body's own fraction is honoured too: 210.70 against 200.78 is 9.92,
+     * which is pixel 10, while rounding each side first would give 211 - 201. */
+    assert(vxpe_cam_to_screen_x_q8(&c, 210 * 256 + 180) == 10);
+
+    /* Shake is part of the origin, not an afterthought added to the result. */
+    c.x_q8 = 200 * 256;
+    c.shake_x_q8 = 200;                      /* origin 200.78 */
+    assert(vxpe_cam_to_screen_x_q8(&c, 210 * 256) == 9);
+    c.shake_x_q8 = -200;                     /* origin 199.22 -> 10.78 -> 11 */
+    assert(vxpe_cam_to_screen_x_q8(&c, 210 * 256) == 11);
+
+    /* A camera easing at a sub-pixel rate must slide a static prop one pixel at
+     * a time, never zero and then two, and must land on the exact rounded
+     * difference at every step. */
+    vxpe_cam_init(&c, FB_W, FB_H, 4000, 4000);
+    c.y_q8 = 0;
+    c.shake_x_q8 = 0;
+    c.shake_y_q8 = 0;
+    const int32_t prop_q8 = 600 << 8;
+    int prev = vxpe_cam_to_screen_x_q8(&c, prop_q8);
+    int moves = 0, stalls = 0;
+    bool bounded = true, exact = true, forward = true;
+    for (int i = 0; i < 4000; ++i) {
+        c.x_q8 += 11;
+        const int s = vxpe_cam_to_screen_x_q8(&c, prop_q8);
+        if (s > prev) forward = false;            /* camera only advances right */
+        const int d = prev - s;
+        if (d > 1) bounded = false;
+        if (d == 0) ++stalls; else ++moves;
+        if (s != vxpe_spx_round_q8(prop_q8 - c.x_q8)) exact = false;
+        prev = s;
+    }
+    assert(bounded);
+    assert(exact);
+    assert(forward);
+    assert(prev == 600 - 172);                   /* 44000 units = 171.88 px */
+    /* 172 pixels of travel spread over 4000 ticks: the prop is never frozen for
+     * more than a handful of frames at a time. */
+    assert(moves == 172);
+    assert(stalls == 4000 - 172);
+    /* A null camera must not fault, and still snap to whole pixels. */
+    assert(vxpe_cam_to_screen_x_q8(nullptr, 256 + 200) == 2);
+    assert(vxpe_cam_to_screen_y_q8(nullptr, 256 - 200) == 0);
+    printf("camera subpixel mapping ok\n");
+}
+
 /* --- body ---------------------------------------------------------------- */
 
 static VxpeTilemap2D g_body_map;
@@ -785,6 +855,7 @@ int main(void) {
     test_blit_identity();
     test_tilemap();
     test_camera();
+    test_camera_subpixel_mapping();
     test_body();
     printf("action2d regression passed\n");
     return 0;

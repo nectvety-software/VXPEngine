@@ -16,4 +16,10 @@ Date: 2026-09-14
 
 Artifact: `dist-installer/VXPEngine-2.0.0-Setup.exe`
 
+> Superseded packaging note (2026-10-23): the single-file bootstrapper was
+> retired and `VXPEngine-2.0.0-x64.msi` is now the only Windows artifact, with
+> the setup wizard linked into the MSI itself. Everything above describes the
+> bootstrapper build it names; re-run the gates against a new MSI before quoting
+> these results for a current package.
+
 SHA-256: `80416A5FDAAF10E82609640F1989A40E38F83414D883084DBAE28DAAFFBEA89E`

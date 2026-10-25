@@ -281,6 +281,96 @@ CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpDungeonFx.cpp.s"
 	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\graphics\VxpDungeonFx.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\graphics\VxpDungeonFx.cpp.s
 
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/flags.make
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/includes_CXX.rsp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj: D:/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj -MF CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp.obj.d -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp.obj -c D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp > CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp.i
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpTilemap2D.cpp.s
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/flags.make
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/includes_CXX.rsp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj: D:/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj -MF CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp.obj.d -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp.obj -c D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp > CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp.i
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCamera2D.cpp.s
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/flags.make
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/includes_CXX.rsp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj: D:/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj -MF CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp.obj.d -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp.obj -c D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp > CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp.i
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpBody2D.cpp.s
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/flags.make
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/includes_CXX.rsp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj: D:/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj -MF CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp.obj.d -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp.obj -c D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp > CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp.i
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpCombat2D.cpp.s
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/flags.make
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/includes_CXX.rsp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj: D:/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj -MF CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp.obj.d -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp.obj -c D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp > CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp.i
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpInputMap2D.cpp.s
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/flags.make
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/includes_CXX.rsp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj: D:/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj: CMakeFiles/vxpgdx_test_runtime.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj -MF CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp.obj.d -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp.obj -c D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp > CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp.i
+
+CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp -o CMakeFiles\vxpgdx_test_runtime.dir\D_\MRE\VXPEngine\engine\coremre\src\action2d\VxpHud2D.cpp.s
+
 # Object files for target vxpgdx_test_runtime
 vxpgdx_test_runtime_OBJECTS = \
 "CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpColorGrade.cpp.obj" \
@@ -296,7 +386,13 @@ vxpgdx_test_runtime_OBJECTS = \
 "CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.cpp.obj" \
 "CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpRaycast3D.cpp.obj" \
 "CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpSuperScaler.cpp.obj" \
-"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpDungeonFx.cpp.obj"
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpDungeonFx.cpp.obj" \
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj" \
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj" \
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj" \
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj" \
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj" \
+"CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj"
 
 # External object files for target vxpgdx_test_runtime
 vxpgdx_test_runtime_EXTERNAL_OBJECTS =
@@ -315,9 +411,15 @@ libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/en
 libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpRaycast3D.cpp.obj
 libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpSuperScaler.cpp.obj
 libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpDungeonFx.cpp.obj
+libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj
+libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj
+libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj
+libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj
+libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj
+libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj
 libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/build.make
 libvxpgdx_test_runtime.a: CMakeFiles/vxpgdx_test_runtime.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX static library libvxpgdx_test_runtime.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\MRE\VXPEngine\tmp\host25d-mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Linking CXX static library libvxpgdx_test_runtime.a"
 	$(CMAKE_COMMAND) -P CMakeFiles\vxpgdx_test_runtime.dir\cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\vxpgdx_test_runtime.dir\link.txt --verbose=$(VERBOSE)
 

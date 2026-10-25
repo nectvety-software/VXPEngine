@@ -1,0 +1,11 @@
+facts asserted: 29
+scaled mode: keeps 128/160 columns, 128/144 rows; drops 32 + 16
+crop mode: 1:1, 16 columns cut each side, 16 rows cut in total
+blend native_pixels_native_mask_0xF7DE: mask 0xF7DE order native max {'r': 0, 'g': 0, 'b': 0} mean {'r': 0.0, 'g': 0.0, 'b': 0.0} over 5115 pairs
+blend native_pixels_0x7BEF: mask 0x7BEF order native max {'r': 8, 'g': 33, 'b': 16} mean {'r': 0.7851, 'g': 3.5941, 'b': 5.5977} over 5115 pairs
+blend native_pixels_upstream_mask: mask 0xDEF6 order native max {'r': 2, 'g': 36, 'b': 20} mean {'r': 0.2186, 'g': 3.8583, 'b': 4.7914} over 5115 pairs
+blend swapped_pixels_upstream_mask: mask 0xDEF6 order swapped max {'r': 0, 'g': 4, 'b': 0} mean {'r': 0.0, 'g': 0.897, 'b': 0.0} over 5115 pairs
+blend swapped_pixels_native_mask_0xF7DE: mask 0xF7DE order swapped max {'r': 18, 'g': 36, 'b': 20} mean {'r': 9.6684, 'g': 3.8583, 'b': 4.7767} over 5115 pairs
+chunk lines: README 8 vs source 16 -> agree=False
+wrote D:\MRE\VXPEngine\reports\espboy-gg-survey\survey.json
+PASS_ALL

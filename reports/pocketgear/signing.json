@@ -1,0 +1,152 @@
+{
+  "package": {
+    "path": "examples/PocketGearDemo/build-arm/main/pocket_gear.vxp",
+    "bytes": 395343,
+    "sha256": "65cfbbef2f4ade4081d98b10a68497e36c496a3c18b98d0bca1c586dc8546c1d"
+  },
+  "app_id": "7490181",
+  "vendor": "VXPstore",
+  "unsigned_will_run": "UNSIGNED (all-zero sig) - retail will NOT open.",
+  "engine_signed": {
+    "identity": "7490181-VXPstore",
+    "output": "examples/PocketGearDemo/build-arm-signed/main/pocket_gear-signed.vxp",
+    "info": {
+      "File": "D:\\MRE\\VXPEngine\\examples\\PocketGearDemo\\build-arm-signed\\main\\pocket_gear-signed.vxp",
+      "Size": "395333  tagpos=394924  const=B4564445313064000000",
+      "Sig": "64/64 nonzero SIGNED  head=4FCE6A8B33279622",
+      "Hash3MD5": "AF0BBB9A55826D0E14E713B1254219C2",
+      "dev": "VXPstore",
+      "name": "pocket_gear",
+      "imsi": "*",
+      "S30+": "PASS (retail opens on 225/220/230)"
+    },
+    "will_run": "retail REFUSES (sig does not decrypt with the in-ROM retail key)",
+    "container": {
+      "bytes": 395333,
+      "size_delta": -10,
+      "tag_diff_count": 133,
+      "tag_diffs": [
+        [
+          394961,
+          1,
+          100
+        ],
+        [
+          395037,
+          12,
+          2
+        ],
+        [
+          395041,
+          57,
+          42
+        ],
+        [
+          395042,
+          49,
+          0
+        ],
+        [
+          395043,
+          50,
+          19
+        ],
+        [
+          395044,
+          51,
+          0
+        ],
+        [
+          395045,
+          52,
+          0
+        ],
+        [
+          395046,
+          53,
+          0
+        ],
+        [
+          395047,
+          54,
+          24
+        ],
+        [
+          395048,
+          55,
+          0
+        ],
+        [
+          395049,
+          56,
+          0
+        ],
+        [
+          395050,
+          57,
+          0
+        ]
+      ],
+      "certid_tag_set": true,
+      "signature_bytes_changed": 76,
+      "wrote_outside_signature_field": [
+        395247,
+        395248,
+        395249,
+        395250,
+        395251,
+        395252,
+        395253,
+        395321,
+        395322,
+        395323,
+        395331,
+        395332
+      ]
+    },
+    "byte_neutral": false
+  },
+  "retail_signed": {
+    "path": "examples/PocketGearDemo/build-arm-signed/main/pocket_gear-retail.vxp",
+    "result": "KQ=MAY-ZIN-MO",
+    "check_key": "** KEY RETAIL ** - signs files that RUN ON EVERY retail S30+ phone (225/220/230)",
+    "info": {
+      "File": "D:\\MRE\\VXPEngine\\examples\\PocketGearDemo\\build-arm-signed\\main\\pocket_gear-retail.vxp",
+      "Size": "395343  tagpos=394924  const=B4564445313001000000",
+      "Sig": "64/64 nonzero SIGNED  head=0D8FECEADB8516AE",
+      "Hash3MD5": "BAAEB9028896F6149786BF01FDA16794",
+      "dev": "VXPstore",
+      "name": "pocket_gear",
+      "imsi": "91234567890",
+      "S30+": "PASS (retail opens on 225/220/230)"
+    },
+    "will_run": "** RETAIL WILL OPEN ** - one file runs on every S30+ phone (225/220/230)",
+    "container": {
+      "bytes": 395343,
+      "size_delta": 0,
+      "tag_diff_count": 1,
+      "tag_diffs": [
+        [
+          394961,
+          1,
+          100
+        ]
+      ],
+      "certid_tag_set": true,
+      "signature_bytes_changed": 64,
+      "wrote_outside_signature_field": []
+    }
+  },
+  "behaviour": {
+    "frames_matched": 5,
+    "frames": {
+      "card": "8483a4a8d916b1229eea91508f54ad57037b72bb6ac523a94e56a0465ae5de5a",
+      "card-again": "8483a4a8d916b1229eea91508f54ad57037b72bb6ac523a94e56a0465ae5de5a",
+      "crop-y0": "f352fa5b958412c60ca19ef2ea6e139206afe2e4c138ffa41b59d14622369a89",
+      "crop-y16": "fe9589516a81cc25e0d2bf0738840283b52a9b98145d9db4acbf8f384a8474d7",
+      "crop-y8": "c0146fc21b77fdc12698ebee7ced8ae7d28c98bdbae7c99f759a90bef34f754f"
+    },
+    "shots": ""
+  },
+  "failed": []
+}

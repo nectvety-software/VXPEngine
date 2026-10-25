@@ -43,6 +43,17 @@ Kết hợp với Stage2D cho parallax, Scene25D cho chiều sâu,
 Light2D/Vfx2D cho ánh sáng/phép thuật và Cinematic2D cho camera impact.
 Các bộ chỉnh màu không bổ sung renderer 3D hay tái tạo tự động game từ video.
 
+## Palette index và dither cho pixel art
+
+`graphics/VxpPalette2D.h` giữ asset trong palette gốc lúc chạy: sprite đánh
+chỉ số 1 byte/pixel, `vxpe_pal_lock_rect` ép một vùng framebuffer về palette
+32 mục, `vxpe_pal_lock_rect_dither` xen hai màu gần nhất theo Bayer 4x4 thay
+vì trộn ra màu ngoài ramp, và `vxpe_pal_ramp` dựng ramp có trôi hue bằng số
+nguyên. Cùng ma trận Bayer với `VxpRender2D`, nên mọi lớp dither trong một
+frame dùng chung một pha điểm ảnh. Di chuyển dưới 1 px xử lý bằng
+`graphics/VxpSubpix2D.h` (giữ phần dư Q8.8, làm tròn một lần sau khi trừ gốc
+camera). Số đo và ảnh kiểm chứng: [PIXEL_JOINT_TECHNIQUE.md](PIXEL_JOINT_TECHNIQUE.md).
+
 ## Kiểm tra
 
 Preset **Game · Urban Toon / VXPE_ARTSTYLE_URBAN_TOON** bổ sung màu đô thị
@@ -52,3 +63,11 @@ vàng/cyan/magenta, viền mực 2px và fog xanh. Renderer mesh/UV mới nằm 
 - `reports/harness_game_art_styles.py`: palette, alpha, kích thước và tích hợp editor.
 - CMake/CTest trong `engine/coremre/tests`: identity RGB565 toàn miền,
   clipping, stride/padding và giá trị biên.
+- `reports/harness_pixelart_sheet.py`: dựng `vxpe_pixelart_sheet` rồi kiểm tra
+  bằng mắt trên ảnh contact sheet 640×768 (PPM + PNG), kèm kiểm đếm số pixel
+  thực sự đổi màu ở từng panel để "không phát minh màu" không thể pass vì
+  vùng vẽ rỗng.
+- `reports/harness_pixeljoint_survey.py`: đo lại sample 10 ảnh trang chủ Pixel
+  Joint (số màu, độ phủ 10 màu đầu, bảo hoà hai đầu ramp, độ trôi hue trong
+  một cụm hue) và ghi `reports/pixeljoint-survey/survey.json` — nguồn cho mọi
+  con số trong `PIXEL_JOINT_TECHNIQUE.md` và preset ramp mặc định.

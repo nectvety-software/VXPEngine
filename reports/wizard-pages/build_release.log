@@ -1,0 +1,167 @@
+[Verify] Frozen GUI, private-key exclusion and SDK dispatcher
+VPE Pixel payload: {'library': 1367, 'tools': 17}
+{"gui_subsystem": "WINDOWS_GUI", "private_keys_in_release": 0, "sdk_tool_probe": "OK", "arm_toolchain_probe": "OK", "gui_startup_probe": "OK", "qt_msvc_runtime": "MATCHED", "qt_system_icu": "OK", "qt_collision_probe": "OK", "run_build_dynamic_imports": "OK"}
+[Verify] Build MedievalArcheryDemo with the packaged toolchain
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/arm-none-eabi-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/arm-none-eabi-g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/build-probe/build-arm
+[1/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/gameplay/InteractionTracker.cpp.obj
+[2/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/gameplay/GameplayEventBus.cpp.obj
+[3/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/gameplay/StateMachine.cpp.obj
+[4/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSubpix2D.cpp.obj
+[5/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/Color.cpp.obj
+[6/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpPalette2D.cpp.obj
+[7/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/CameraEffects.cpp.obj
+[8/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/FontManager.cpp.obj
+[9/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpColorGrade.cpp.obj
+[10/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/DirtyGrid.cpp.obj
+[11/88] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/StaticTilemapLayerCache.cpp.obj
+[12/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpStage2D.cpp.obj
+[13/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/core/PhysicsActor.cpp.obj
+[14/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSurface2D.cpp.obj
+[15/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/Font5x7.cpp.obj
+[16/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpRender2D.cpp.obj
+[17/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/core/Scene.cpp.obj
+[18/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpDungeonFx.cpp.obj
+[19/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/Camera2D.cpp.obj
+[20/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/core/SceneManager.cpp.obj
+[21/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpCinematic2D.cpp.obj
+[22/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSuperScaler.cpp.obj
+[23/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpRaycast3D.cpp.obj
+[24/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpLight2D.cpp.obj
+[25/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpArtStyle.cpp.obj
+[26/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpActorSprite2D.cpp.obj
+[27/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpScene25D.cpp.obj
+[28/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpPixelFont.cpp.obj
+[29/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/action2d/VxpTilemap2D.cpp.obj
+[30/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/action2d/VxpCamera2D.cpp.obj
+[31/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSoft3D.cpp.obj
+[32/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpStory2D.cpp.obj
+[33/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSpriteFx.cpp.obj
+[34/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/action2d/VxpBody2D.cpp.obj
+[35/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/action2d/VxpCombat2D.cpp.obj
+[36/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/action2d/VxpInputMap2D.cpp.obj
+[37/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpVfx2D.cpp.obj
+[38/88] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/particles/VxpParticlePool.cpp.obj
+[39/88] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/particles/ParticleEmitter.cpp.obj
+[40/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpToon3D.cpp.obj
+[41/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/action2d/VxpHud2D.cpp.obj
+[42/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIButton.cpp.obj
+[43/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UILayout.cpp.obj
+[44/88] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIPaddingContainer.cpp.obj
+[45/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UICheckBox.cpp.obj
+[46/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UISpriteRef.cpp.obj
+[47/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UISprite.cpp.obj
+[48/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIAnchorLayout.cpp.obj
+[49/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIPanel.cpp.obj
+[50/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIManager.cpp.obj
+[51/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UILabel.cpp.obj
+[52/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIGridLayout.cpp.obj
+[53/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchEventDispatcher.cpp.obj
+[54/88] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIHorizontalLayout.cpp.obj
+[55/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UISpriteRow.cpp.obj
+[56/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchEventQueue.cpp.obj
+[57/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UITouchButton.cpp.obj
+[58/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchManager.cpp.obj
+[59/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchCalibration.cpp.obj
+[60/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchStateMachine.cpp.obj
+[61/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/ActorTouchController.cpp.obj
+[62/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UITouchSlider.cpp.obj
+[63/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UITouchCheckbox.cpp.obj
+[64/88] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformCapabilities.cpp.obj
+[65/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/SensorActor.cpp.obj
+[66/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/RigidActor.cpp.obj
+[67/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIVerticalLayout.cpp.obj
+[68/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp.obj
+In file included from C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp:11:
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp: In function 'void pixelroot32::core::logging::platformPrint(const char*)':
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp:51:21: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   51 |         vm_log_info("%s", text);
+      |                     ^~~~
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/mre/include/vmlog.h:113:94: note: in definition of macro 'vm_log_info'
+  113 | #define vm_log_info(...)                if(_vm_log_module(__FILE__, __LINE__)) _vm_log_info( __VA_ARGS__)
+      |                                                                                              ^~~~~~~~~~~
+[69/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/TilePixelCollision.cpp.obj
+[70/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/CollisionPrimitives.cpp.obj
+[71/88] Building CXX object mreapi/CMakeFiles/mreapi.dir/null.cpp.obj
+[72/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/SpatialGrid.cpp.obj
+[73/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/StaticActor.cpp.obj
+[74/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/TileCollisionBuilder.cpp.obj
+[75/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/TileConsumptionHelper.cpp.obj
+[76/88] Building C object main/CMakeFiles/main.dir/__/common/gccmain.c.obj
+[77/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/CollisionSystem.cpp.obj
+[78/88] Linking CXX static library mreapi\libmreapi.a
+[79/88] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/KinematicActor.cpp.obj
+[80/88] Generating null.cpp
+[81/88] Building CXX object resources/CMakeFiles/resources.dir/null.cpp.obj
+[82/88] Linking CXX static library libcoremre.a
+[83/88] Linking CXX static library resources\resources.res
+RESOURCE  : 10 entries
+OUTPUT    : C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\build-probe\build-arm\resources\resources.res
+[84/88] Building C object main/CMakeFiles/main.dir/__/src/main.c.obj
+[85/88] Linking CXX executable main\main.axf
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-closer.o): in function `_close_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/closer.c:47:(.text+0xc): warning: _close is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-fstatr.o): in function `_fstat_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/fstatr.c:55:(.text+0xe): warning: _fstat is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): in function `_getpid_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/signalr.c:83:(.text+0x2e): warning: _getpid is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-isattyr.o): in function `_isatty_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/isattyr.c:52:(.text+0xc): warning: _isatty is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): in function `_kill_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/signalr.c:53:(.text+0xe): warning: _kill is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-lseekr.o): in function `_lseek_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/lseekr.c:49:(.text+0x10): warning: _lseek is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-readr.o): in function `_read_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/readr.c:49:(.text+0x10): warning: _read is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-writer.o): in function `_write_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/writer.c:49:(.text+0x10): warning: _write is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+[86/88] Generating null_main_vxp.cpp
+[87/88] Building CXX object main/CMakeFiles/main_vxp.dir/null_main_vxp.cpp.obj
+[88/88] Linking CXX static library main\arrowfall_duel.vxp
+FORMAT    : MRE VXP (GCC/ARM ELF32)
+APP ID    : 7734021
+VENDOR    : VXPstore
+OUTPUT    : C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\build-probe\build-arm\main\arrowfall_duel.vxp
+[Package] Generate integrity manifest
+[Installer] Harvest runtime and compile MSI
+Windows Installer XML Toolset Toolset Harvester version 3.14.1.8722
+Copyright (c) .NET Foundation and contributors. All rights reserved.
+
+stage-files.wxs
+VXPEngine.wxs
+VXPEngineUi.wxs
+D:\MRE\VXPEngine\packaging\windows\VXPEngine.wxs(12) : warning LGHT1076 : ICE61: This product should remove only older versions of itself. The Maximum version is not less than the current product. (2.0.0 2.0.0)
+[Installer UI] VXPEngine-2.0.0-x64.msi: 22 wizard pages, 215 controls, 130 publish rows
+
+
+Package       : D:\MRE\VXPEngine\dist-installer\VXPEngine-2.0.0-x64.msi
+Dialogs       : 22
+Controls      : 215
+ControlEvents : 130
+Pages         : WelcomeDlg,InstallDirDlg,VerifyReadyDlg,ProgressDlg,ExitDialog
+
+[DONE] D:\MRE\VXPEngine\dist-installer\VXPEngine-2.0.0-x64.msi
+[SHA256] F73DF490883AE3F01E3D1DF267A6C3D1587B7A1AA512D713D667F1FCC70D3505
+
+

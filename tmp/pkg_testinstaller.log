@@ -1,0 +1,3 @@
+VPE Pixel payload: {'library': 1367, 'tools': 17}
+{"gui_subsystem": "WINDOWS_GUI", "private_keys_in_release": 0, "sdk_tool_probe": "OK", "arm_toolchain_probe": "OK", "gui_startup_probe": "OK", "qt_msvc_runtime": "MATCHED", "qt_system_icu": "OK", "qt_collision_probe": "OK", "run_build_dynamic_imports": "OK"}
+PASS: non-elevated MSI extraction -> GUI/SDK/Qt collision smoke

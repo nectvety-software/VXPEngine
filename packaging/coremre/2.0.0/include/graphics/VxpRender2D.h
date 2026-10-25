@@ -43,6 +43,16 @@ typedef enum VxpeBlendMode {
     VXPE_BLEND_MULTIPLY = 3
 } VxpeBlendMode;
 
+/*
+ * Cluster-ordered Bayer matrices, values normalised to 0..15 and 0..63.
+ * Defined here because this module owns them and the gradient, the overlay
+ * fade and both blit paths threshold against them; VxpPalette2D re-exports the
+ * same pair so an indexed layer keeps one screen phase with the RGB565 layers.
+ * Two different matrices on the same frame read as noise.
+ */
+extern const uint8_t vxpe_bayer4[16];
+extern const uint8_t vxpe_bayer8[64];
+
 typedef struct VxpeBlit565 {
     VxpeRectI src;
     int16_t dst_x;
@@ -50,7 +60,8 @@ typedef struct VxpeBlit565 {
     uint16_t dst_w;
     uint16_t dst_h;
     uint16_t tint565;   /* 0xFFFF = neutral */
-    uint8_t alpha;      /* 0..255 */
+    uint8_t alpha;      /* 0..255 coverage, honoured by every mode incl. COPY:
+                         * 0 draws nothing, so a plain blit must pass 255. */
     uint8_t blend;      /* VxpeBlendMode */
     uint8_t flip_x;
     uint8_t flip_y;
@@ -59,6 +70,13 @@ typedef struct VxpeBlit565 {
     int16_t clip_y;
     uint16_t clip_w;
     uint16_t clip_h;
+    /* 1 = Bayer-threshold the coverage instead of blending it. A pixel is then
+     * either drawn at full strength or skipped, so a fading sprite keeps its
+     * exact source colours instead of mixing a third colour into every edge -
+     * what pixel art uses for dissolves and for fades that must stay on
+     * palette. Meaningless at alpha == 255, which still draws everything.
+     * Appended last: existing callers zero-initialise the struct. */
+    uint8_t dither;
 } VxpeBlit565;
 
 /*
@@ -119,6 +137,19 @@ void vxpe2d_gradient_vertical_dithered(
 
 /* Blend a solid colour over a rectangle. */
 void vxpe2d_overlay_rect(
+    uint16_t* fb, int fb_w, int fb_h,
+    int x, int y, int w, int h,
+    uint16_t color, uint8_t alpha, uint8_t blend_mode);
+
+/*
+ * Same rectangle, but the coverage is Bayer-thresholded instead of blended: each
+ * pixel is either untouched or takes the full blend. A fade drawn this way never
+ * invents the in-between colour that alpha blending would produce, which is what
+ * keeps a darkening or damage tint readable on a low-colour-depth screen. The
+ * threshold comes from the same 4x4 matrix the gradients and the indexed sprites
+ * use, so overlapping dithered layers stay in phase.
+ */
+void vxpe2d_overlay_rect_dithered(
     uint16_t* fb, int fb_w, int fb_h,
     int x, int y, int w, int h,
     uint16_t color, uint8_t alpha, uint8_t blend_mode);

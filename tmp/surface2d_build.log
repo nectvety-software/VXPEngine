@@ -1,0 +1,112 @@
+[1/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/gameplay/GameplayEventBus.cpp.obj
+[2/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/gameplay/InteractionTracker.cpp.obj
+[3/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/gameplay/StateMachine.cpp.obj
+[4/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/Camera2D.cpp.obj
+[5/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/core/PhysicsActor.cpp.obj
+[6/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/core/Scene.cpp.obj
+[7/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/core/SceneManager.cpp.obj
+[8/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/Color.cpp.obj
+[9/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/CameraEffects.cpp.obj
+[10/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/DirtyGrid.cpp.obj
+[11/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/Font5x7.cpp.obj
+[12/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/FontManager.cpp.obj
+[13/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpColorGrade.cpp.obj
+[14/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/StaticTilemapLayerCache.cpp.obj
+[15/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpStage2D.cpp.obj
+[16/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpRender2D.cpp.obj
+[17/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpSurface2D.cpp.obj
+[18/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpArtStyle.cpp.obj
+[19/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpScene25D.cpp.obj
+[20/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpSuperScaler.cpp.obj
+[21/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpRaycast3D.cpp.obj
+[22/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpDungeonFx.cpp.obj
+[23/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpCinematic2D.cpp.obj
+[24/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpLight2D.cpp.obj
+[25/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpActorSprite2D.cpp.obj
+[26/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpToon3D.cpp.obj
+[27/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpSpriteFx.cpp.obj
+[28/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpSoft3D.cpp.obj
+[29/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpPixelFont.cpp.obj
+[30/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpStory2D.cpp.obj
+[31/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/action2d/VxpCamera2D.cpp.obj
+[32/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/action2d/VxpTilemap2D.cpp.obj
+[33/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/VxpVfx2D.cpp.obj
+[34/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/action2d/VxpBody2D.cpp.obj
+[35/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/action2d/VxpInputMap2D.cpp.obj
+[36/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/action2d/VxpCombat2D.cpp.obj
+[37/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/particles/ParticleEmitter.cpp.obj
+[38/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/action2d/VxpHud2D.cpp.obj
+[39/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/particles/VxpParticlePool.cpp.obj
+[40/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIButton.cpp.obj
+[41/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UICheckBox.cpp.obj
+[42/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIAnchorLayout.cpp.obj
+[43/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIGridLayout.cpp.obj
+[44/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UILabel.cpp.obj
+[45/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UILayout.cpp.obj
+[46/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIHorizontalLayout.cpp.obj
+[47/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIManager.cpp.obj
+[48/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIPaddingContainer.cpp.obj
+[49/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIPanel.cpp.obj
+[50/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UISpriteRef.cpp.obj
+[51/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UISprite.cpp.obj
+[52/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UISpriteRow.cpp.obj
+[53/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UITouchButton.cpp.obj
+[54/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UITouchCheckbox.cpp.obj
+[55/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UITouchSlider.cpp.obj
+[56/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/input/TouchEventDispatcher.cpp.obj
+[57/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/input/TouchCalibration.cpp.obj
+[58/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/input/TouchEventQueue.cpp.obj
+[59/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/input/TouchManager.cpp.obj
+[60/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/input/TouchStateMachine.cpp.obj
+[61/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/input/ActorTouchController.cpp.obj
+[62/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/graphics/ui/UIVerticalLayout.cpp.obj
+[63/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/CollisionPrimitives.cpp.obj
+[64/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/RigidActor.cpp.obj
+[65/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/KinematicActor.cpp.obj
+[66/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/CollisionSystem.cpp.obj
+[67/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/SensorActor.cpp.obj
+[68/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/StaticActor.cpp.obj
+[69/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/SpatialGrid.cpp.obj
+[70/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/TileCollisionBuilder.cpp.obj
+[71/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/platforms/PlatformCapabilities.cpp.obj
+[72/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/TileConsumptionHelper.cpp.obj
+[73/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/platforms/PlatformLog.cpp.obj
+In file included from D:/MRE/VXPEngine/engine/coremre/src/platforms/PlatformLog.cpp:11:
+D:/MRE/VXPEngine/engine/coremre/src/platforms/PlatformLog.cpp: In function 'void pixelroot32::core::logging::platformPrint(const char*)':
+D:/MRE/VXPEngine/engine/coremre/src/platforms/PlatformLog.cpp:51:21: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   51 |         vm_log_info("%s", text);
+      |                     ^~~~
+D:/MRE/template/XimikBoda/third_party/mre-sdk/app/include/vmlog.h:113:94: note: in definition of macro 'vm_log_info'
+  113 | #define vm_log_info(...)                if(_vm_log_module(__FILE__, __LINE__)) _vm_log_info( __VA_ARGS__)
+      |                                                                                              ^~~~~~~~~~~
+[74/86] Building CXX object mreapi/CMakeFiles/mreapi.dir/null.cpp.obj
+[75/86] Generating null.cpp
+[76/86] Linking CXX static library mreapi\libmreapi.a
+[77/86] Building CXX object resources/CMakeFiles/resources.dir/null.cpp.obj
+[78/86] Building CXX object coremre/CMakeFiles/coremre.dir/src/physics/TilePixelCollision.cpp.obj
+[79/86] Building C object main/CMakeFiles/main.dir/__/common/gccmain.c.obj
+[80/86] Building C object main/CMakeFiles/main.dir/__/src/main.c.obj
+[81/86] Linking CXX static library coremre\libcoremre.a
+[82/86] Linking CXX static library resources\resources.res
+RESOURCE  : 3 entries
+OUTPUT    : D:\MRE\VXPEngine\examples\Surface2DLab\build-arm\resources\resources.res
+[83/86] Linking CXX executable main\main.axf
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-closer.o): in function `_close_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/closer.c:47:(.text+0xc): warning: _close is not implemented and will always fail
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-lseekr.o): in function `_lseek_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/lseekr.c:49:(.text+0x10): warning: _lseek is not implemented and will always fail
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-readr.o): in function `_read_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/readr.c:49:(.text+0x10): warning: _read is not implemented and will always fail
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-writer.o): in function `_write_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/writer.c:49:(.text+0x10): warning: _write is not implemented and will always fail
+C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/msys64/mingw64/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+[84/86] Generating null_main_vxp.cpp
+[85/86] Building CXX object main/CMakeFiles/main_vxp.dir/null_main_vxp.cpp.obj
+[86/86] Linking CXX static library main\surface2d_lab.vxp
+FORMAT    : MRE VXP (GCC/ARM ELF32)
+APP ID    : 6053301
+VENDOR    : VXPstore
+OUTPUT    : D:\MRE\VXPEngine\examples\Surface2DLab\build-arm\main\surface2d_lab.vxp

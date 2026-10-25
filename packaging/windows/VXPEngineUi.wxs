@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The MSI is the only published artifact, so it carries its own wizard.
+     Double-clicking it gives the page set the retired NSIS build gave: welcome,
+     install folder, verify ready, progress, finish.
+
+     WixUI_InstallDir inserts a licence page between welcome and folder, and there is
+     no VXPEngine licence text to put on it, so the two publishes below rewire that hop
+     instead of shipping WiX's own licence.rtf - which would show the toolset's MIT
+     text as if it were the product's. Windows Installer paints the highest-ordered
+     NewDialog publish whose condition passes, and the stock WixUI pair is ordered 1,
+     so Order="2" with condition 1 is what makes Welcome/Next land on the folder page
+     and InstallDir/Back return to it rather than to a page that no longer opens.
+
+     The rest of the InstallDir / VerifyReady navigation is left to WiX's own publishes
+     on purpose. They key on WIXUI_INSTALLDIR_VALID, which ValidatePathAction sets while
+     the dialog is running, so overriding them with condition 1 would let the wizard
+     advance onto a path the engine already rejected.
+
+     This lives in its own fragment, not inline in VXPEngine.wxs, because the wizard
+     needs to be walked by eye against a throwaway package (packaging/windows/
+     test_wizard_ui.ps1 -Walk) before it is ever linked into a 600 MB product installer.
+     Two products compiling one fragment means the probe cannot drift from what ships. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <UI Id="VXPEngineWizard">
+      <UIRef Id="WixUI_InstallDir" />
+
+      <!-- The folder page edits the directory named here; the harvest in
+           build_release.ps1 drops every file under INSTALLFOLDER, so the two have to
+           agree. It travels inside the referenced UI element rather than sitting in a
+           second fragment of its own: light only merges fragments something points at,
+           and an unreferenced Property-only fragment silently never reaches the table -
+           which the WIXUI_INSTALLDIR check in installer_ui.ps1 caught as a missing
+           property, not as a missing fragment. -->
+      <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog"
+               Value="InstallDirDlg" Order="2">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog"
+               Value="WelcomeDlg" Order="2">1</Publish>
+    </UI>
+  </Fragment>
+</Wix>

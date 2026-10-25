@@ -399,6 +399,110 @@ vxpe_soft3d_regression/fast:
 .PHONY : vxpe_soft3d_regression/fast
 
 #=============================================================================
+# Target rules for targets named vxpe_action2d_regression
+
+# Build rule for target.
+vxpe_action2d_regression: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_action2d_regression
+.PHONY : vxpe_action2d_regression
+
+# fast build rule for target.
+vxpe_action2d_regression/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_regression.dir\build.make CMakeFiles/vxpe_action2d_regression.dir/build
+.PHONY : vxpe_action2d_regression/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_action2d_c_api
+
+# Build rule for target.
+vxpe_action2d_c_api: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_action2d_c_api
+.PHONY : vxpe_action2d_c_api
+
+# fast build rule for target.
+vxpe_action2d_c_api/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_c_api.dir\build.make CMakeFiles/vxpe_action2d_c_api.dir/build
+.PHONY : vxpe_action2d_c_api/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_combat2d_regression
+
+# Build rule for target.
+vxpe_combat2d_regression: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_combat2d_regression
+.PHONY : vxpe_combat2d_regression
+
+# fast build rule for target.
+vxpe_combat2d_regression/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_regression.dir\build.make CMakeFiles/vxpe_combat2d_regression.dir/build
+.PHONY : vxpe_combat2d_regression/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_combat2d_c_api
+
+# Build rule for target.
+vxpe_combat2d_c_api: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_combat2d_c_api
+.PHONY : vxpe_combat2d_c_api
+
+# fast build rule for target.
+vxpe_combat2d_c_api/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_c_api.dir\build.make CMakeFiles/vxpe_combat2d_c_api.dir/build
+.PHONY : vxpe_combat2d_c_api/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_input2d_regression
+
+# Build rule for target.
+vxpe_input2d_regression: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_input2d_regression
+.PHONY : vxpe_input2d_regression
+
+# fast build rule for target.
+vxpe_input2d_regression/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_regression.dir\build.make CMakeFiles/vxpe_input2d_regression.dir/build
+.PHONY : vxpe_input2d_regression/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_input2d_c_api
+
+# Build rule for target.
+vxpe_input2d_c_api: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_input2d_c_api
+.PHONY : vxpe_input2d_c_api
+
+# fast build rule for target.
+vxpe_input2d_c_api/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_c_api.dir\build.make CMakeFiles/vxpe_input2d_c_api.dir/build
+.PHONY : vxpe_input2d_c_api/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_hud2d_regression
+
+# Build rule for target.
+vxpe_hud2d_regression: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_hud2d_regression
+.PHONY : vxpe_hud2d_regression
+
+# fast build rule for target.
+vxpe_hud2d_regression/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_regression.dir\build.make CMakeFiles/vxpe_hud2d_regression.dir/build
+.PHONY : vxpe_hud2d_regression/fast
+
+#=============================================================================
+# Target rules for targets named vxpe_hud2d_c_api
+
+# Build rule for target.
+vxpe_hud2d_c_api: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 vxpe_hud2d_c_api
+.PHONY : vxpe_hud2d_c_api
+
+# fast build rule for target.
+vxpe_hud2d_c_api/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_c_api.dir\build.make CMakeFiles/vxpe_hud2d_c_api.dir/build
+.PHONY : vxpe_hud2d_c_api/fast
+
+#=============================================================================
 # Target rules for targets named vxpe_graphics_benchmark
 
 # Build rule for target.
@@ -410,6 +514,150 @@ vxpe_graphics_benchmark: cmake_check_build_system
 vxpe_graphics_benchmark/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_graphics_benchmark.dir\build.make CMakeFiles/vxpe_graphics_benchmark.dir/build
 .PHONY : vxpe_graphics_benchmark/fast
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.obj: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.obj
+
+# target to build an object file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.obj
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.i: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.i
+
+# target to preprocess a source file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.i
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.s: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.s
+
+# target to generate assembly for a file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.cpp.s
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.obj: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.obj
+
+# target to build an object file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.obj
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.i: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.i
+
+# target to preprocess a source file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.i
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.s: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.s
+
+# target to generate assembly for a file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.cpp.s
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.obj: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.obj
+
+# target to build an object file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.obj
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.i: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.i
+
+# target to preprocess a source file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.i
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.s: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.s
+
+# target to generate assembly for a file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.cpp.s
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.obj: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.obj
+
+# target to build an object file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.obj
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.i: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.i
+
+# target to preprocess a source file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.i
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.s: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.s
+
+# target to generate assembly for a file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.cpp.s
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.obj: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.obj
+
+# target to build an object file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.obj
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.i: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.i
+
+# target to preprocess a source file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.i
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.s: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.s
+
+# target to generate assembly for a file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.cpp.s
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.obj: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.obj
+
+# target to build an object file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.obj
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.i: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.i
+
+# target to preprocess a source file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.i
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.i
+
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.s: D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.s
+
+# target to generate assembly for a file
+D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.s
+.PHONY : D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.cpp.s
 
 D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpActorSprite2D.obj: D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpActorSprite2D.cpp.obj
 .PHONY : D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpActorSprite2D.obj
@@ -747,6 +995,54 @@ D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpgdx_test_runtime.dir\build.make CMakeFiles/vxpgdx_test_runtime.dir/D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.cpp.s
 .PHONY : D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.cpp.s
 
+vxpe_action2d_c_api.obj: vxpe_action2d_c_api.c.obj
+.PHONY : vxpe_action2d_c_api.obj
+
+# target to build an object file
+vxpe_action2d_c_api.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_c_api.dir\build.make CMakeFiles/vxpe_action2d_c_api.dir/vxpe_action2d_c_api.c.obj
+.PHONY : vxpe_action2d_c_api.c.obj
+
+vxpe_action2d_c_api.i: vxpe_action2d_c_api.c.i
+.PHONY : vxpe_action2d_c_api.i
+
+# target to preprocess a source file
+vxpe_action2d_c_api.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_c_api.dir\build.make CMakeFiles/vxpe_action2d_c_api.dir/vxpe_action2d_c_api.c.i
+.PHONY : vxpe_action2d_c_api.c.i
+
+vxpe_action2d_c_api.s: vxpe_action2d_c_api.c.s
+.PHONY : vxpe_action2d_c_api.s
+
+# target to generate assembly for a file
+vxpe_action2d_c_api.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_c_api.dir\build.make CMakeFiles/vxpe_action2d_c_api.dir/vxpe_action2d_c_api.c.s
+.PHONY : vxpe_action2d_c_api.c.s
+
+vxpe_action2d_regression.obj: vxpe_action2d_regression.cpp.obj
+.PHONY : vxpe_action2d_regression.obj
+
+# target to build an object file
+vxpe_action2d_regression.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_regression.dir\build.make CMakeFiles/vxpe_action2d_regression.dir/vxpe_action2d_regression.cpp.obj
+.PHONY : vxpe_action2d_regression.cpp.obj
+
+vxpe_action2d_regression.i: vxpe_action2d_regression.cpp.i
+.PHONY : vxpe_action2d_regression.i
+
+# target to preprocess a source file
+vxpe_action2d_regression.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_regression.dir\build.make CMakeFiles/vxpe_action2d_regression.dir/vxpe_action2d_regression.cpp.i
+.PHONY : vxpe_action2d_regression.cpp.i
+
+vxpe_action2d_regression.s: vxpe_action2d_regression.cpp.s
+.PHONY : vxpe_action2d_regression.s
+
+# target to generate assembly for a file
+vxpe_action2d_regression.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_action2d_regression.dir\build.make CMakeFiles/vxpe_action2d_regression.dir/vxpe_action2d_regression.cpp.s
+.PHONY : vxpe_action2d_regression.cpp.s
+
 vxpe_actor_sprite_regression.obj: vxpe_actor_sprite_regression.cpp.obj
 .PHONY : vxpe_actor_sprite_regression.obj
 
@@ -819,6 +1115,54 @@ vxpe_color_grade_regression.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_color_grade_regression.dir\build.make CMakeFiles/vxpe_color_grade_regression.dir/vxpe_color_grade_regression.cpp.s
 .PHONY : vxpe_color_grade_regression.cpp.s
 
+vxpe_combat2d_c_api.obj: vxpe_combat2d_c_api.c.obj
+.PHONY : vxpe_combat2d_c_api.obj
+
+# target to build an object file
+vxpe_combat2d_c_api.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_c_api.dir\build.make CMakeFiles/vxpe_combat2d_c_api.dir/vxpe_combat2d_c_api.c.obj
+.PHONY : vxpe_combat2d_c_api.c.obj
+
+vxpe_combat2d_c_api.i: vxpe_combat2d_c_api.c.i
+.PHONY : vxpe_combat2d_c_api.i
+
+# target to preprocess a source file
+vxpe_combat2d_c_api.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_c_api.dir\build.make CMakeFiles/vxpe_combat2d_c_api.dir/vxpe_combat2d_c_api.c.i
+.PHONY : vxpe_combat2d_c_api.c.i
+
+vxpe_combat2d_c_api.s: vxpe_combat2d_c_api.c.s
+.PHONY : vxpe_combat2d_c_api.s
+
+# target to generate assembly for a file
+vxpe_combat2d_c_api.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_c_api.dir\build.make CMakeFiles/vxpe_combat2d_c_api.dir/vxpe_combat2d_c_api.c.s
+.PHONY : vxpe_combat2d_c_api.c.s
+
+vxpe_combat2d_regression.obj: vxpe_combat2d_regression.cpp.obj
+.PHONY : vxpe_combat2d_regression.obj
+
+# target to build an object file
+vxpe_combat2d_regression.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_regression.dir\build.make CMakeFiles/vxpe_combat2d_regression.dir/vxpe_combat2d_regression.cpp.obj
+.PHONY : vxpe_combat2d_regression.cpp.obj
+
+vxpe_combat2d_regression.i: vxpe_combat2d_regression.cpp.i
+.PHONY : vxpe_combat2d_regression.i
+
+# target to preprocess a source file
+vxpe_combat2d_regression.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_regression.dir\build.make CMakeFiles/vxpe_combat2d_regression.dir/vxpe_combat2d_regression.cpp.i
+.PHONY : vxpe_combat2d_regression.cpp.i
+
+vxpe_combat2d_regression.s: vxpe_combat2d_regression.cpp.s
+.PHONY : vxpe_combat2d_regression.s
+
+# target to generate assembly for a file
+vxpe_combat2d_regression.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_combat2d_regression.dir\build.make CMakeFiles/vxpe_combat2d_regression.dir/vxpe_combat2d_regression.cpp.s
+.PHONY : vxpe_combat2d_regression.cpp.s
+
 vxpe_dungeonfx_regression.obj: vxpe_dungeonfx_regression.cpp.obj
 .PHONY : vxpe_dungeonfx_regression.obj
 
@@ -866,6 +1210,102 @@ vxpe_graphics_benchmark.s: vxpe_graphics_benchmark.cpp.s
 vxpe_graphics_benchmark.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_graphics_benchmark.dir\build.make CMakeFiles/vxpe_graphics_benchmark.dir/vxpe_graphics_benchmark.cpp.s
 .PHONY : vxpe_graphics_benchmark.cpp.s
+
+vxpe_hud2d_c_api.obj: vxpe_hud2d_c_api.c.obj
+.PHONY : vxpe_hud2d_c_api.obj
+
+# target to build an object file
+vxpe_hud2d_c_api.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_c_api.dir\build.make CMakeFiles/vxpe_hud2d_c_api.dir/vxpe_hud2d_c_api.c.obj
+.PHONY : vxpe_hud2d_c_api.c.obj
+
+vxpe_hud2d_c_api.i: vxpe_hud2d_c_api.c.i
+.PHONY : vxpe_hud2d_c_api.i
+
+# target to preprocess a source file
+vxpe_hud2d_c_api.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_c_api.dir\build.make CMakeFiles/vxpe_hud2d_c_api.dir/vxpe_hud2d_c_api.c.i
+.PHONY : vxpe_hud2d_c_api.c.i
+
+vxpe_hud2d_c_api.s: vxpe_hud2d_c_api.c.s
+.PHONY : vxpe_hud2d_c_api.s
+
+# target to generate assembly for a file
+vxpe_hud2d_c_api.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_c_api.dir\build.make CMakeFiles/vxpe_hud2d_c_api.dir/vxpe_hud2d_c_api.c.s
+.PHONY : vxpe_hud2d_c_api.c.s
+
+vxpe_hud2d_regression.obj: vxpe_hud2d_regression.cpp.obj
+.PHONY : vxpe_hud2d_regression.obj
+
+# target to build an object file
+vxpe_hud2d_regression.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_regression.dir\build.make CMakeFiles/vxpe_hud2d_regression.dir/vxpe_hud2d_regression.cpp.obj
+.PHONY : vxpe_hud2d_regression.cpp.obj
+
+vxpe_hud2d_regression.i: vxpe_hud2d_regression.cpp.i
+.PHONY : vxpe_hud2d_regression.i
+
+# target to preprocess a source file
+vxpe_hud2d_regression.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_regression.dir\build.make CMakeFiles/vxpe_hud2d_regression.dir/vxpe_hud2d_regression.cpp.i
+.PHONY : vxpe_hud2d_regression.cpp.i
+
+vxpe_hud2d_regression.s: vxpe_hud2d_regression.cpp.s
+.PHONY : vxpe_hud2d_regression.s
+
+# target to generate assembly for a file
+vxpe_hud2d_regression.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_hud2d_regression.dir\build.make CMakeFiles/vxpe_hud2d_regression.dir/vxpe_hud2d_regression.cpp.s
+.PHONY : vxpe_hud2d_regression.cpp.s
+
+vxpe_input2d_c_api.obj: vxpe_input2d_c_api.c.obj
+.PHONY : vxpe_input2d_c_api.obj
+
+# target to build an object file
+vxpe_input2d_c_api.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_c_api.dir\build.make CMakeFiles/vxpe_input2d_c_api.dir/vxpe_input2d_c_api.c.obj
+.PHONY : vxpe_input2d_c_api.c.obj
+
+vxpe_input2d_c_api.i: vxpe_input2d_c_api.c.i
+.PHONY : vxpe_input2d_c_api.i
+
+# target to preprocess a source file
+vxpe_input2d_c_api.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_c_api.dir\build.make CMakeFiles/vxpe_input2d_c_api.dir/vxpe_input2d_c_api.c.i
+.PHONY : vxpe_input2d_c_api.c.i
+
+vxpe_input2d_c_api.s: vxpe_input2d_c_api.c.s
+.PHONY : vxpe_input2d_c_api.s
+
+# target to generate assembly for a file
+vxpe_input2d_c_api.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_c_api.dir\build.make CMakeFiles/vxpe_input2d_c_api.dir/vxpe_input2d_c_api.c.s
+.PHONY : vxpe_input2d_c_api.c.s
+
+vxpe_input2d_regression.obj: vxpe_input2d_regression.cpp.obj
+.PHONY : vxpe_input2d_regression.obj
+
+# target to build an object file
+vxpe_input2d_regression.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_regression.dir\build.make CMakeFiles/vxpe_input2d_regression.dir/vxpe_input2d_regression.cpp.obj
+.PHONY : vxpe_input2d_regression.cpp.obj
+
+vxpe_input2d_regression.i: vxpe_input2d_regression.cpp.i
+.PHONY : vxpe_input2d_regression.i
+
+# target to preprocess a source file
+vxpe_input2d_regression.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_regression.dir\build.make CMakeFiles/vxpe_input2d_regression.dir/vxpe_input2d_regression.cpp.i
+.PHONY : vxpe_input2d_regression.cpp.i
+
+vxpe_input2d_regression.s: vxpe_input2d_regression.cpp.s
+.PHONY : vxpe_input2d_regression.s
+
+# target to generate assembly for a file
+vxpe_input2d_regression.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\vxpe_input2d_regression.dir\build.make CMakeFiles/vxpe_input2d_regression.dir/vxpe_input2d_regression.cpp.s
+.PHONY : vxpe_input2d_regression.cpp.s
 
 vxpe_pixel_font_regression.obj: vxpe_pixel_font_regression.cpp.obj
 .PHONY : vxpe_pixel_font_regression.obj
@@ -1260,11 +1700,19 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... test
+	@echo ... vxpe_action2d_c_api
+	@echo ... vxpe_action2d_regression
 	@echo ... vxpe_actor_sprite_regression
 	@echo ... vxpe_artstyle_regression
 	@echo ... vxpe_color_grade_regression
+	@echo ... vxpe_combat2d_c_api
+	@echo ... vxpe_combat2d_regression
 	@echo ... vxpe_dungeonfx_regression
 	@echo ... vxpe_graphics_benchmark
+	@echo ... vxpe_hud2d_c_api
+	@echo ... vxpe_hud2d_regression
+	@echo ... vxpe_input2d_c_api
+	@echo ... vxpe_input2d_regression
 	@echo ... vxpe_pixel_font_regression
 	@echo ... vxpe_raycast3d_regression
 	@echo ... vxpe_scatter_regression
@@ -1282,6 +1730,24 @@ help:
 	@echo ... vxpgdx_test_runtime
 	@echo ... vxpgdx_ui_arm_regression
 	@echo ... vxpgdx_vxtm3_regression
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.obj
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.i
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpBody2D.s
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.obj
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.i
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCamera2D.s
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.obj
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.i
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpCombat2D.s
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.obj
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.i
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpHud2D.s
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.obj
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.i
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpInputMap2D.s
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.obj
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.i
+	@echo ... D_/MRE/VXPEngine/engine/coremre/src/action2d/VxpTilemap2D.s
 	@echo ... D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpActorSprite2D.obj
 	@echo ... D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpActorSprite2D.i
 	@echo ... D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpActorSprite2D.s
@@ -1324,6 +1790,12 @@ help:
 	@echo ... D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.obj
 	@echo ... D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.i
 	@echo ... D_/MRE/VXPEngine/engine/coremre/src/graphics/VxpToon3D.s
+	@echo ... vxpe_action2d_c_api.obj
+	@echo ... vxpe_action2d_c_api.i
+	@echo ... vxpe_action2d_c_api.s
+	@echo ... vxpe_action2d_regression.obj
+	@echo ... vxpe_action2d_regression.i
+	@echo ... vxpe_action2d_regression.s
 	@echo ... vxpe_actor_sprite_regression.obj
 	@echo ... vxpe_actor_sprite_regression.i
 	@echo ... vxpe_actor_sprite_regression.s
@@ -1333,12 +1805,30 @@ help:
 	@echo ... vxpe_color_grade_regression.obj
 	@echo ... vxpe_color_grade_regression.i
 	@echo ... vxpe_color_grade_regression.s
+	@echo ... vxpe_combat2d_c_api.obj
+	@echo ... vxpe_combat2d_c_api.i
+	@echo ... vxpe_combat2d_c_api.s
+	@echo ... vxpe_combat2d_regression.obj
+	@echo ... vxpe_combat2d_regression.i
+	@echo ... vxpe_combat2d_regression.s
 	@echo ... vxpe_dungeonfx_regression.obj
 	@echo ... vxpe_dungeonfx_regression.i
 	@echo ... vxpe_dungeonfx_regression.s
 	@echo ... vxpe_graphics_benchmark.obj
 	@echo ... vxpe_graphics_benchmark.i
 	@echo ... vxpe_graphics_benchmark.s
+	@echo ... vxpe_hud2d_c_api.obj
+	@echo ... vxpe_hud2d_c_api.i
+	@echo ... vxpe_hud2d_c_api.s
+	@echo ... vxpe_hud2d_regression.obj
+	@echo ... vxpe_hud2d_regression.i
+	@echo ... vxpe_hud2d_regression.s
+	@echo ... vxpe_input2d_c_api.obj
+	@echo ... vxpe_input2d_c_api.i
+	@echo ... vxpe_input2d_c_api.s
+	@echo ... vxpe_input2d_regression.obj
+	@echo ... vxpe_input2d_regression.i
+	@echo ... vxpe_input2d_regression.s
 	@echo ... vxpe_pixel_font_regression.obj
 	@echo ... vxpe_pixel_font_regression.i
 	@echo ... vxpe_pixel_font_regression.s

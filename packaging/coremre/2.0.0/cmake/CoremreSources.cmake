@@ -13,6 +13,9 @@ set(COREMRE_SOURCES
   ${_COREMRE_ROOT}/src/graphics/FontManager.cpp
   ${_COREMRE_ROOT}/src/graphics/StaticTilemapLayerCache.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpRender2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpPalette2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpSubpix2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpSurface2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpColorGrade.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpStage2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpScene25D.cpp
@@ -24,10 +27,17 @@ set(COREMRE_SOURCES
   ${_COREMRE_ROOT}/src/graphics/VxpCinematic2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpLight2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpSpriteFx.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpSoft3D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpActorSprite2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpStory2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpPixelFont.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpVfx2D.cpp
+  ${_COREMRE_ROOT}/src/action2d/VxpTilemap2D.cpp
+  ${_COREMRE_ROOT}/src/action2d/VxpCamera2D.cpp
+  ${_COREMRE_ROOT}/src/action2d/VxpBody2D.cpp
+  ${_COREMRE_ROOT}/src/action2d/VxpCombat2D.cpp
+  ${_COREMRE_ROOT}/src/action2d/VxpInputMap2D.cpp
+  ${_COREMRE_ROOT}/src/action2d/VxpHud2D.cpp
   ${_COREMRE_ROOT}/src/graphics/particles/VxpParticlePool.cpp
   ${_COREMRE_ROOT}/src/graphics/particles/ParticleEmitter.cpp
   ${_COREMRE_ROOT}/src/graphics/ui/UIAnchorLayout.cpp

@@ -1,0 +1,143 @@
+== module A ==
+CAUGHT        overlay dark branch loses its factor two             FAIL: overlay (M=31) base 2 blend 20 -> 1, float formula gives 3
+CAUGHT        overlay light branch loses its factor two            FAIL: overlay (M=31) base 16 blend 0 -> 16, float formula gives 1
+CAUGHT        hard light reads the base instead of the blend       FAIL: hard light (M=31) base 0 blend 17 -> 0, float formula gives 3
+CAUGHT        soft light never takes the sqrt branch               FAIL: soft light (M=31) base 16 blend 0 -> 8, float formula gives 10
+CAUGHT        soft light never takes the square branch             FAIL: soft light (M=31) base 1 blend 21 -> 3, float formula gives 1
+CAUGHT        color burn stops inverting                           FAIL: color burn (M=31) base 0 blend 1 -> 31, float formula gives 0
+CAUGHT        screen is computed as multiply                       FAIL: screen (M=31) base 0 blend 2 -> 0, float formula gives 2
+CAUGHT        exclusion drops its factor two                       FAIL: exclusion (M=31) base 2 blend 20 -> 21, float formula gives 19
+CAUGHT        linear burn forgets to subtract the range            FAIL: linear burn (M=31) base 0 blend 2 -> 2, float formula gives 0
+CAUGHT        divide leaves an empty channel as the base           FAIL: divide (M=31) base 1 blend 0 -> 1, float formula gives 31
+CAUGHT        luminosity takes the blend's saturation              FAIL: luminosity from black drains any hue
+CAUGHT        hue takes the base's own hue                         FAIL: hue mode depends only on the base's saturation and lightness
+CAUGHT        dither phase reads layer coordinates                 FAIL: the dither phase stays anchored to screen coordinates
+CAUGHT        dithered cells keep partial coverage                 FAIL: a dithered blend layer owns exactly the cells the blitter owns
+CAUGHT        coverage blends backwards                            FAIL: a quarter coverage sits a quarter of the way from target to source
+CAUGHT        an id past the table falls back to the target        FAIL: an id past the table behaves like NORMAL: the blend lands on the target
+CAUGHT        the RGB565 layer's mask test is inverted             FAIL: the mask's set bit draws
+CAUGHT        the indexed layer's mask test is inverted            FAIL: an indexed layer's mask draws only the two bits that are set
+CAUGHT        an out-of-range palette index is drawn               FAIL: an out-of-range index leaves the target alone
+CAUGHT        clipping to the frame's right/bottom removed in both entry points FAIL: only the part of the layer inside the framebuffer is painted
+CAUGHT        the RGB565 entry point alone loses its right/bottom clip FAIL: only the part of the layer inside the framebuffer is painted
+CAUGHT        the indexed entry point alone loses its right/bottom clip FAIL: the indexed layer paints exactly the intersection
+CAUGHT        a zero stride is taken literally in the RGB565 layer FAIL: a stride of zero packs the rows at the layer width, not at 0
+CAUGHT        a zero stride is taken literally in the indexed layer FAIL: the indexed entry point reads stride 0 as the layer width too
+equivalent-expected full coverage takes the lerp instead of the shortcut
+equivalent-expected zero coverage takes the lerp instead of the shortcut
+== module B ==
+CAUGHT        bayer4's first two cells transposed                  FAIL: the built-in 4 x 4 table is the asset's bytes, cell for cell
+CAUGHT        the ownership step goes strict                       FAIL: Bayer 2x2 owns at its threshold and not one below
+CAUGHT        an empty draw owns the zero-threshold cell           FAIL: Bayer 2x2 paints nothing at coverage 0
+CAUGHT        a dithered fill with no coverage paints one cell per tile FAIL: coverage 0 fills nothing with any pattern
+CAUGHT        tiling takes a remainder instead of a mask           FAIL: a valid authored pattern still reads its own table at negative coordinates
+CAUGHT        the fill indexes its column without masking          FAIL: a clipped fill keeps the screen phase it was clipped at
+CAUGHT        the 4x4 descriptor's level shift is wrong            FAIL: built-in 1 reports level shift 4
+CAUGHT        ok() stops requiring self-consistency                FAIL: a mask wider than the size is rejected
+CAUGHT        init accepts a size that cannot tile by masking      FAIL: init() says yes to size 32 only when it is 2, 4, 8 or 16
+CAUGHT        the fill loses its right/bottom clip                 FAIL: a fill that overruns the window stops at its edge
+CAUGHT        the fill loses its left/top clamp                    FAIL: and its left/top clip holds: nothing wrote before the window
+equivalent-expected the full-coverage shortcut in owned() removed       
+== module B2 ==
+CAUGHT        both blend bodies ignore the pattern argument        FAIL: the same layer with the 4x4 pattern owns the 16-threshold cell too
+CAUGHT        an unusable pattern is trusted anyway                FAIL: a broken pattern falls back to the legacy rule
+CAUGHT        the RGB565 wrapper drops the pattern                 FAIL: the same layer with the 4x4 pattern owns the 16-threshold cell too
+CAUGHT        the indexed wrapper drops the pattern                FAIL: an indexed layer honours the pattern too
+== module C ==
+CAUGHT        luma drops its rounding half                         FAIL: pure red
+CAUGHT        luma swaps the green and blue weights                FAIL: pure green
+CAUGHT        luma reads green as a 5-bit field                    FAIL: white has luma 255, not 254
+CAUGHT        red widens like green                                FAIL: white has luma 255, not 254
+CAUGHT        the band index loses its repeat_disable clamp        FAIL: the ramp index picks the texel the clamped sampler picks
+CAUGHT        the band index divides by 256                        FAIL: the ramp index picks the texel the clamped sampler picks
+CAUGHT        the band index trusts a zero count                   FAIL: an empty map indexes 0 instead of running off a null ramp
+CAUGHT        the window lets the right edge overrun               FAIL: a window past the bottom-right edge stops at the edge
+CAUGHT        the window lets the bottom edge overrun              FAIL: a window past the bottom-right edge stops at the edge
+equivalent-expected the window accepts an empty or empty-sized target   
+CAUGHT        the RGB565 map writes one ramp entry everywhere      FAIL: every pixel becomes the ramp texel at its own luma
+CAUGHT        the palette remap stores the band index              FAIL: each palette entry takes the ramp colour at its own luma
+CAUGHT        the ramp builder accepts an unreachable length       FAIL: invalid ramp requests return 0 and write nothing
+CAUGHT        the ramp builder stops interpolating                 FAIL: a red-to-blue 5-ramp sits on the measured per-channel lerp
+equivalent-expected the ramp builder loses its last-key clamp           
+CAUGHT        the indexed map skips the palette snap               FAIL: 32 greys onto an 8-step ramp land on four per band
+CAUGHT        the indexed map leaves its LUT tail undefined        FAIL: the LUT tail past the palette is identity, not garbage
+CAUGHT        the indexed map samples the ramp one band short      FAIL: 32 greys onto an 8-step ramp land on four per band
+CAUGHT        the indexed map clamps its ramp length to the request FAIL: a 64-step ramp is clamped to 32
+CAUGHT        the indexed map resolves past the source palette     FAIL: and a source palette claiming 33 entries resolves 32
+CAUGHT        the indexed map drops the transparent pin            FAIL: and stays itself
+CAUGHT        the indexed map pins any index it is named           FAIL: and pins nothing, leaving index 0 to map normally
+CAUGHT        the indexed map accessor ignores the table           FAIL: and the plane matches the LUT byte for byte
+CAUGHT        the indexed plane loop ignores the table             FAIL: and the plane matches the LUT byte for byte
+CAUGHT        the indexed rect aliases a narrow stride             FAIL: a stride under the width is refused, not drawn
+CAUGHT        the indexed rect takes stride 0 literally            FAIL: and the plane matches the LUT byte for byte
+CAUGHT        the posterise dither applies both offsets            FAIL: colors 2 at maximum dither: LUT matches the shader maths
+CAUGHT        the posterise level loses its top clamp              FAIL: colors 2 at maximum dither: LUT matches the shader maths
+CAUGHT        the posterise level back-conversion truncates        FAIL: colors 2 at maximum dither: LUT matches the shader maths
+CAUGHT        the posterise red table narrows like green           FAIL: colors 2 at maximum dither: LUT matches the shader maths
+CAUGHT        the posterise green table narrows like red           FAIL: colors 2 at maximum dither: LUT matches the shader maths
+CAUGHT        the posterise init accepts an out-of-range offset    FAIL: a dither outside 0..256 is refused
+CAUGHT        the posteriser ignores the pixel parity              FAIL: colors 2 at half the maximum offset: both parities over all 65536 colours
+equivalent-expected the posteriser reads the blue table for red         
+CAUGHT        the rectangle phase keys on the column alone         FAIL: each cell goes through its own parity half
+== module C99 ==
+CAUGHT        twin: the indexed map skips the palette snap         
+CAUGHT        twin: the indexed map leaves its LUT tail undefined  
+CAUGHT        twin: the indexed map samples the ramp one band short 
+CAUGHT        twin: the indexed map drops the transparent pin      
+CAUGHT        twin: the indexed plane loop ignores the table       
+CAUGHT        twin: the indexed rect aliases a narrow stride       
+CAUGHT        twin: the band index loses its clamp                 
+CAUGHT        twin: luma drops its rounding half                   
+CAUGHT        twin: the posterise dither applies both offsets      
+CAUGHT        twin: the posteriser ignores the pixel parity        
+== module D ==
+CAUGHT        the circle brush loses its +width term               FAIL: kernel brush 1 width 1 row -1: got 0 want 1
+CAUGHT        the circle brush rounds up instead                   FAIL: kernel brush 1 width 0 row 0: got 1 want 0
+CAUGHT        the restoring square root shifts the wrong way       FAIL: kernel brush 1 width 1 row -1: got 0 want 1
+CAUGHT        the dilate loop stops one row short                  FAIL: kernel brush 0 width 0 row 0: got 90 want 0
+CAUGHT        the kernel table is written one slot high            FAIL: kernel brush 0 width 0 row 0: got 90 want 0
+CAUGHT        the diamond brush stops folding the sign of i        FAIL: kernel brush 0 width 1 row -1: got 2 want 0
+CAUGHT        the square brush grows one column short              FAIL: kernel brush 2 width 0 row 0: got -1 want 0
+CAUGHT        the kernel's row count loses its centre row          FAIL: kernel 0 width 0 header fields wrong (rows 0 radius 0)
+CAUGHT        the kernel's radius is one short                     FAIL: kernel 0 width 0 header fields wrong (rows 1 radius -1)
+CAUGHT        init accepts a brush id past the three               FAIL: brush id 3 was accepted
+CAUGHT        init leaves a rejected kernel uninitialised          FAIL: width -1 rejected but the table was left uninitialised
+CAUGHT        the paint test forgets the body                      FAIL: brush 0 width 1 painted 5 ring pixels, want 4
+CAUGHT        the 565 neighbour test inverts its polarity          FAIL: ring of one pixel, brush 0 width 1: 9 pixels touched, want 5
+CAUGHT        the indexed neighbour test inverts its polarity      FAIL: the indexed empty sprite painted 5 pixels (brush 0 width 0)
+CAUGHT        the row offset loses its centring                    FAIL: ring of one pixel, brush 0 width 1: 4 pixels touched, want 5
+CAUGHT        the hole mask is indexed by the plane's stride       FAIL: an inside ring on a solid block eats its 16-pixel border
+CAUGHT        the hole mask reads LSB-first                        FAIL: ring of one pixel, brush 0 width 1: 0 pixels touched, want 5
+CAUGHT        out of bounds stops reading as empty                 
+CAUGHT        the opaque flag stops meaning covered                FAIL: and a mask it carries cannot punch a hole in it
+CAUGHT        a stale palette index becomes a colour               FAIL: an index outside the palette is a hole, and rings
+CAUGHT        the indexed mask stops vetoing                       FAIL: a cleared indexed mask bit changes the picture
+CAUGHT        the body colour is read from the unpadded plane      FAIL: and leaves its 3x3 core alone
+CAUGHT        border-only keeps the body anyway                    FAIL: a width-0 border-only outline is an invisible sprite
+CAUGHT        the inside ring composites over the framebuffer      FAIL: an inside ring mixes the body toward its colour
+CAUGHT        the window inflates on the wrong side                FAIL: ring of one pixel, brush 0 width 1: 1 pixels touched, want 5
+CAUGHT        the window stops clamping the far edge               FAIL: offscreen shadow case 1 painted 38 pixels
+CAUGHT        the window stops clamping the near edge              FAIL: blob brush 0 at the maximum width wrote outside the framebuffer
+CAUGHT        an empty clip stops meaning the whole surface        FAIL: ring of one pixel, brush 0 width 1: 0 pixels touched, want 5
+CAUGHT        the shadow stops erasing itself under the body       FAIL: the second body pixel erases it too
+CAUGHT        the shadow samples forward instead of back           FAIL: a single pixel with offset (2,1) painted 0 pixels, want 1
+CAUGHT        the shadow window is the unshifted rectangle         FAIL: a single pixel with offset (2,1) painted 0 pixels, want 1
+CAUGHT        the shadow refuses a full-coverage draw              FAIL: a single pixel with offset (2,1) painted 0 pixels, want 1
+CAUGHT        the outline ignores the horizontal flip              FAIL:   flip_x w2 out 565: (19,15) local (3,3) mirror (24,15): got F800 want 7DB
+== module D99 ==
+CAUGHT        twin: the kernel records a width one past the request FAIL code=32 ctx=0
+CAUGHT        twin: the diamond brush mirrors the wrong way        FAIL code=36 ctx=1
+CAUGHT        twin: the circle table is graded by the float path   FAIL code=37 ctx=17
+CAUGHT        twin: the ring scan counts the centre twice          FAIL code=50 ctx=0
+CAUGHT        twin: the body gate keeps empty pixels               FAIL code=50 ctx=0
+CAUGHT        twin: the hole mask is indexed by the stride         FAIL code=50 ctx=0
+CAUGHT        twin: the stale-index rule is dropped                FAIL code=140 ctx=0
+CAUGHT        twin: the indexed mask veto is dropped               FAIL code=146 ctx=4
+CAUGHT        twin: the inside ring stops reading the body's colour FAIL code=50 ctx=13
+CAUGHT        twin: the outside window is not inflated             FAIL code=50 ctx=8
+CAUGHT        twin: the shadow ignores the flip                    FAIL code=129 ctx=8
+CAUGHT        twin: the shadow's source read is not flipped        FAIL code=129 ctx=8
+CAUGHT        twin: the far edge stops being clamped               FAIL code=161 ctx=25
+
+mutations 133  caught 127  surviving gaps 0  pattern misses 0  expected-equivalent 6
+artifact: reports/mutation-gate/mutation.json

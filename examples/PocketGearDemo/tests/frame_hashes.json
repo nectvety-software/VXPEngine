@@ -1,0 +1,19 @@
+{
+  "vxp": "pocket_gear.vxp",
+  "vxp_bytes": 395343,
+  "screen": "240x320",
+  "boot": {
+    "state": "Stopped",
+    "frames": "61",
+    "fps": "5",
+    "seconds": "12.021"
+  },
+  "note": "Static card (key 7) of examples/PocketGearDemo presented in both display modes and at all three crop anchors; regenerate with `python reports/harness_pocket_gear.py --update`. The live-* frames are deliberately not goldens: the simulation advances per tick and VXPTest's tick count at a fixed wall clock offset varies between runs (49..64 frames over 12 s), so they only have to differ from each other.",
+  "frames": {
+    "card": "8483a4a8d916b1229eea91508f54ad57037b72bb6ac523a94e56a0465ae5de5a",
+    "card-again": "8483a4a8d916b1229eea91508f54ad57037b72bb6ac523a94e56a0465ae5de5a",
+    "crop-y0": "f352fa5b958412c60ca19ef2ea6e139206afe2e4c138ffa41b59d14622369a89",
+    "crop-y16": "fe9589516a81cc25e0d2bf0738840283b52a9b98145d9db4acbf8f384a8474d7",
+    "crop-y8": "c0146fc21b77fdc12698ebee7ced8ae7d28c98bdbae7c99f759a90bef34f754f"
+  }
+}

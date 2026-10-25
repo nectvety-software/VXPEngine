@@ -1,6 +1,34 @@
 #include "graphics/VxpRender2D.h"
 
+#include "graphics/VxpPalette2D.h"
+
 #include <stddef.h>
+#include <string.h>
+
+/* Cluster-ordered Bayer matrices, defined here rather than in VxpPalette2D.cpp
+ * because every sample links this translation unit and only some link the
+ * palette one. They are the core's only dither phase: the gradient, the overlay
+ * fade, the indexed sprite blit and the palette lock all threshold against these
+ * same numbers, so two dithered layers on one frame never beat against each
+ * other into noise. */
+const uint8_t vxpe_bayer4[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+const uint8_t vxpe_bayer8[64] = {
+     0, 32,  8, 40,  2, 34, 10, 42,
+    48, 16, 56, 24, 50, 18, 58, 26,
+    12, 44,  4, 36, 14, 46,  6, 38,
+    60, 28, 52, 20, 62, 30, 54, 22,
+     3, 35,  9, 41,  1, 33, 11, 43,
+    51, 19, 59, 25, 49, 17, 57, 27,
+    15, 47,  5, 37, 13, 45,  7, 39,
+    63, 31, 55, 23, 61, 29, 53, 21};
+
+/* True when this destination cell is owned by the incoming pixel at the given
+ * coverage. alpha == 255 always owns it: the threshold tops out at 255, and a
+ * full-strength draw must not punch a 1/16 hole pattern. */
+inline int bayer_owned(int dx, int dy, uint8_t alpha) {
+    if (alpha >= 255u) return 1;
+    return alpha > static_cast<uint32_t>(vxpe_bayer4[(dy & 3) * 4 + (dx & 3)]) * 17u;
+}
 
 namespace {
 
@@ -184,7 +212,7 @@ void vxpe2d_fill_rect(uint16_t* fb, int fb_w, int fb_h,
 }
 
 /* 4x4 ordered dither, same matrix the toon materials use for cutout. */
-static const uint8_t gradient_bayer[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+static const uint8_t* const gradient_bayer = vxpe_bayer4;
 
 void vxpe2d_gradient_vertical_dithered(uint16_t* fb, int fb_w, int fb_h,
                                        int x, int y, int w, int h,
@@ -281,6 +309,38 @@ void vxpe2d_overlay_rect(uint16_t* fb, int fb_w, int fb_h,
     }
 }
 
+void vxpe2d_overlay_rect_dithered(uint16_t* fb, int fb_w, int fb_h,
+                                  int x, int y, int w, int h,
+                                  uint16_t color, uint8_t alpha, uint8_t blend_mode) {
+    if (fb == nullptr || fb_w <= 0 || fb_h <= 0 || w <= 0 || h <= 0 || alpha == 0) return;
+
+    const int x0 = clamp_i(x, 0, fb_w);
+    const int y0 = clamp_i(y, 0, fb_h);
+    const int x1 = clamp_i(x + w, 0, fb_w);
+    const int y1 = clamp_i(y + h, 0, fb_h);
+
+    /* Coverage is all-or-nothing, so a plain or additive fade writes one
+     * constant colour into the cells it owns and the destination keeps its own
+     * colours everywhere else. Multiply and screen-like modes still depend on
+     * the destination, so they stay on the per-pixel blend. */
+    const bool constant_result =
+        blend_mode == VXPE_BLEND_COPY || blend_mode == VXPE_BLEND_ALPHA;
+
+    for (int py = y0; py < y1; ++py) {
+        uint16_t* row = fb + py * fb_w;
+        if (constant_result) {
+            for (int px = x0; px < x1; ++px) {
+                if (bayer_owned(px, py, alpha)) row[px] = color;
+            }
+            continue;
+        }
+        for (int px = x0; px < x1; ++px) {
+            if (!bayer_owned(px, py, alpha)) continue;
+            row[px] = blend565(row[px], color, 255u, blend_mode);
+        }
+    }
+}
+
 void vxpe2d_blit(uint16_t* fb, int fb_w, int fb_h,
                  const VxpeSprite565* sprite, const VxpeBlit565* op) {
     if (fb == nullptr || sprite == nullptr || op == nullptr ||
@@ -327,6 +387,49 @@ void vxpe2d_blit(uint16_t* fb, int fb_w, int fb_h,
     const int stride = sprite->stride ? sprite->stride : sprite->width;
     const uint16_t tint = op->tint565;
 
+    /* Identity-scale fast path. The generic loop maps every destination pixel
+     * back to source with two integer divides, and ARMv5TE has no divide
+     * instruction, so each one is a __aeabi_uidivmod call: a 16x16 tile costs
+     * 512 of them. Tiles, props and animation frames are always drawn 1:1, so
+     * this branch decides the cost of a whole tilemap layer. flip_d is excluded
+     * because swapping axes is a resample whenever the sprite is not square. */
+    if (dw == sw && dh == sh && !op->flip_d) {
+        const int ex0 = dx0 - op->dst_x;
+        const int ex1 = dx1 - op->dst_x;
+        const int row_span = ex1 - ex0;
+        if (row_span > 0) {
+            const int row_bytes = row_span * (int)sizeof(uint16_t);
+            const int plain = (sprite->opaque || sprite->mask == nullptr) &&
+                              tint == 0xFFFFu && op->alpha == 255u &&
+                              op->blend == VXPE_BLEND_COPY && !op->flip_x &&
+                              !op->flip_y;
+            for (int dy = dy0; dy < dy1; ++dy) {
+                const int ly = dy - op->dst_y;
+                const int sy = sy0 + (op->flip_y ? sh - 1 - ly : ly);
+                const uint16_t* src_row = sprite->pixels + (size_t)sy * stride;
+                uint16_t* dst_row = fb + (size_t)dy * fb_w;
+                if (plain) {
+                    memcpy(dst_row + dx0, src_row + sx0 + ex0, (size_t)row_bytes);
+                    continue;
+                }
+                for (int dx = dx0; dx < dx1; ++dx) {
+                    const int lx = dx - op->dst_x;
+                    const int sx = sx0 + (op->flip_x ? sw - 1 - lx : lx);
+                    if (!mask_visible(sprite, sx, sy)) continue;
+                    uint8_t coverage = op->alpha;
+                    if (op->dither) {
+                        if (!bayer_owned(dx, dy, coverage)) continue;
+                        coverage = 255u;
+                    }
+                    dst_row[dx] = blend565(dst_row[dx],
+                                           tint565(src_row[sx], tint),
+                                           coverage, op->blend);
+                }
+            }
+            return;
+        }
+    }
+
     for (int dy = dy0; dy < dy1; ++dy) {
         const int local_y = dy - op->dst_y;
         uint16_t* dst_row = fb + dy * fb_w;
@@ -351,7 +454,12 @@ void vxpe2d_blit(uint16_t* fb, int fb_w, int fb_h,
             if (!mask_visible(sprite, sx, sy)) continue;
             uint16_t src_px = sprite->pixels[sy * stride + sx];
             src_px = tint565(src_px, tint);
-            dst_row[dx] = blend565(dst_row[dx], src_px, op->alpha, op->blend);
+            uint8_t coverage = op->alpha;
+            if (op->dither) {
+                if (!bayer_owned(dx, dy, coverage)) continue;
+                coverage = 255u;
+            }
+            dst_row[dx] = blend565(dst_row[dx], src_px, coverage, op->blend);
         }
     }
 }

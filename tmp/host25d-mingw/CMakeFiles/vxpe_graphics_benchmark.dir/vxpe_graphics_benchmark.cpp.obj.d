@@ -12,6 +12,9 @@ CMakeFiles/vxpe_graphics_benchmark.dir/vxpe_graphics_benchmark.cpp.obj: \
  D:/MRE/VXPEngine/engine/coremre/include/graphics/VxpSpriteFx.h \
  D:/MRE/VXPEngine/engine/coremre/include/graphics/VxpRender2D.h \
  D:/MRE/VXPEngine/engine/coremre/include/graphics/VxpToon3D.h \
+ D:/MRE/VXPEngine/engine/coremre/include/action2d/VxpTilemap2D.h \
+ D:/MRE/VXPEngine/engine/coremre/include/action2d/VxpCamera2D.h \
+ D:/MRE/VXPEngine/engine/coremre/include/action2d/VxpBody2D.h \
  C:/msys64/mingw64/include/c++/16.1.0/algorithm \
  C:/msys64/mingw64/include/c++/16.1.0/bits/stl_algobase.h \
  C:/msys64/mingw64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \

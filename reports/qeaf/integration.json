@@ -1,0 +1,25 @@
+{
+  "package": {
+    "path": "D:/MRE/VXPEngine/packaging/coremre/2.0.0",
+    "files": 327,
+    "manifest_prefix": "82145afafcb6a9fb"
+  },
+  "captures": {
+    "vxpqeaf-pocketgear-card.png": "card.png",
+    "vxpqeaf-packagebuild-card.png": "card.png",
+    "vxpqeaf-live-capture.png": "card.png"
+  },
+  "package_build": {
+    "vxp": "D:/MRE/VXPEngine/tmp/qeaf_build/main/pocket_gear.vxp",
+    "bytes": 391911,
+    "sha256": "3b0a65af0eb8914d419c0d0064940d8eb3c467c460f33ed856f815945bf351ed",
+    "seconds": 10.7,
+    "package": "D:/MRE/VXPEngine/packaging/coremre/2.0.0"
+  },
+  "live": {
+    "shot": "D:/MRE/VXPEngine/reports/qeaf/vxpqeaf-live-capture.png",
+    "bytes": 10757,
+    "verdict": "match",
+    "window": "WINDOW handle=5899648 title='V' rect=470,100 998x927"
+  }
+}

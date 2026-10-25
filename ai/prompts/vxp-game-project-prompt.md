@@ -29,3 +29,5 @@ Implement requested systems with bounded state: fixed-size pools, explicit coold
 ## Completion checks
 
 Build the host version and target ARM/VXP package; run relevant gameplay tests and emulator checks for new controls, cache write/load, and packaged visuals. Confirm source art and cache files are not accidentally bundled into the VXP. Document changed files, cache path/format, test results, package size, and limitations.
+
+For emulator checks, prefer repeatable evidence over screenshots: drive the app with `VXPTest` (headless `EmulatorCore`) using `wait`/`key`/`tap`/`hash` script lines, require `frames > 0` and no load error, and prove a touch control by observing exactly one state change per tap plus a visible drag delta. Touch reaches the guest only because `EmulatorWidget` forwards MRE pen codes (`VM_PEN_EVENT_TAP/MOVE/RELEASE`); if you touch input code, rebuild and deploy the emulator binary to the path `app/sdk_layout.py` resolves. For static fixtures, keep frame-hash goldens (see `examples/Surface2DLab/tests/frame_hashes.json`) and show they fail on a deliberate primitive change. Workflow: `docs/RUNTIME_VERIFICATION.md`.

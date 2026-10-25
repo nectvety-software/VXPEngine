@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1e93c954-ce19-336c-a285-4c0cebac72f7" DefaultStartup="true">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpe_action2d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_action2d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_actor_sprite_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_artstyle_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_color_grade_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_combat2d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_combat2d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_dungeonfx_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_graphics_benchmark.vcxproj"/>
+		<BuildDependency Project="vxpe_hud2d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_hud2d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_input2d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_input2d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_pixel_font_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_raycast3d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_scatter_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_scene25d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_scene25d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_soft3d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_sprite_fast_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_sprite_forge_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_stage2d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_story2d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_story2d_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_superscaler_regression.vcxproj"/>
+		<BuildDependency Project="vxpe_toon3d_c_api.vcxproj"/>
+		<BuildDependency Project="vxpe_toon3d_regression.vcxproj"/>
+		<BuildDependency Project="vxpgdx_strategy_rpg_regression.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+		<BuildDependency Project="vxpgdx_ui_arm_regression.vcxproj"/>
+		<BuildDependency Project="vxpgdx_vxtm3_regression.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="RUN_TESTS.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="69b8f645-f439-345b-b64c-e82630ddd5bb">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cc9edb65-82c6-3c72-851d-ecce7c4d4a55"/>
+	<Project Path="vxpe_action2d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9036cbd1-56fb-3ca5-96f7-81b6055f46bd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_action2d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7a775d7b-e034-3539-ae44-e79bd124781e">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_actor_sprite_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3add2569-0139-3018-807e-e2a974d0f95f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_artstyle_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e086f79a-3b55-3847-bb43-c3a710b99d55">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_color_grade_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="5014583c-5ea0-3aad-9b9e-c866cd1c11d0">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_combat2d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="acfe32c4-e9eb-351d-a3d6-39e7028c1174">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_combat2d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9ff4baaf-69c1-386d-af12-6418870b069b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_dungeonfx_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="10e20245-05cd-31fb-a885-347fc8544cb6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_graphics_benchmark.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1cbbb41d-0124-3c42-8078-a3bf7afb6844">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_hud2d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f018d25c-4fca-3526-b2f9-d7f21c1067bd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_hud2d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="aac3011a-bd43-3bce-8a93-0070c25ee21b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_input2d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3b4e9465-b8c9-38f4-af44-7d3378a7afba">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_input2d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="4b626a92-f52e-3a0a-87a9-49b368567ebc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_pixel_font_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cfc288aa-3c00-366d-85d5-5180acce9b90">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_raycast3d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="10bc10bb-62d2-3820-9b03-bd02cb124ab6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_scatter_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="755563d6-dd8b-3d27-8452-abdfe1c6e0db">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_scene25d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2c265b60-d6cf-3df6-9873-bcffd711ae60">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_scene25d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0cff05bf-a943-3eb5-9a14-051ade479c1f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_soft3d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="598b3b58-7057-307a-9ea5-7fcbe1b1699d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_sprite_fast_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="0da9372d-8edf-3210-b094-766905862426">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_sprite_forge_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8ad57af2-ddcd-3771-911b-d377b532dfe8">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_stage2d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="352d092c-3c04-3fde-b367-dadccc13978a">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_story2d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="388aa74a-0096-336b-86cb-11ae1ef7bdc4">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_story2d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6ae619d5-fff1-317c-b517-6d5a9ae146e7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_superscaler_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1e32ff3f-4c63-3708-8777-489c47a30bbc">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_toon3d_c_api.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f2ae0757-3209-3f8f-a71b-d05dd0b1e2f7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpe_toon3d_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="91fddb46-31e4-3c67-b5b3-2c14dd8cb723">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpgdx_strategy_rpg_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d7e3c91e-0dde-3431-921b-20c1f81e4045">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpgdx_test_runtime.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="737623f4-52b1-3f5c-9cd6-ee3c12cd03e7">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="vxpgdx_ui_arm_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b8569ae4-c107-3be0-991b-3bd28751e8fb">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+	<Project Path="vxpgdx_vxtm3_regression.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="fb23b6c3-8ddf-3832-a15e-217dd10c829b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="vxpgdx_test_runtime.vcxproj"/>
+	</Project>
+</Solution>

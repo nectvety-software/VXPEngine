@@ -1,0 +1,336 @@
+[Security] Bandit source scan
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+Working... ---------------------------------------- 100% 0:00:09
+[json]	INFO	JSON output written to file: D:\MRE\VXPEngine\reports\security_bandit.json
+[Security] Python dependency audit
+WARNING:venv:Actual environment location may have moved due to redirects, links or junctions.
+  Requested location: "C:\Users\DOXUAN~1\AppData\Local\Temp\tmpaswv_m7b\Scripts\python.exe"
+  Actual location:    "C:\Users\doxuanhop\AppData\Local\Temp\tmpaswv_m7b\Scripts\python.exe"
+No known vulnerabilities found
+[Package] Build terminal-free VXPEngine GUI
+542 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.7
+542 INFO: Python: 3.12.1
+570 INFO: Platform: Windows-10-10.0.19045-SP0
+570 INFO: Python environment: D:\MRE\VXPEngine\.venv
+587 INFO: Removing temporary files and cleaning cache in C:\Users\doxuanhop\AppData\Local\pyinstaller
+4970 INFO: Module search paths (PYTHONPATH):
+['D:\\MRE\\VXPEngine',
+ 'D:\\Program\\Python\\python312.zip',
+ 'D:\\Program\\Python\\DLLs',
+ 'D:\\Program\\Python\\Lib',
+ 'D:\\Program\\Python',
+ 'D:\\MRE\\VXPEngine\\.venv',
+ 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages',
+ 'D:\\MRE\\VXPEngine\\app',
+ 'D:\\MRE\\VXPEngine\\simulator',
+ 'D:\\MRE\\VXPEngine\\tools']
+6383 INFO: Appending 'datas' from .spec
+6443 INFO: checking Analysis
+6443 INFO: Building Analysis because Analysis-00.toc is non existent
+6443 INFO: Looking for Python shared library...
+6443 INFO: Using Python shared library: D:\Program\Python\python312.dll
+6443 INFO: Running Analysis Analysis-00.toc
+6443 INFO: Target bytecode optimization level: 1
+6443 INFO: Initializing module dependency graph...
+6444 INFO: Initializing module graph hook caches...
+6472 INFO: Analyzing modules for base_library.zip ...
+7684 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8325 INFO: Processing standard module hook 'hook-math.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9651 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10744 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11304 INFO: Caching module dependency graph...
+11362 INFO: Analyzing D:\MRE\VXPEngine\app\main.py
+11583 INFO: Processing standard module hook 'hook-_ctypes.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11624 INFO: Processing standard module hook 'hook-PySide6.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12167 INFO: Processing standard module hook 'hook-shiboken6.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12412 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17046 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21675 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+42654 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+46743 INFO: Processing standard module hook 'hook-cryptography.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+48770 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+49299 INFO: Processing standard module hook 'hook-qtawesome.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+49325 INFO: Processing standard module hook 'hook-qtpy.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+49325 INFO: hook-qtpy: selected 'PySide6' as Qt bindings because hook for 'PySide6' has been run before.
+49360 INFO: Processing standard module hook 'hook-platform.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+49364 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+49379 INFO: SetuptoolsInfo: initializing cached setuptools info...
+50798 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+51124 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+51293 INFO: Processing standard module hook 'hook-xml.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+52226 INFO: Processing standard module hook 'hook-PySide6.QtDataVisualization.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+55884 INFO: Processing standard module hook 'hook-PySide6.QtOpenGL.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+60211 INFO: Processing standard module hook 'hook-PySide6.QtOpenGLWidgets.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+62171 INFO: Processing standard module hook 'hook-webbrowser.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+62212 INFO: Processing standard module hook 'hook-PIL.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+62394 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+62894 INFO: Processing standard module hook 'hook-numpy.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+64116 INFO: Processing standard module hook 'hook-sysconfig.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+66514 INFO: Processing standard module hook 'hook-difflib.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+67168 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+67718 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+67871 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+68507 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+70024 INFO: Analyzing hidden import 'qtawesome.icon_browser'
+70045 INFO: Processing module hooks (post-graph stage)...
+70669 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+70772 INFO: Performing binary vs. data reclassification (1586 entries)
+72245 INFO: Looking for ctypes DLLs
+72372 INFO: Analyzing run-time hooks ...
+72372 INFO: Including custom run-time hook 'D:\\MRE\\VXPEngine\\packaging\\windows\\qt_runtime_hook.py'
+72380 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+72381 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+72404 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+72406 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+72407 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+72424 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+72426 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+72483 INFO: Creating base_library.zip...
+72726 INFO: Looking for dynamic libraries
+74936 INFO: Extra DLL search directories (AddDllDirectory): ['D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\shiboken6', 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\numpy.libs']
+74937 INFO: Extra DLL search directories (PATH): ['D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PySide6']
+78536 INFO: Warnings written to C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\VXPEngine\warn-VXPEngine.txt
+78633 INFO: Graph cross-reference written to C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\VXPEngine\xref-VXPEngine.html
+78791 INFO: checking PYZ
+78791 INFO: Building PYZ because PYZ-00.toc is non existent
+78791 INFO: Building PYZ (ZlibArchive) C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\VXPEngine\PYZ-00.pyz
+81409 INFO: Building PYZ (ZlibArchive) C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\VXPEngine\PYZ-00.pyz completed successfully.
+81474 INFO: checking PKG
+81474 INFO: Building PKG because PKG-00.toc is non existent
+81474 INFO: Building PKG (CArchive) VXPEngine.pkg
+81577 INFO: Building PKG (CArchive) VXPEngine.pkg completed successfully.
+81578 INFO: Bootloader D:\MRE\VXPEngine\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+81578 INFO: checking EXE
+81578 INFO: Building EXE because EXE-00.toc is non existent
+81578 INFO: Building EXE from EXE-00.toc
+81578 INFO: Copying bootloader EXE to C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\VXPEngine\VXPEngine.exe
+81673 INFO: Copying icon to EXE
+81724 INFO: Copying 0 resources to EXE
+81724 INFO: Embedding manifest in EXE
+81764 INFO: Appending PKG archive to EXE
+81840 INFO: Fixing EXE headers
+82142 INFO: Building EXE from EXE-00.toc completed successfully.
+82191 INFO: checking COLLECT
+82191 INFO: Building COLLECT because COLLECT-00.toc is non existent
+82191 INFO: Building COLLECT COLLECT-00.toc
+89690 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+89741 INFO: Build complete! The results are available in: C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-dist
+[Package] Build restricted SDK Python host
+144 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.7
+145 INFO: Python: 3.12.1
+169 INFO: Platform: Windows-10-10.0.19045-SP0
+170 INFO: Python environment: D:\MRE\VXPEngine\.venv
+171 INFO: wrote C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\sdk-spec\VXPEPython.spec
+174 INFO: Removing temporary files and cleaning cache in C:\Users\doxuanhop\AppData\Local\pyinstaller
+184 INFO: Module search paths (PYTHONPATH):
+['D:\\MRE\\VXPEngine',
+ 'D:\\Program\\Python\\python312.zip',
+ 'D:\\Program\\Python\\DLLs',
+ 'D:\\Program\\Python\\Lib',
+ 'D:\\Program\\Python',
+ 'D:\\MRE\\VXPEngine\\.venv',
+ 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages',
+ 'D:\\MRE\\VXPEngine\\packaging\\windows']
+608 INFO: checking Analysis
+608 INFO: Building Analysis because Analysis-00.toc is non existent
+608 INFO: Looking for Python shared library...
+609 INFO: Using Python shared library: D:\Program\Python\python312.dll
+609 INFO: Running Analysis Analysis-00.toc
+609 INFO: Target bytecode optimization level: 0
+609 INFO: Initializing module dependency graph...
+610 INFO: Initializing module graph hook caches...
+625 INFO: Analyzing modules for base_library.zip ...
+1809 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+1915 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3657 INFO: Processing standard module hook 'hook-math.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3968 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5623 INFO: Caching module dependency graph...
+5682 INFO: Analyzing D:\MRE\VXPEngine\packaging\windows\vxpe_python_dispatcher.py
+5749 INFO: Processing standard module hook 'hook-cryptography.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6843 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+7040 INFO: Processing module hooks (post-graph stage)...
+7050 INFO: Performing binary vs. data reclassification (11 entries)
+7052 INFO: Looking for ctypes DLLs
+7059 INFO: Analyzing run-time hooks ...
+7061 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+7062 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7065 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'D:\\MRE\\VXPEngine\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7072 INFO: Creating base_library.zip...
+7094 INFO: Looking for dynamic libraries
+7297 INFO: Extra DLL search directories (AddDllDirectory): []
+7297 INFO: Extra DLL search directories (PATH): []
+7703 INFO: Warnings written to C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\sdk-python\VXPEPython\warn-VXPEPython.txt
+7727 INFO: Graph cross-reference written to C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\sdk-python\VXPEPython\xref-VXPEPython.html
+7745 INFO: checking PYZ
+7745 INFO: Building PYZ because PYZ-00.toc is non existent
+7745 INFO: Building PYZ (ZlibArchive) C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\sdk-python\VXPEPython\PYZ-00.pyz
+7896 INFO: Building PYZ (ZlibArchive) C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\pyinstaller-work\sdk-python\VXPEPython\PYZ-00.pyz completed successfully.
+7902 INFO: checking PKG
+7902 INFO: Building PKG because PKG-00.toc is non existent
+7902 INFO: Building PKG (CArchive) VXPEPython.pkg
+11364 INFO: Building PKG (CArchive) VXPEPython.pkg completed successfully.
+11367 INFO: Bootloader D:\MRE\VXPEngine\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+11367 INFO: checking EXE
+11367 INFO: Building EXE because EXE-00.toc is non existent
+11367 INFO: Building EXE from EXE-00.toc
+11367 INFO: Copying bootloader EXE to C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\stage\engine\coremre\sdk\python\VXPEPython.exe
+11460 INFO: Copying icon to EXE
+11549 INFO: Copying 0 resources to EXE
+11549 INFO: Embedding manifest in EXE
+11590 INFO: Appending PKG archive to EXE
+11662 INFO: Fixing EXE headers
+11947 INFO: Building EXE from EXE-00.toc completed successfully.
+11952 INFO: Build complete! The results are available in: C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\stage\engine\coremre\sdk\python
+[Package] Copy application data and integrated SDK
+[Package] VXPEmu runtime: D:\MRE\VXPEmu\build-new
+[Verify] Frozen GUI, private-key exclusion and SDK dispatcher
+VPE Pixel payload: {'library': 1367, 'tools': 17}
+{"gui_subsystem": "WINDOWS_GUI", "private_keys_in_release": 0, "sdk_tool_probe": "OK", "arm_toolchain_probe": "OK", "gui_startup_probe": "OK", "qt_msvc_runtime": "MATCHED", "qt_system_icu": "OK", "qt_collision_probe": "OK", "run_build_dynamic_imports": "OK"}
+[Verify] Build MedievalArcheryDemo with the packaged toolchain
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/arm-none-eabi-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/arm-none-eabi-g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/build-probe/build-arm
+[1/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/gameplay/GameplayEventBus.cpp.obj
+[2/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/gameplay/InteractionTracker.cpp.obj
+[3/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/gameplay/StateMachine.cpp.obj
+[4/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpColorGrade.cpp.obj
+[5/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/Color.cpp.obj
+[6/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpStage2D.cpp.obj
+[7/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/CameraEffects.cpp.obj
+[8/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpScene25D.cpp.obj
+[9/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/DirtyGrid.cpp.obj
+[10/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/Font5x7.cpp.obj
+[11/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/FontManager.cpp.obj
+[12/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpRender2D.cpp.obj
+[13/78] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/StaticTilemapLayerCache.cpp.obj
+[14/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/core/PhysicsActor.cpp.obj
+[15/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/Camera2D.cpp.obj
+[16/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpArtStyle.cpp.obj
+[17/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/core/SceneManager.cpp.obj
+[18/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/core/Scene.cpp.obj
+[19/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpDungeonFx.cpp.obj
+[20/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpCinematic2D.cpp.obj
+[21/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpActorSprite2D.cpp.obj
+[22/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpLight2D.cpp.obj
+[23/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpPixelFont.cpp.obj
+[24/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSuperScaler.cpp.obj
+[25/78] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/particles/ParticleEmitter.cpp.obj
+[26/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpRaycast3D.cpp.obj
+[27/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpStory2D.cpp.obj
+[28/78] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/particles/VxpParticlePool.cpp.obj
+[29/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpSpriteFx.cpp.obj
+[30/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpVfx2D.cpp.obj
+[31/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/VxpToon3D.cpp.obj
+[32/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIAnchorLayout.cpp.obj
+[33/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UICheckBox.cpp.obj
+[34/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIButton.cpp.obj
+[35/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIManager.cpp.obj
+[36/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UISpriteRef.cpp.obj
+[37/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UILayout.cpp.obj
+[38/78] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIPaddingContainer.cpp.obj
+[39/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIPanel.cpp.obj
+[40/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIGridLayout.cpp.obj
+[41/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UILabel.cpp.obj
+[42/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UISprite.cpp.obj
+[43/78] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIHorizontalLayout.cpp.obj
+[44/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchEventDispatcher.cpp.obj
+[45/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchEventQueue.cpp.obj
+[46/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UISpriteRow.cpp.obj
+[47/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchManager.cpp.obj
+[48/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchStateMachine.cpp.obj
+[49/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/TouchCalibration.cpp.obj
+[50/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UITouchCheckbox.cpp.obj
+[51/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UITouchButton.cpp.obj
+[52/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UITouchSlider.cpp.obj
+[53/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/input/ActorTouchController.cpp.obj
+[54/78] Building CXX object CMakeFiles/coremre.dir/4bbf636a1eda91520132523d5f16d735/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformCapabilities.cpp.obj
+[55/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp.obj
+In file included from C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp:11:
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp: In function 'void pixelroot32::core::logging::platformPrint(const char*)':
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/platforms/PlatformLog.cpp:51:21: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+   51 |         vm_log_info("%s", text);
+      |                     ^~~~
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/mre/include/vmlog.h:113:94: note: in definition of macro 'vm_log_info'
+  113 | #define vm_log_info(...)                if(_vm_log_module(__FILE__, __LINE__)) _vm_log_info( __VA_ARGS__)
+      |                                                                                              ^~~~~~~~~~~
+[56/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/CollisionPrimitives.cpp.obj
+[57/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/SensorActor.cpp.obj
+[58/78] Building CXX object mreapi/CMakeFiles/mreapi.dir/null.cpp.obj
+[59/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/SpatialGrid.cpp.obj
+[60/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/RigidActor.cpp.obj
+[61/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/graphics/ui/UIVerticalLayout.cpp.obj
+[62/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/StaticActor.cpp.obj
+[63/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/KinematicActor.cpp.obj
+[64/78] Building C object main/CMakeFiles/main.dir/__/common/gccmain.c.obj
+[65/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/TilePixelCollision.cpp.obj
+[66/78] Linking CXX static library mreapi\libmreapi.a
+[67/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/CollisionSystem.cpp.obj
+[68/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/TileCollisionBuilder.cpp.obj
+[69/78] Building CXX object CMakeFiles/coremre.dir/C_/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/packaging/coremre/2.0.0/src/physics/TileConsumptionHelper.cpp.obj
+[70/78] Generating null.cpp
+[71/78] Building CXX object resources/CMakeFiles/resources.dir/null.cpp.obj
+[72/78] Linking CXX static library libcoremre.a
+[73/78] Linking CXX static library resources\resources.res
+RESOURCE  : 10 entries
+OUTPUT    : C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\build-probe\build-arm\resources\resources.res
+[74/78] Building C object main/CMakeFiles/main.dir/__/src/main.c.obj
+[75/78] Linking CXX executable main\main.axf
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-closer.o): in function `_close_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/closer.c:47:(.text+0xc): warning: _close is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-fstatr.o): in function `_fstat_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/fstatr.c:55:(.text+0xe): warning: _fstat is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): in function `_getpid_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/signalr.c:83:(.text+0x2e): warning: _getpid is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-isattyr.o): in function `_isatty_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/isattyr.c:52:(.text+0xc): warning: _isatty is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): in function `_kill_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/signalr.c:53:(.text+0xe): warning: _kill is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-lseekr.o): in function `_lseek_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/lseekr.c:49:(.text+0x10): warning: _lseek is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-readr.o): in function `_read_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/readr.c:49:(.text+0x10): warning: _read is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-writer.o): in function `_write_r':
+C:/M/B/src/newlib-4.5.0.20241231/newlib/libc/reent/writer.c:49:(.text+0x10): warning: _write is not implemented and will always fail
+C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/bin/ld.exe: C:/Users/doxuanhop/AppData/Local/Temp/VXPEngineReleaseBuild-2.0.0/stage/engine/coremre/sdk/arm-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.0/../../../../arm-none-eabi/lib/thumb/nofp\libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+[76/78] Generating null_main_vxp.cpp
+[77/78] Building CXX object main/CMakeFiles/main_vxp.dir/null_main_vxp.cpp.obj
+[78/78] Linking CXX static library main\arrowfall_duel.vxp
+FORMAT    : MRE VXP (GCC/ARM ELF32)
+APP ID    : 7734021
+VENDOR    : VXPstore
+OUTPUT    : C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineReleaseBuild-2.0.0\build-probe\build-arm\main\arrowfall_duel.vxp
+[Package] Generate integrity manifest
+[Installer] Harvest runtime and compile MSI
+Windows Installer XML Toolset Toolset Harvester version 3.14.1.8722
+Copyright (c) .NET Foundation and contributors. All rights reserved.
+
+stage-files.wxs
+VXPEngine.wxs
+D:\MRE\VXPEngine\packaging\windows\VXPEngine.wxs(12) : warning LGHT1076 : ICE61: This product should remove only older versions of itself. The Maximum version is not less than the current product. (2.0.0 2.0.0)
+[DONE] D:\MRE\VXPEngine\dist-installer\VXPEngine-2.0.0-x64.msi
+[SHA256] 7A232176A96654687CA11B0B6CE3D9C61DE5B49F3A8AE1C692D55519D40A4E22
+[Installer] Wrap MSI as a single-file self-extracting EXE
+[DONE] D:\MRE\VXPEngine\dist-installer\VXPEngine-2.0.0-Setup.exe
+[SHA256] 47E7DFCCCCB6B03899823171A4FA1DE40B42AE308F0CD3CE5C1DC16140189F8C

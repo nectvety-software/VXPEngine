@@ -4,6 +4,7 @@
 #include "action2d/VxpTilemap2D.h"
 #include "action2d/VxpCamera2D.h"
 #include "action2d/VxpBody2D.h"
+#include "graphics/VxpSubpix2D.h"
 
 #include <assert.h>
 #include <string.h>
@@ -64,6 +65,27 @@ int main(void) {
     vxpe_cam_shake(&cam, 4, 180);
     assert(vxpe_cam_shaking(&cam));
     vxpe_cam_update(&cam, 33);
+    /* The Q8.8 sprite mapping and the header-inline quantiser it uses. */
+    cam.shake_x_q8 = 0;
+    cam.shake_y_q8 = 0;
+    cam.x_q8 = 200 * 256 + 200;
+    cam.y_q8 = 0;
+    assert(vxpe_cam_x(&cam) == 200);
+    assert(vxpe_cam_to_screen_x(&cam, 210) == 10);
+    assert(vxpe_cam_to_screen_x_q8(&cam, 210 * 256) == 9);
+    assert(vxpe_cam_to_screen_y_q8(&cam, 5 * 256) == 5);
+    assert(vxpe_spx_round_q8(253) == 1);
+    assert(vxpe_spx_floor_q8(253) == 0);
+    assert(vxpe_spx_screen_q8(384, 127) == 1);
+    VxpeSpxWalker walk;
+    vxpe_spx_walk_init(&walk, 0, 37);
+    {
+        int i;
+        for (i = 0; i < 30; ++i) vxpe_spx_walk_tick(&walk);
+    }
+    assert(vxpe_spx_walk_shown(&walk) == vxpe_spx_round_q8(30 * 37));
+    assert(vxpe_spx_walk_settle(&walk) == vxpe_spx_walk_shown(&walk));
+    assert(walk.pos_q8 == (vxpe_spx_walk_shown(&walk) << 8));
     VxpeTileDraw2D scrolled;
     vxpe_tile_view(&scrolled, -vxpe_cam_x(&cam), -vxpe_cam_y(&cam));
     assert(vxpe_tilemap_draw(fb, W, H, &map, &scrolled) > 0);

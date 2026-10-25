@@ -1,0 +1,4 @@
+source=video-frame digest_in=ba27dd0a5c194130
+palette_line=lab: 240x320 palette=24 stage_ms=39.0
+colours_in=15021 colours_out=24
+sheet=D:\MRE\VXPEngine\reports\graphics-benchmark\posterize_sheet.png

@@ -31,6 +31,11 @@ def main() -> int:
     require(stage / "engine/coremre/sdk/mre/include/vmsys.h")
     require(stage / "engine/coremre/sdk/vxpemu/VXPEmu.exe")
     require(stage / "engine/coremre/tools/vxp_pack.py")
+    # docs/ and ai/skills/ ship instructions that run this route, so a release
+    # without it is an installed engine telling the agent to execute missing files.
+    require(stage / "tools/vxp_import_sprite_forge.py")
+    require(stage / "third_party/VENDOR-agent-sprite-forge.json")
+    require(stage / "third_party/agent-sprite-forge/skills/codeart2d/scripts/render_pixelspec.py")
 
     # Do not trust file presence alone.  GCC may start successfully while its
     # internal cc1.exe fails later because a runtime DLL is missing.  Probe the

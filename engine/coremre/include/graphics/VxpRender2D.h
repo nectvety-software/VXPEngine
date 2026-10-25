@@ -36,12 +36,46 @@ typedef struct VxpeSprite565 {
     uint8_t opaque;
 } VxpeSprite565;
 
+/*
+ * Layer blend modes. The first four are the original ids and must keep them.
+ * VXPE_BLEND_DARKEN..VXPE_BLEND_LUMINOSITY are the integer RGB565 forms of
+ * Pixelorama's shader cases, one per line in the table at the top of
+ * graphics/VxpBlend2D.h; the mode math lives there, the ids live here so every
+ * blit and every layer path takes the same enum.
+ */
 typedef enum VxpeBlendMode {
     VXPE_BLEND_COPY = 0,
     VXPE_BLEND_ALPHA = 1,
     VXPE_BLEND_ADD = 2,
-    VXPE_BLEND_MULTIPLY = 3
+    VXPE_BLEND_MULTIPLY = 3,
+    VXPE_BLEND_DARKEN = 4,
+    VXPE_BLEND_COLOR_BURN = 5,
+    VXPE_BLEND_LINEAR_BURN = 6,
+    VXPE_BLEND_LIGHTEN = 7,
+    VXPE_BLEND_SCREEN = 8,
+    VXPE_BLEND_COLOR_DODGE = 9,
+    VXPE_BLEND_OVERLAY = 10,
+    VXPE_BLEND_SOFT_LIGHT = 11,
+    VXPE_BLEND_HARD_LIGHT = 12,
+    VXPE_BLEND_DIFFERENCE = 13,
+    VXPE_BLEND_EXCLUSION = 14,
+    VXPE_BLEND_SUBTRACT = 15,
+    VXPE_BLEND_DIVIDE = 16,
+    VXPE_BLEND_HUE = 17,
+    VXPE_BLEND_SATURATION = 18,
+    VXPE_BLEND_COLOR = 19,
+    VXPE_BLEND_LUMINOSITY = 20
 } VxpeBlendMode;
+
+/*
+ * Cluster-ordered Bayer matrices, values normalised to 0..15 and 0..63.
+ * Defined here because this module owns them and the gradient, the overlay
+ * fade and both blit paths threshold against them; VxpPalette2D re-exports the
+ * same pair so an indexed layer keeps one screen phase with the RGB565 layers.
+ * Two different matrices on the same frame read as noise.
+ */
+extern const uint8_t vxpe_bayer4[16];
+extern const uint8_t vxpe_bayer8[64];
 
 typedef struct VxpeBlit565 {
     VxpeRectI src;
@@ -60,7 +94,26 @@ typedef struct VxpeBlit565 {
     int16_t clip_y;
     uint16_t clip_w;
     uint16_t clip_h;
+    /* 1 = Bayer-threshold the coverage instead of blending it. A pixel is then
+     * either drawn at full strength or skipped, so a fading sprite keeps its
+     * exact source colours instead of mixing a third colour into every edge -
+     * what pixel art uses for dissolves and for fades that must stay on
+     * palette. Meaningless at alpha == 255, which still draws everything.
+     * Appended last: existing callers zero-initialise the struct. */
+    uint8_t dither;
 } VxpeBlit565;
+
+/*
+ * A named frame region - the tag the Pixelorama timeline organises a sprite's
+ * animations with (AnimationTag.gd:42-45). from and to are inclusive, and
+ * zero-based here where the editor's are one-based, so a tag that names frames
+ * 1..4 in the editor is { "walk", 0, 3 } in a clip.
+ */
+typedef struct VxpeAnimTag {
+    const char* name;   /* caller-owned, NUL-terminated; compared byte for byte */
+    uint16_t from;      /* first frame index of the region */
+    uint16_t to;        /* last frame index, clamped by the play law */
+} VxpeAnimTag;
 
 /*
  * Atlas animation. frames points at frame_count source rectangles.
@@ -74,6 +127,20 @@ typedef struct VxpeAnimClip {
     uint16_t frame_ms;
     uint8_t loop;
     uint8_t ping_pong;
+    /* Animation tags, cursor mode and duration scale, appended last so every
+     * existing positional initialiser and every zero-filled clip keeps the legacy
+     * law byte for byte:
+     *   tags/tag_count    - the named regions vxpe_anim_tag_find() searches;
+     *   duration_scale_q8 - Q8.8 multiplier on each frame's duration, 0 meaning 256
+     *                       (1.0x) - Frame.gd:7's duration, per frame; a larger scale
+     *                       holds every frame longer, so it plays slower;
+     *   mode              - VXPE_ANIM_MODE_*, 0 replaying the loop/ping_pong pair.
+     * A clip that leaves all four alone is exactly the clip it was before. */
+    const VxpeAnimTag* tags;
+    uint16_t tag_count;
+    uint16_t duration_scale_q8;
+    uint8_t mode;
+    uint8_t spare;
 } VxpeAnimClip;
 
 typedef struct VxpeAnimState {
@@ -120,6 +187,19 @@ void vxpe2d_gradient_vertical_dithered(
 
 /* Blend a solid colour over a rectangle. */
 void vxpe2d_overlay_rect(
+    uint16_t* fb, int fb_w, int fb_h,
+    int x, int y, int w, int h,
+    uint16_t color, uint8_t alpha, uint8_t blend_mode);
+
+/*
+ * Same rectangle, but the coverage is Bayer-thresholded instead of blended: each
+ * pixel is either untouched or takes the full blend. A fade drawn this way never
+ * invents the in-between colour that alpha blending would produce, which is what
+ * keeps a darkening or damage tint readable on a low-colour-depth screen. The
+ * threshold comes from the same 4x4 matrix the gradients and the indexed sprites
+ * use, so overlapping dithered layers stay in phase.
+ */
+void vxpe2d_overlay_rect_dithered(
     uint16_t* fb, int fb_w, int fb_h,
     int x, int y, int w, int h,
     uint16_t color, uint8_t alpha, uint8_t blend_mode);

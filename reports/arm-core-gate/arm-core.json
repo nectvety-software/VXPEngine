@@ -1,0 +1,131 @@
+{
+  "method": "each source compiled with the CMAKE_CXX_FLAGS parsed from examples/VampireVeilDemo/.vxpe/cmake/toolchain-arm-none-eabi.cmake, then .text/.rodata/.data/.bss summed from arm-none-eabi-objdump -h",
+  "cxx": "C:/msys64/mingw64/bin/arm-none-eabi-g++.exe",
+  "flags": [
+    "-fpic",
+    "-march=armv5te",
+    "-fvisibility=hidden",
+    "-mlittle-endian",
+    "-fdata-sections",
+    "-ffunction-sections",
+    "-mthumb",
+    "-D__MRE_COMPILER_GCC__",
+    "-std=c++17",
+    "-fno-threadsafe-statics",
+    "-fno-exceptions",
+    "-fno-non-call-exceptions",
+    "-fno-use-cxa-atexit",
+    "-fno-rtti"
+  ],
+  "measured_utc": "2026-10-22T14:25:21Z",
+  "toolchain_file_sha256": "31523737559c0fba2bad000bb151a39a1136bd45874a07c4d67158baa7b1d396",
+  "totals": {
+    "sources": 6,
+    "built": 6,
+    "failures": 0
+  },
+  "results": [
+    {
+      "source": "src/graphics/VxpBlend2D.cpp",
+      "sha256": "f5a5cc47db4334661fe82c457e5f18072d470a66fcc0aff3831b2450dabbcad0",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 2024,
+        "rodata": 384,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpDitherPattern.cpp",
+      "sha256": "d3217f0482703855327edf4e735c4396b3eae37cc815b9eeaf9e5214d7e43e06",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 574,
+        "rodata": 382,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 48
+      },
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpPalette2D.cpp",
+      "sha256": "fba2c6488f5da5daa91fabee3bc0838a1ac696a950a9279b5b01e172eec5ceb5",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 3402,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpRender2D.cpp",
+      "sha256": "09284640131f7afac29a053d417b7bdcf2a07c2dbfd81a300033e804e5b92656",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 5304,
+        "rodata": 80,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpSubpix2D.cpp",
+      "sha256": "406faa852e3a804941da76d36b342574290cac612e2de955e3aa40cab47f2f3f",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 110,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpSurface2D.cpp",
+      "sha256": "9f8c1d3ad61b5205c98150692b8b41d02e481dec67655d8aa5b9c48109e46f37",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 5086,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "problems": [],
+      "status": "ok"
+    }
+  ]
+}

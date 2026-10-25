@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveNugetPackages>false</ResolveNugetPackages>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{1E93C954-CE19-336C-A285-4C0CEBAC72F7}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ALL_BUILD</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\MRE\VXPEngine\engine\coremre\tests\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/MRE/VXPEngine/engine/coremre/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/MRE/VXPEngine/engine/coremre/tests -BD:/MRE/VXPEngine/tmp/veil-action2d-tests --check-stamp-file D:/MRE/VXPEngine/tmp/veil-action2d-tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython\Support.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython3.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\WindowsPaths.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCXXCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeRCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/MRE/VXPEngine/engine/coremre/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/MRE/VXPEngine/engine/coremre/tests -BD:/MRE/VXPEngine/tmp/veil-action2d-tests --check-stamp-file D:/MRE/VXPEngine/tmp/veil-action2d-tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython\Support.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython3.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\WindowsPaths.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCXXCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeRCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/MRE/VXPEngine/engine/coremre/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/MRE/VXPEngine/engine/coremre/tests -BD:/MRE/VXPEngine/tmp/veil-action2d-tests --check-stamp-file D:/MRE/VXPEngine/tmp/veil-action2d-tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython\Support.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython3.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\WindowsPaths.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCXXCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeRCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/MRE/VXPEngine/engine/coremre/tests/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/MRE/VXPEngine/engine/coremre/tests -BD:/MRE/VXPEngine/tmp/veil-action2d-tests --check-stamp-file D:/MRE/VXPEngine/tmp/veil-action2d-tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython\Support.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPython3.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\Platform\WindowsPaths.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeCXXCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeRCCompiler.cmake;D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\4.4.0\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\MRE\VXPEngine\tmp\veil-action2d-tests\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\ZERO_CHECK.vcxproj">
+      <Project>{CC9EDB65-82C6-3C72-851D-ECCE7C4D4A55}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_action2d_c_api.vcxproj">
+      <Project>{9036CBD1-56FB-3CA5-96F7-81B6055F46BD}</Project>
+      <Name>vxpe_action2d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_action2d_regression.vcxproj">
+      <Project>{7A775D7B-E034-3539-AE44-E79BD124781E}</Project>
+      <Name>vxpe_action2d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_actor_sprite_regression.vcxproj">
+      <Project>{3ADD2569-0139-3018-807E-E2A974D0F95F}</Project>
+      <Name>vxpe_actor_sprite_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_artstyle_regression.vcxproj">
+      <Project>{E086F79A-3B55-3847-BB43-C3A710B99D55}</Project>
+      <Name>vxpe_artstyle_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_color_grade_regression.vcxproj">
+      <Project>{5014583C-5EA0-3AAD-9B9E-C866CD1C11D0}</Project>
+      <Name>vxpe_color_grade_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_combat2d_c_api.vcxproj">
+      <Project>{ACFE32C4-E9EB-351D-A3D6-39E7028C1174}</Project>
+      <Name>vxpe_combat2d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_combat2d_regression.vcxproj">
+      <Project>{9FF4BAAF-69C1-386D-AF12-6418870B069B}</Project>
+      <Name>vxpe_combat2d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_dungeonfx_regression.vcxproj">
+      <Project>{10E20245-05CD-31FB-A885-347FC8544CB6}</Project>
+      <Name>vxpe_dungeonfx_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_graphics_benchmark.vcxproj">
+      <Project>{1CBBB41D-0124-3C42-8078-A3BF7AFB6844}</Project>
+      <Name>vxpe_graphics_benchmark</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_hud2d_c_api.vcxproj">
+      <Project>{F018D25C-4FCA-3526-B2F9-D7F21C1067BD}</Project>
+      <Name>vxpe_hud2d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_hud2d_regression.vcxproj">
+      <Project>{AAC3011A-BD43-3BCE-8A93-0070C25EE21B}</Project>
+      <Name>vxpe_hud2d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_input2d_c_api.vcxproj">
+      <Project>{3B4E9465-B8C9-38F4-AF44-7D3378A7AFBA}</Project>
+      <Name>vxpe_input2d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_input2d_regression.vcxproj">
+      <Project>{4B626A92-F52E-3A0A-87A9-49B368567EBC}</Project>
+      <Name>vxpe_input2d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_pixel_font_regression.vcxproj">
+      <Project>{CFC288AA-3C00-366D-85D5-5180ACCE9B90}</Project>
+      <Name>vxpe_pixel_font_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_raycast3d_regression.vcxproj">
+      <Project>{10BC10BB-62D2-3820-9B03-BD02CB124AB6}</Project>
+      <Name>vxpe_raycast3d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_scatter_regression.vcxproj">
+      <Project>{755563D6-DD8B-3D27-8452-ABDFE1C6E0DB}</Project>
+      <Name>vxpe_scatter_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_scene25d_c_api.vcxproj">
+      <Project>{2C265B60-D6CF-3DF6-9873-BCFFD711AE60}</Project>
+      <Name>vxpe_scene25d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_scene25d_regression.vcxproj">
+      <Project>{0CFF05BF-A943-3EB5-9A14-051ADE479C1F}</Project>
+      <Name>vxpe_scene25d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_soft3d_regression.vcxproj">
+      <Project>{598B3B58-7057-307A-9EA5-7FCBE1B1699D}</Project>
+      <Name>vxpe_soft3d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_sprite_fast_regression.vcxproj">
+      <Project>{0DA9372D-8EDF-3210-B094-766905862426}</Project>
+      <Name>vxpe_sprite_fast_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_sprite_forge_c_api.vcxproj">
+      <Project>{8AD57AF2-DDCD-3771-911B-D377B532DFE8}</Project>
+      <Name>vxpe_sprite_forge_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_stage2d_regression.vcxproj">
+      <Project>{352D092C-3C04-3FDE-B367-DADCCC13978A}</Project>
+      <Name>vxpe_stage2d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_story2d_c_api.vcxproj">
+      <Project>{388AA74A-0096-336B-86CB-11AE1EF7BDC4}</Project>
+      <Name>vxpe_story2d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_story2d_regression.vcxproj">
+      <Project>{6AE619D5-FFF1-317C-B517-6D5A9AE146E7}</Project>
+      <Name>vxpe_story2d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_superscaler_regression.vcxproj">
+      <Project>{1E32FF3F-4C63-3708-8777-489C47A30BBC}</Project>
+      <Name>vxpe_superscaler_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_toon3d_c_api.vcxproj">
+      <Project>{F2AE0757-3209-3F8F-A71B-D05DD0B1E2F7}</Project>
+      <Name>vxpe_toon3d_c_api</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpe_toon3d_regression.vcxproj">
+      <Project>{91FDDB46-31E4-3C67-B5B3-2C14DD8CB723}</Project>
+      <Name>vxpe_toon3d_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpgdx_strategy_rpg_regression.vcxproj">
+      <Project>{D7E3C91E-0DDE-3431-921B-20C1F81E4045}</Project>
+      <Name>vxpgdx_strategy_rpg_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpgdx_test_runtime.vcxproj">
+      <Project>{737623F4-52B1-3F5C-9CD6-EE3C12CD03E7}</Project>
+      <Name>vxpgdx_test_runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpgdx_ui_arm_regression.vcxproj">
+      <Project>{B8569AE4-C107-3BE0-991B-3BD28751E8FB}</Project>
+      <Name>vxpgdx_ui_arm_regression</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\MRE\VXPEngine\tmp\veil-action2d-tests\vxpgdx_vxtm3_regression.vcxproj">
+      <Project>{FB23B6C3-8DDF-3832-A15E-217DD10C829B}</Project>
+      <Name>vxpgdx_vxtm3_regression</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

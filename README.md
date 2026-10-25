@@ -70,6 +70,9 @@ RGB565 theo vùng trước khi vẽ HUD, dùng LUT 256 byte không cấp phát h
 Xem [hướng dẫn Game Art Styles](docs/GAME_ART_STYLES.md).
 Lõi có thêm controller sprite bốn hướng `VxpActorSprite2D`; Hopscorch minh họa
 atlas RGB565+A8 với idle/walk/cast/reel. Xem [Actor Sprites](docs/ACTOR_SPRITES.md).
+Lõi có thêm `VxpSurface2D` — surface RGB565 có clip/alpha/blend và primitive
+vector số nguyên lấy cảm hứng từ HAGL: line, rect, rounded rect, circle,
+ellipse, triangle và polygon lõm. Xem [hướng dẫn Surface2D](docs/SURFACE2D_PRIMITIVES.md).
 
 - `TitleSet / Component Library` có tab UI với Canvas, Button, Label, Checkbox,
   TextBox, Image, ProgressBar, Slider và Switch. Kéo hoặc nhấp đúp để đặt vào
@@ -111,6 +114,12 @@ Asset Editor có thêm canvas preset QVGA, unit/building isometric và style
 `examples/PocketToolkitDemo` (240×320) và `examples/IsometricOutpostDemo`
 (320×240). Demo `examples/ParticleFireDemo` minh hoạ particle pool C cố định
 64 slot với lifetime, alpha fade, tint RGB565 và blend ADD/ALPHA chạy ở 30 FPS.
+`examples/Surface2DLab` là lab 240×320 cho lõi `VxpSurface2D`: clip lồng nhau,
+alpha/ADD, line/rect/circle/ellipse/triangle và polygon lõm, kèm chế độ CLIP
+ON/OFF để thấy rõ phần bị cắt. Phím `7` mở card fixture tĩnh; frame hash của
+card được kiểm tra tự động trong `run_windows.bat test` (xem
+[hướng dẫn kiểm chứng runtime](docs/RUNTIME_VERIFICATION.md) để biết cách chạy
+`VXPTest` headless, cập nhật goldens và kiểm tra pen input).
 
 Chạy `run_windows.bat test` để tự động kiểm tra Inspector, Asset Editor,
 Component Library, DTFE/C bindings, simulator, SDK/VXPEmu và build ARM của cả hai project mẫu.
@@ -140,11 +149,12 @@ traffic và cache điểm cao. Xem [tài liệu renderer](docs/SUPERSCALER_ROAD.
 powershell -ExecutionPolicy Bypass -File packaging\windows\build_release.ps1
 ```
 
-Kết quả phân phối một file `dist-installer/VXPEngine-2.0.0-Setup.exe`, chứa
-bootstrapper và MSI bên trong. Bộ cài đặt VXPEngine vào Program Files nên
-Windows sẽ hỏi quyền quản trị khi cài; gói bao gồm GUI không console, w64devkit,
-ARM GCC, MRE SDK, VXPEmu và media runtime. Pipeline kiểm tra GUI/SDK, build game
-ARM mẫu và tạo SHA-256 trước khi phát hành.
+Kết quả phân phối là một file duy nhất `dist-installer/VXPEngine-2.0.0-x64.msi`.
+MSI tự chứa trình cài đặt (chào mừng → chọn thư mục → xác nhận → tiến trình →
+hoàn tất) và cài VXPEngine vào Program Files nên Windows sẽ hỏi quyền quản trị
+khi chạy; gói bao gồm GUI không console, w64devkit, ARM GCC, MRE SDK, VXPEmu và
+media runtime. Pipeline kiểm tra GUI/SDK, build game ARM mẫu, kiểm tra bảng
+trình cài đặt trong MSI và tạo SHA-256 trước khi phát hành.
 
 Bottom Panel/Console mặc định ẩn và không tự chiếm chỗ khi Run/VXPEmu;
 dùng `Ctrl+J`, menu View hoặc nút terminal trên status bar để mở. UI Design

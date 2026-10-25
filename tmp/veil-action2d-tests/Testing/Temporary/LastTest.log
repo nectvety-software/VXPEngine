@@ -1,0 +1,523 @@
+Start testing: Oct 16 20:13 SE Asia Standard Time
+----------------------------------------------------------
+1/31 Testing: vxpe_story2d_runtime
+1/31 Test: vxpe_story2d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_story2d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_story2d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+PASS: perspective, foot depth/lift, capacity, crop validation, dialogue paging/typewriter/truncation/clipping
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_story2d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_story2d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/31 Testing: vxpe_story2d_c_api
+2/31 Test: vxpe_story2d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_story2d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_story2d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_story2d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_story2d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/31 Testing: vxpe_sprite_fast_runtime
+3/31 Test: vxpe_sprite_fast_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_sprite_fast_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_sprite_fast_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+PASS: fast A8 parity across alpha, padded strides, scale, flips, crop and clipping
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_sprite_fast_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_sprite_fast_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/31 Testing: vxpe_toon3d_runtime
+4/31 Test: vxpe_toon3d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_toon3d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_toon3d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+dithered gradient: rows identical to the row above  plain=24 dithered=0
+PASS: toon bands, yaw, depth, depth-only clear, frustum reject, quad seams, fill rule, depth bias, dithered gradient, gouraud quad, clipping, alpha, perspective UV, textured gouraud, urban style and buffer guards
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_toon3d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_toon3d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/31 Testing: vxpe_toon3d_c_api
+5/31 Test: vxpe_toon3d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_toon3d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_toon3d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_toon3d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_toon3d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/31 Testing: vxpe_raycast3d_runtime
+6/31 Test: vxpe_raycast3d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_raycast3d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_raycast3d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+PASS: raycast DDA, RGB565 wall/floor texture, distance fog+dither, billboard depth occlusion and buffer guards
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_raycast3d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_raycast3d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/31 Testing: vxpe_superscaler_runtime
+7/31 Test: vxpe_superscaler_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_superscaler_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_superscaler_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+SuperScaler fixed-point road spans, curve, scrolling stripes, and bounds passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_superscaler_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_superscaler_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/31 Testing: vxpe_actor_sprite_runtime
+8/31 Test: vxpe_actor_sprite_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_actor_sprite_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_actor_sprite_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_actor_sprite_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_actor_sprite_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/31 Testing: vxpe_color_grade_runtime
+9/31 Test: vxpe_color_grade_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_color_grade_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_color_grade_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_color_grade_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_color_grade_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/31 Testing: vxpgdx_vxtm3_runtime
+10/31 Test: vxpgdx_vxtm3_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpgdx_vxtm3_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpgdx_vxtm3_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+VXPGDX_VXTM3_REGRESSION_PASS
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpgdx_vxtm3_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpgdx_vxtm3_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/31 Testing: vxpgdx_ui_runtime
+11/31 Test: vxpgdx_ui_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpgdx_ui_arm_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpgdx_ui_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+VXPGDX_UI_ARM_REGRESSION_PASS
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpgdx_ui_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpgdx_ui_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/31 Testing: vxpe_scene25d_runtime
+12/31 Test: vxpe_scene25d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_scene25d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_scene25d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+VXPE_SCENE25D_REGRESSION_PASS
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_scene25d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_scene25d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/31 Testing: vxpe_scene25d_c_api
+13/31 Test: vxpe_scene25d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_scene25d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_scene25d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_scene25d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_scene25d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/31 Testing: vxpe_stage2d_runtime
+14/31 Test: vxpe_stage2d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_stage2d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_stage2d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+VXPE_STAGE2D_REGRESSION_PASS
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_stage2d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_stage2d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/31 Testing: vxpe_artstyle_runtime
+15/31 Test: vxpe_artstyle_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_artstyle_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_artstyle_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+VXPE_ARTSTYLE_PASS
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_artstyle_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_artstyle_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/31 Testing: vxpgdx_strategy_rpg_runtime
+16/31 Test: vxpgdx_strategy_rpg_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpgdx_strategy_rpg_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpgdx_strategy_rpg_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+VXPGDX_STRATEGY_RPG_PASS
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"vxpgdx_strategy_rpg_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpgdx_strategy_rpg_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/31 Testing: vxpgdx_vxtm3_packer
+17/31 Test: vxpgdx_vxtm3_packer
+Command: "D:/Program/Python/python.exe" "D:/MRE/VXPEngine/engine/coremre/tests/test_vxtm3_packer.py" "D:/MRE/VXPEngine/engine/coremre/tests/../../../tools/vxpgdx_pack_tiled.py"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpgdx_vxtm3_packer" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+Packed diag.tmj: 1 tile layers, 0 object layers, 1 tilesets, 0 animations, 0 objects -> C:\Users\DOXUAN~1\AppData\Local\Temp\tmpkp4mqpri\diag.vxtm (76 bytes)
+VXPGDX_VXTM3_PACKER_REGRESSION_PASS
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"vxpgdx_vxtm3_packer" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpgdx_vxtm3_packer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/31 Testing: vxpe_dungeonfx_runtime
+18/31 Test: vxpe_dungeonfx_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_dungeonfx_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_dungeonfx_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+PASS: coloured light falloff, range/extreme guards, animated sky, buffer guards and dungeon preset
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_dungeonfx_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_dungeonfx_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/31 Testing: vxpe_pixel_font_runtime
+19/31 Test: vxpe_pixel_font_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_pixel_font_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_pixel_font_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+PASS: three faces, width/height, tabular digits, multiline, limits/fallback, effect clipping and guards
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_pixel_font_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_pixel_font_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/31 Testing: vxpe_scatter_runtime
+20/31 Test: vxpe_scatter_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_scatter_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_scatter_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_scatter_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_scatter_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/31 Testing: vxpe_soft3d_runtime
+21/31 Test: vxpe_soft3d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_soft3d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_soft3d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+soft3d regression OK
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_soft3d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_soft3d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/31 Testing: vxpe_action2d_runtime
+22/31 Test: vxpe_action2d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_action2d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_action2d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+blit identity ok
+tilemap ok
+camera ok
+body ok
+action2d regression passed
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_action2d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_action2d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/31 Testing: vxpe_action2d_c_api
+23/31 Test: vxpe_action2d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_action2d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_action2d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_action2d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_action2d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/31 Testing: vxpe_combat2d_runtime
+24/31 Test: vxpe_combat2d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_combat2d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_combat2d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+  windows: 3 live frames of 9, windup and end events once
+  facing: hitbox mirrors about the body box
+  melee: one hit per swing, i-frames, hit-stop, stun cancel
+  teams: friendly fire off, pierce on, over-kill clamped
+  bodies: stun keeps gravity, hit-stop freezes, death stops
+  projectiles: exact Q8 motion, tiles, lifetime, pierce, pool cap
+  timers: saturating decay, dt=0 and 60 s steps both safe
+  null safety: every entry point is a no-op or a documented zero
+  determinism: two 120-frame melees byte-identical (5 events)
+combat2d regression passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_combat2d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_combat2d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/31 Testing: vxpe_combat2d_c_api
+25/31 Test: vxpe_combat2d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_combat2d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_combat2d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+combat2d C API ok
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_combat2d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_combat2d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/31 Testing: vxpe_input2d_runtime
+26/31 Test: vxpe_input2d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_input2d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_input2d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+vxpe_input2d_regression: all assertions passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_input2d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_input2d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/31 Testing: vxpe_input2d_c_api
+27/31 Test: vxpe_input2d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_input2d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_input2d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+input2d C API ok
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_input2d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_input2d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/31 Testing: vxpe_hud2d_runtime
+28/31 Test: vxpe_hud2d_runtime
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_hud2d_regression.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_hud2d_runtime" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+hud: composed frame ink 6965 px, ghost hp=55/91
+vxpe_hud2d_regression: all assertions passed
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_hud2d_runtime" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_hud2d_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/31 Testing: vxpe_hud2d_c_api
+29/31 Test: vxpe_hud2d_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_hud2d_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_hud2d_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+hud2d C API ok
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_hud2d_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_hud2d_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/31 Testing: vxpe_sprite_forge_c_api
+30/31 Test: vxpe_sprite_forge_c_api
+Command: "D:/MRE/VXPEngine/tmp/veil-action2d-tests/Debug/vxpe_sprite_forge_c_api.exe"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_sprite_forge_c_api" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+sprite-forge import C API ok
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_sprite_forge_c_api" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_sprite_forge_c_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/31 Testing: vxpe_sprite_forge_importer
+31/31 Test: vxpe_sprite_forge_importer
+Command: "D:/Program/Python/python.exe" "D:/MRE/VXPEngine/engine/coremre/tests/test_sprite_forge_importer.py" "D:/MRE/VXPEngine/engine/coremre/tests/../../../tools/vxp_import_sprite_forge.py" "D:/MRE/VXPEngine/engine/coremre/tests"
+Directory: D:/MRE/VXPEngine/tmp/veil-action2d-tests
+"vxpe_sprite_forge_importer" start time: Oct 16 20:13 SE Asia Standard Time
+Output:
+----------------------------------------------------------
+  ok   fixture_loose.h reproduces the committed fixture
+  ok   fixture_atlas.h reproduces the committed fixture
+  ok   two runs are byte-identical
+  ok   mask array matches an independent packer
+  ok   fully opaque frame emits no mask
+  ok   collapse gate names the shared 565 value
+  ok   manifest sha256 mismatch is refused
+  ok   atlas mode refuses mixed frame sizes
+  ok   --variant cannot silently ignore a manifest
+  ok   alpha below the threshold is reported as dropped
+  ok   partial alpha warns instead of blending
+  ok   a lower threshold keeps the fainter pixels
+  ok   --clip emits only the chosen clip
+  ok   --json prints one parseable line
+  ok   json summary counts frames and clips
+sprite-forge importer ok
+<end of output>
+Test time =   3.00 sec
+----------------------------------------------------------
+Test Passed.
+"vxpe_sprite_forge_importer" end time: Oct 16 20:13 SE Asia Standard Time
+"vxpe_sprite_forge_importer" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Oct 16 20:13 SE Asia Standard Time

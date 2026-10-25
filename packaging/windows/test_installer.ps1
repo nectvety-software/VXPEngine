@@ -2,6 +2,15 @@ param([Parameter(Mandatory = $true)][string]$Installer)
 
 $ErrorActionPreference = "Stop"
 $Installer = (Resolve-Path -LiteralPath $Installer).Path
+
+# The wizard is checked before anything is laid down, in both the elevated and the
+# non-elevated branch: an MSI that installs perfectly but answers a double-click with
+# nothing has lost the artifact the retired NSIS build used to provide. This reads the
+# linked database, so it proves the shipped package carries the same VXPEngineUi.wxs
+# fragment that walk_wizard_pages.ps1 photographs by eye.
+. (Join-Path $PSScriptRoot "installer_ui.ps1")
+Assert-WizardUi -Path $Installer
+
 $TempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
 $Probe = [IO.Path]::GetFullPath((Join-Path $TempRoot "VXPEngineInstallProbe")).TrimEnd('\')
 if ([IO.Path]::GetDirectoryName($Probe).TrimEnd('\') -ne $TempRoot -or [IO.Path]::GetFileName($Probe) -ne "VXPEngineInstallProbe") {

@@ -16,6 +16,16 @@ set(COREMRE_SOURCES
     src/graphics/FontManager.cpp
     src/graphics/StaticTilemapLayerCache.cpp
     src/graphics/VxpRender2D.cpp
+    src/graphics/VxpAnim2D.cpp
+    src/graphics/VxpBlend2D.cpp
+    src/graphics/VxpDitherPattern.cpp
+    src/graphics/VxpToneMap2D.cpp
+    src/graphics/VxpOutline2D.cpp
+    src/graphics/VxpReplace2D.cpp
+    src/graphics/VxpPalette2D.cpp
+    src/graphics/VxpPosterize2D.cpp
+    src/graphics/VxpSubpix2D.cpp
+    src/graphics/VxpSurface2D.cpp
     src/graphics/VxpColorGrade.cpp
     src/graphics/VxpStage2D.cpp
     src/graphics/VxpScene25D.cpp

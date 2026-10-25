@@ -169,13 +169,46 @@ Event Viewer 1000 ghi fault trong `Qt6Widgets.dll`; full-UI cùng VXP vẫn số
    `VXPEmu Screen`, so sánh 2 frame cách nhau — phải khác nhau hàng nghìn px.
    `ImageGrab` toàn màn hình dễ chụp nhầm cửa sổ IDE, không dùng làm bằng chứng.
 
-## 9. Checklist trước khi nói “đã sửa”
+## 9. Pen/touch trong VXPEmu không tới app
+
+Triệu chứng: bấm/kéo trong cửa sổ máy không đổi gì; hoặc mỗi thao tác bị xử lý
+hai lần (toggle bật rồi tắt ngay); phím cứng vẫn chạy bình thường.
+
+- Guest dispatch `handle_penevt` theo mã MRE (`VM_PEN_EVENT_TAP=1`,
+  `RELEASE=2`, `MOVE=3`), không theo action Qt. `EmulatorWidget` cũ emit
+  `0/1/2` ⇒ guest không bao giờ nhận TAP.
+- Sửa: include `<vmio.h>` trong `src/ui/EmulatorWidget.cpp`, emit
+  `VM_PEN_EVENT_TAP/MOVE/RELEASE`, toạ độ là pixel thiết bị (sau khi trừ phone
+  skin và chia scale).
+- Ghi diff ở lại `build-new\` thì IDE vẫn dùng bản cũ. `app/sdk_layout.py`
+  resolve theo `engine/coremre/sdk/vxpemu` → `%VXPE_VXPEMU%` →
+  `D:/MRE/VXPEmu/deploy` → `D:/MRE/VXPEmu/build/Release`; copy binary mới vào
+  đúng đường dẫn rồi chạy lại `screen_only_smoke.py`.
+- Kiểm chứng không nhìn ảnh đoán: một tap vào điều khiển nhị phân phải đổi
+  trạng thái đúng **một** lần; drag phải làm framebuffer khác hẳn lúc idle.
+  Lặp lại headless được bằng `VXPTest` (`tap` + `hash`).
+
+## 10. Frame hash fail trong `run_windows.bat test`
+
+- Đọc output: harness in `golden=` và `actual=` từng frame, giữ `card*.bmp`
+  trong `tmp/surface2d_lab_*` để mở bằng mắt.
+- Fail đúng nghĩa: primitive/clip/blend/stride đổi hành vi ⇒ sửa code hoặc, nếu
+  thay đổi là chủ ý, `reports\harness_surface2d_lab.py --update` rồi commit
+  goldens cùng thay đổi.
+- `SKIP ... VXPTest.exe not found`: máy không có emulator (chỉ core SDK). Đặt
+  `VXPE_VXPTEST` về `VXPTest.exe` thật để gate chạy hash.
+- Nếu hash pass mọi thay đổi: fixture đang vẽ sai đường (không dùng code thật)
+  hoặc card không được mở. Chứng minh bằng mutation nhỏ (bán kính 10 → 12 px).
+
+## 11. Checklist trước khi nói “đã sửa”
 
 ```text
 [ ] Đã đọc native_crash.log / console / dialog thật
 [ ] Nguyên nhân gốc đã chỉ ra (file:line hoặc missing module)
 [ ] py_compile / harness phù hợp đã chạy
 [ ] Nếu đụng build/SDK: có ARM .vxp artifact thật
+[ ] Nếu đụng input/runtime: VXPTest report frames > 0 + pen/tap quan sát được
+[ ] Nếu đụng raster: frame hash fail khi mutation, pass sau revert
 [ ] Nếu đụng frozen: verify_core (và import động khác) có trong archive
 [ ] Không có secret trong output/log/project
 [ ] Báo cáo: symptom → cause → fix → test → residual risk
@@ -188,5 +221,6 @@ Event Viewer 1000 ghi fault trong `Qt6Widgets.dll`; full-UI cùng VXP vẫn số
 .\.venv\Scripts\python.exe reports\harness_project_layout_v2.py
 .\.venv\Scripts\python.exe reports\harness_design_pipeline.py
 .\.venv\Scripts\python.exe reports\harness_demo_build.py
+.\.venv\Scripts\python.exe reports\harness_surface2d_lab.py
 run_windows.bat check
 ```

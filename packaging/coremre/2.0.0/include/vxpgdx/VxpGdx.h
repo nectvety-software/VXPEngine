@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "graphics/VxpRender2D.h"
+#include "graphics/VxpSurface2D.h"
 #include "graphics/VxpSpriteFx.h"
 #include "graphics/VxpVfx2D.h"
 #include "graphics/VxpLight2D.h"

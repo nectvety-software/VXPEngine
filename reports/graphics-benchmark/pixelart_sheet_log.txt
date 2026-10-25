@@ -1,0 +1,11 @@
+P1 blend sprite: 3776 of 38400 pixels changed, 3776 of them invented
+P1 bayer sprite: 1888 of 38400 pixels changed, 0 of them invented
+P2 blend fade: 38400 of 38400 pixels changed, 38400 of them invented
+P2 bayer fade: 21600 of 38400 pixels changed, 0 of them invented
+P3 colour changes down one column: plain 46 | dithered 82
+P4 1:1 vxpe_pal_blit landed 236 pixels of 236 drawn cells
+P4 236 drawn cells x 16 = 3776: frost repainted 3776 | palette entries changed: frost 21 of 21, poison 21 of 21
+P5 pixels off the 21-entry palette: unlocked 21312 | plain lock 0 | bayer lock 0
+P6 over 96 ticks at 85/256 px: floor moved 31 times, worst lag 255/256 px, ahead on 0 ticks | round moved 32, worst error 117/256 px, ahead on 64 and behind on 32
+pixelart_sheet: wrote D:\MRE\VXPEngine\reports\graphics-benchmark\pixelart_sheet.ppm (640x768)
+pixelart_sheet: OK

@@ -23,6 +23,8 @@ if (-not (Test-Path -LiteralPath $Python)) {
     throw "Missing virtual environment: $Python"
 }
 
+. (Join-Path $PSScriptRoot "installer_ui.ps1")
+
 function Reset-SafeWorkDirectory([string]$Path) {
     $full = [IO.Path]::GetFullPath($Path).TrimEnd('\')
     $parent = [IO.Path]::GetDirectoryName($full).TrimEnd('\')
@@ -139,6 +141,12 @@ Copy-Tree (Join-Path $Root "docs") (Join-Path $Stage "docs")
 Copy-Tree (Join-Path $Root "ai") (Join-Path $Stage "ai") @("/XD", "__pycache__")
 Copy-Tree (Join-Path $Root "template_blank") (Join-Path $Stage "template_blank") @("/XD", "build-arm", "build-arm-core", "build-arm-signed", "build-win32", "engine", "signing", "__pycache__")
 Copy-Tree (Join-Path $Root "examples") (Join-Path $Stage "examples") @("/XD", "build-arm", "build-arm-signed", "build-win32", "build-preview", "__pycache__", "/XF", ".env", "*.pem")
+# The sprite-forge art route is described by docs/ and ai/skills/, both of which
+# are staged, and those instructions run tools/vxp_import_sprite_forge.py against
+# third_party/agent-sprite-forge. Ship the route itself or an installed engine
+# tells the agent to execute paths that are not on disk.
+Copy-Tree (Join-Path $Root "tools") (Join-Path $Stage "tools") @("/XD", "__pycache__", "/XF", "*.pyc")
+Copy-Tree (Join-Path $Root "third_party") (Join-Path $Stage "third_party") @("/XD", "__pycache__", ".git", "/XF", "*.pyc")
 Copy-Tree (Join-Path $Root "engine\coremre") (Join-Path $Stage "engine\coremre") @("/XD", "sdk", "build-story-tests", "build-story-packaged-tests", "__pycache__", "/XF", "*.pyc")
 Copy-Tree (Join-Path $Root "engine\coremre\sdk\mre") (Join-Path $Stage "engine\coremre\sdk\mre")
 Copy-Tree (Join-Path $Root "packaging\coremre\2.0.0") (Join-Path $Stage "packaging\coremre\2.0.0")
@@ -267,6 +275,7 @@ New-Item -ItemType Directory -Path $WixWork -Force | Out-Null
 $Harvest = Join-Path $WixWork "stage-files.wxs"
 $HarvestObj = Join-Path $WixWork "stage-files.wixobj"
 $ProductObj = Join-Path $WixWork "VXPEngine.wixobj"
+$WizardObj = Join-Path $WixWork "VXPEngineUi.wixobj"
 & $Heat dir $Stage -cg VXPEngineFiles -dr INSTALLFOLDER -srd -sreg -gg -ke -var var.StageDir -out $Harvest
 if ($LASTEXITCODE -ne 0) { throw "WiX heat harvest failed" }
 $harvestSources = [regex]::Matches((Get-Content -LiteralPath $Harvest -Raw), 'Source="\$\(var\.StageDir\)\\([^\"]+)"')
@@ -282,127 +291,19 @@ if ($missingHarvestFiles.Count) {
 if ($LASTEXITCODE -ne 0) { throw "WiX candle harvest compile failed" }
 & $Candle -nologo -arch x64 "-dProjectRoot=$Root" -out $ProductObj (Join-Path $PSScriptRoot "VXPEngine.wxs")
 if ($LASTEXITCODE -ne 0) { throw "WiX candle product compile failed" }
-& $Light -nologo -sice:ICE60 -out $Installer $ProductObj $HarvestObj
+# The wizard is a shared fragment (VXPEngineUi.wxs) so the throwaway probe under
+# test_wizard_ui.ps1 compiles the identical source that this 600 MB package links.
+& $Candle -nologo -arch x64 "-dProjectRoot=$Root" -out $WizardObj (Join-Path $PSScriptRoot "VXPEngineUi.wxs")
+if ($LASTEXITCODE -ne 0) { throw "WiX candle wizard compile failed" }
+# WixUIExtension carries the dialog set the fragment references. Without it light links
+# an install with no wizard tables, which still installs correctly under /qn but answers
+# a double-click with a flat progress-only UI - so Assert-WizardUi below reads the MSI
+# tables rather than trusting the link result.
+& $Light -nologo -sice:ICE60 -ext WixUIExtension -out $Installer $ProductObj $WizardObj $HarvestObj
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $Installer)) { throw "WiX MSI link failed" }
+Assert-WizardUi -Path $Installer
 Sign-ReleaseFile $Installer
 $hash = (Get-FileHash -LiteralPath $Installer -Algorithm SHA256).Hash
 "$hash *$([IO.Path]::GetFileName($Installer))" | Set-Content -LiteralPath "$Installer.sha256" -Encoding ascii
 Write-Host "[DONE] $Installer"
 Write-Host "[SHA256] $hash"
-
-Write-Host "[Installer] Wrap MSI as a single-file self-extracting EXE"
-$SetupExe = Join-Path $OutputDirectory "VXPEngine-2.0.0-Setup.exe"
-$SetupStub = Join-Path $WixWork "VXPEngineSetupStub.exe"
-$SetupSource = Join-Path $WixWork "VXPEngineSetupStub.cs"
-$SetupSourceText = @'
-using System;
-using System.Diagnostics;
-using System.IO;
-using System.Text;
-using System.Windows.Forms;
-
-internal static class VXPEngineSetupStub
-{
-    private static readonly byte[] Marker = Encoding.ASCII.GetBytes("VXPESETUP1");
-
-    private static bool ReadPayload(FileStream package, out long offset, out long length)
-    {
-        offset = 0; length = 0;
-        if (package.Length < Marker.Length + 16) return false;
-        package.Position = package.Length - Marker.Length - 16;
-        using (BinaryReader reader = new BinaryReader(package, Encoding.UTF8, true))
-        {
-            byte[] marker = reader.ReadBytes(Marker.Length);
-            if (!Equal(marker, Marker)) return false;
-            offset = reader.ReadInt64();
-            length = reader.ReadInt64();
-            return offset >= 0 && length > 0 && offset + length == package.Length - Marker.Length - 16;
-        }
-    }
-
-    private static bool Equal(byte[] a, byte[] b)
-    {
-        if (a.Length != b.Length) return false;
-        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
-        return true;
-    }
-
-    private static int Main(string[] args)
-    {
-        string tempDir = null;
-        try
-        {
-            string packagePath = Process.GetCurrentProcess().MainModule.FileName;
-            long offset, length;
-            using (FileStream package = File.OpenRead(packagePath))
-            {
-                if (!ReadPayload(package, out offset, out length)) throw new InvalidDataException("The embedded VXPEngine installer payload is missing or damaged.");
-                if (args.Length == 1 && args[0] == "--verify-payload")
-                {
-                    Console.WriteLine("Embedded MSI payload OK ({0} bytes).", length);
-                    return 0;
-                }
-                tempDir = Path.Combine(Path.GetTempPath(), "VXPEngineSetup-" + Guid.NewGuid().ToString("N"));
-                Directory.CreateDirectory(tempDir);
-                string msiPath = Path.Combine(tempDir, "VXPEngine-2.0.0-x64.msi");
-                package.Position = offset;
-                using (FileStream msi = File.Create(msiPath))
-                {
-                    byte[] buffer = new byte[1024 * 1024];
-                    long remaining = length;
-                    while (remaining > 0)
-                    {
-                        int read = package.Read(buffer, 0, (int)Math.Min(buffer.Length, remaining));
-                        if (read == 0) throw new EndOfStreamException("The embedded MSI ended unexpectedly.");
-                        msi.Write(buffer, 0, read);
-                        remaining -= read;
-                    }
-                }
-                ProcessStartInfo start = new ProcessStartInfo("msiexec.exe", "/i \"" + msiPath + "\"");
-                start.UseShellExecute = true;
-                start.Verb = "runas";
-                using (Process installer = Process.Start(start)) installer.WaitForExit();
-            }
-            return 0;
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show("VXPEngine Setup could not continue.\r\n\r\n" + ex.Message, "VXPEngine Setup", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return 1;
-        }
-        finally
-        {
-            if (tempDir != null)
-            {
-                try { Directory.Delete(tempDir, true); } catch { }
-            }
-        }
-    }
-}
-'@
-Set-Content -LiteralPath $SetupSource -Value $SetupSourceText -Encoding ascii
-$Csc = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-if (-not (Test-Path -LiteralPath $Csc)) { throw "Framework C# compiler not found: $Csc" }
-& $Csc /nologo /target:winexe "/out:$SetupStub" /reference:System.Windows.Forms.dll $SetupSource
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $SetupStub)) { throw "Single-file setup bootstrapper compile failed" }
-if (Test-Path -LiteralPath $SetupExe) { Remove-Item -LiteralPath $SetupExe -Force }
-$stubLength = (Get-Item -LiteralPath $SetupStub).Length
-$msiLength = (Get-Item -LiteralPath $Installer).Length
-Copy-Item -LiteralPath $SetupStub -Destination $SetupExe
-$setupStream = [IO.File]::Open($SetupExe, [IO.FileMode]::Append, [IO.FileAccess]::Write, [IO.FileShare]::None)
-try {
-    $msiStream = [IO.File]::OpenRead($Installer)
-    try { $msiStream.CopyTo($setupStream, 1MB) } finally { $msiStream.Dispose() }
-    $writer = [IO.BinaryWriter]::new($setupStream)
-    try {
-        $writer.Write([Text.Encoding]::ASCII.GetBytes("VXPESETUP1"))
-        $writer.Write([long]$stubLength)
-        $writer.Write([long]$msiLength)
-        $writer.Flush()
-    } finally { $writer.Dispose() }
-} finally { $setupStream.Dispose() }
-Sign-ReleaseFile $SetupExe
-$setupHash = (Get-FileHash -LiteralPath $SetupExe -Algorithm SHA256).Hash
-"$setupHash *$([IO.Path]::GetFileName($SetupExe))" | Set-Content -LiteralPath "$SetupExe.sha256" -Encoding ascii
-Write-Host "[DONE] $SetupExe"
-Write-Host "[SHA256] $setupHash"

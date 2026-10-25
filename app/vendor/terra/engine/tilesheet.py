@@ -161,7 +161,9 @@ class TileSheet:
         return self.image.crop(t.rect)
 
     def digest(self, index: int) -> str:
-        return hashlib.md5(self.crop(index).tobytes()).hexdigest()
+        # Content identity for unique_count(), never authentication; the flag is
+        # what tells the release Bandit gate this MD5 is not a security hash.
+        return hashlib.md5(self.crop(index).tobytes(), usedforsecurity=False).hexdigest()
 
     def unique_count(self) -> int:
         return len({self.digest(t.index) for t in self.solid})

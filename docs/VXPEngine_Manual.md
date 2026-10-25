@@ -66,6 +66,10 @@ Theo `BUILD_VA_KY_VXP.md` (đóng gói MRE `.vxp` cho Nokia 225):
 - Toolbar Nokia: chạy/dừng, nạp `.vxp`, chụp PNG, mở thư mục capture, quay MP4,
   xoay, toàn màn hình.
 - Tool host: w64devkit; compiler thiết bị: ARM GCC.
+- Chuột trong cửa sổ máy được chuyển thành sự kiện pen MRE
+  (`VM_PEN_EVENT_TAP/MOVE/RELEASE`) đúng như firmware; bấm một lần chỉ phát
+  một tap, kéo trong màn hình phát MOVE. Xem
+  [RUNTIME_VERIFICATION.md](RUNTIME_VERIFICATION.md).
 
 ## 7. Thư mục dự án chuẩn
 
@@ -109,6 +113,11 @@ Ctrl+Z/Y undo/redo, F1 tài liệu, Ctrl+J console.
 - `PackApp` không in `Creating signature` → kiểm tra `APPID`/`CERTID`.
 - CMake báo không biên dịch được → PATH phải dạng `/c/...`, không `C:/...`.
 - Phím cứng không phản hồi → xử lý trong `handle_keyevt`, không chỉ pen event.
+- Chạm/kéo trong VXPEmu không tới app, hoặc mỗi lần chạm bị xử lý hai lần →
+  emulator đang gửi action Qt thay vì mã MRE; build bản `EmulatorWidget` phát
+  `VM_PEN_EVENT_TAP/MOVE/RELEASE` và deploy đúng đường dẫn IDE dùng
+  (`app/sdk_layout.py`). Kiểm chứng bằng preset trong
+  [RUNTIME_VERIFICATION.md](RUNTIME_VERIFICATION.md).
 - Giả lập screen-only dừng sau vài giây (crash Qt6Widgets): dùng VXPEmu build
   đã vá `setScreenOnlyMode` (detach layout trước khi reparent view); kiểm tra
   bằng `tools/screen_only_smoke.py <VXPEmu.exe> <app.vxp> 15` phải PASS.

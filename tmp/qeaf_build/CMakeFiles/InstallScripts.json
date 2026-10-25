@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/MRE/VXPEngine/tmp/qeaf_build/cmake_install.cmake",
+		"D:/MRE/VXPEngine/tmp/qeaf_build/resources/cmake_install.cmake",
+		"D:/MRE/VXPEngine/tmp/qeaf_build/mreapi/cmake_install.cmake",
+		"D:/MRE/VXPEngine/tmp/qeaf_build/run/cmake_install.cmake",
+		"D:/MRE/VXPEngine/tmp/qeaf_build/main/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

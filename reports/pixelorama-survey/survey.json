@@ -1,0 +1,962 @@
+{
+  "source_repo": "https://github.com/Orama-Interactive/Pixelorama.git",
+  "commit": "4d1c3289b2b25ec42b6cfa82564026c840ff40d7",
+  "license": "MIT License",
+  "method": "Extract, from the upstream Pixelorama clone, the technique facts the core upgrade uses.",
+  "measured_utc": "2026-10-22T14:26:25Z",
+  "clone": "tmp/pixelorama",
+  "facts": {
+    "blend_mode_enum": [
+      {
+        "name": "PASS_THROUGH",
+        "value": -2
+      },
+      {
+        "name": "NORMAL",
+        "value": 0
+      },
+      {
+        "name": "ERASE",
+        "value": 2
+      },
+      {
+        "name": "DARKEN",
+        "value": 3
+      },
+      {
+        "name": "MULTIPLY",
+        "value": 4
+      },
+      {
+        "name": "COLOR_BURN",
+        "value": 5
+      },
+      {
+        "name": "LINEAR_BURN",
+        "value": 6
+      },
+      {
+        "name": "LIGHTEN",
+        "value": 7
+      },
+      {
+        "name": "SCREEN",
+        "value": 8
+      },
+      {
+        "name": "COLOR_DODGE",
+        "value": 9
+      },
+      {
+        "name": "ADD",
+        "value": 10
+      },
+      {
+        "name": "OVERLAY",
+        "value": 11
+      },
+      {
+        "name": "SOFT_LIGHT",
+        "value": 12
+      },
+      {
+        "name": "HARD_LIGHT",
+        "value": 13
+      },
+      {
+        "name": "DIFFERENCE",
+        "value": 14
+      },
+      {
+        "name": "EXCLUSION",
+        "value": 15
+      },
+      {
+        "name": "SUBTRACT",
+        "value": 16
+      },
+      {
+        "name": "DIVIDE",
+        "value": 17
+      },
+      {
+        "name": "HUE",
+        "value": 18
+      },
+      {
+        "name": "SATURATION",
+        "value": 19
+      },
+      {
+        "name": "COLOR",
+        "value": 20
+      },
+      {
+        "name": "LUMINOSITY",
+        "value": 21
+      },
+      {
+        "name": "INTERSECTION",
+        "value": 22
+      },
+      {
+        "name": "MATCH_COLORS",
+        "value": 23
+      }
+    ],
+    "blend_mode_enum_count": 24,
+    "blend_shader_cases": [
+      {
+        "id": 1,
+        "name": "Erase",
+        "body": "result = prev_color;\n\t\t\tresult.a -= current_color.a;  // clamping will be done at the end so not doing it here.\n\t\t\tcurrent_color.a = 0.0;\n\t\t\tshould_blend_alpha = false;"
+      },
+      {
+        "id": 2,
+        "name": "Darken",
+        "body": "result.rgb = min(prev_color.rgb, current_color.rgb);"
+      },
+      {
+        "id": 3,
+        "name": "Multiply",
+        "body": "result.rgb = prev_color.rgb * current_color.rgb;"
+      },
+      {
+        "id": 4,
+        "name": "Color burn",
+        "body": "result.rgb = 1.0 - (1.0 - prev_color.rgb) / current_color.rgb;"
+      },
+      {
+        "id": 5,
+        "name": "Linear burn",
+        "body": "result.rgb = prev_color.rgb + current_color.rgb - 1.0;"
+      },
+      {
+        "id": 6,
+        "name": "Lighten",
+        "body": "result.rgb = max(prev_color.rgb, current_color.rgb);"
+      },
+      {
+        "id": 7,
+        "name": "Screen",
+        "body": "result.rgb = 1.0 - (1.0 - prev_color.rgb) * (1.0 - current_color.rgb);"
+      },
+      {
+        "id": 8,
+        "name": "Color dodge",
+        "body": "result.rgb = prev_color.rgb / (1.0 - current_color.rgb);"
+      },
+      {
+        "id": 9,
+        "name": "Add (linear dodge)",
+        "body": "result.rgb = prev_color.rgb + current_color.rgb;"
+      },
+      {
+        "id": 10,
+        "name": "Overlay",
+        "body": "result.rgb = mix(2.0 * prev_color.rgb * current_color.rgb, 1.0 - 2.0 * (1.0 - current_color.rgb) * (1.0 - prev_color.rgb), round(prev_color.rgb));"
+      },
+      {
+        "id": 11,
+        "name": "Soft light",
+        "body": "result.rgb = mix(2.0 * prev_color.rgb * current_color.rgb + prev_color.rgb * prev_color.rgb * (1.0 - 2.0 * current_color.rgb), sqrt(prev_color.rgb) * (2.0 * current_color.rgb - 1.0) + (2.0 * prev_color.rgb) * (1.0 - current_color.rgb), round(prev_color.rgb));"
+      },
+      {
+        "id": 12,
+        "name": "Hard light",
+        "body": "result.rgb = mix(2.0 * prev_color.rgb * current_color.rgb, 1.0 - 2.0 * (1.0 - current_color.rgb) * (1.0 - prev_color.rgb), round(current_color.rgb));"
+      },
+      {
+        "id": 13,
+        "name": "Difference",
+        "body": "result.rgb = abs(prev_color.rgb - current_color.rgb);"
+      },
+      {
+        "id": 14,
+        "name": "Exclusion",
+        "body": "result.rgb = prev_color.rgb + current_color.rgb - 2.0 * prev_color.rgb * current_color.rgb;"
+      },
+      {
+        "id": 15,
+        "name": "Subtract",
+        "body": "result.rgb = prev_color.rgb - current_color.rgb;"
+      },
+      {
+        "id": 16,
+        "name": "Divide",
+        "body": "result.rgb = prev_color.rgb / current_color.rgb;"
+      },
+      {
+        "id": 17,
+        "name": "Hue",
+        "body": "vec3 current_hsl = rgb_to_hsl(current_color.rgb);\n\t\t\tvec3 prev_hsl = rgb_to_hsl(prev_color.rgb);\n\t\t\tresult.rgb = hsl_to_rgb(vec3(current_hsl.r, prev_hsl.g, prev_hsl.b));"
+      },
+      {
+        "id": 18,
+        "name": "Saturation",
+        "body": "vec3 current_hsl = rgb_to_hsl(current_color.rgb);\n\t\t\tvec3 prev_hsl = rgb_to_hsl(prev_color.rgb);\n\t\t\tresult.rgb = hsl_to_rgb(vec3(prev_hsl.r, current_hsl.g, prev_hsl.b));"
+      },
+      {
+        "id": 19,
+        "name": "Color",
+        "body": "vec3 current_hsl = rgb_to_hsl(current_color.rgb);\n\t\t\tvec3 prev_hsl = rgb_to_hsl(prev_color.rgb);\n\t\t\tresult.rgb = hsl_to_rgb(vec3(current_hsl.r, current_hsl.g, prev_hsl.b));"
+      },
+      {
+        "id": 20,
+        "name": "Luminosity",
+        "body": "vec3 current_hsl = rgb_to_hsl(current_color.rgb);\n\t\t\tvec3 prev_hsl = rgb_to_hsl(prev_color.rgb);\n\t\t\tresult.rgb = hsl_to_rgb(vec3(prev_hsl.r, prev_hsl.g, current_hsl.b));"
+      },
+      {
+        "id": 21,
+        "name": "Intersection",
+        "body": "result.rgb = current_color.rgb;\n\t\t\t// Perform an Alpha focused relaxed intersection (In those pixels where current_color\n\t\t\t// has alpha, but prev_color doesn't and vice versa, make them transparent)\n\t\t\tif (current_color.a * prev_color.a <= 0.001){\n\t\t\t\t// NOTE: Setting both prev_color.a and current_color.a to zero gives the net result\n\t\t\t\t// of the pixel being transparent.\n\t\t\t\tcurrent_color.a = 0.0;\n\t\t\t\tprev_color.a = 0.0;\n\t\t\t}"
+      },
+      {
+        "id": 22,
+        "name": "Match colors",
+        "body": "result = current_color;\n\t\t\tbool similar_colors = (\n\t\t\t\tabs(current_color.r - prev_color.r) <= 0.001\n\t\t\t\t&& abs(current_color.g - prev_color.g) <= 0.001\n\t\t\t\t&& abs(current_color.b - prev_color.b) <= 0.001\n\t\t\t\t&& abs(current_color.a - prev_color.a) <= 0.001\n\t\t\t);\n\t\t\t// Wherever colors are different, use transparent color.\n\t\t\tif (!similar_colors){\n\t\t\t\t// NOTE: Setting both prev_color and current_color to zero gives the net result\n\t\t\t\t// of the pixel being transparent.\n\t\t\t\tprev_color.a = 0.0;\n\t\t\t\tcurrent_color = vec4(0.0);\n\t\t\t}\n\t\t\tshould_blend_alpha = false;"
+      }
+    ],
+    "blend_shader_case_count": 22,
+    "blend_mode_decode": "int(floor(blend_mode_float * 255.0))",
+    "blend_mode_encode": "(layer.blend_mode + 0.5) / 255.0",
+    "dither_matrices_shipped": [
+      {
+        "path": "assets/dither-matrices/bayer2.png",
+        "name": "Bayer 2x2"
+      },
+      {
+        "path": "assets/dither-matrices/bayer4.png",
+        "name": "Bayer 4x4"
+      },
+      {
+        "path": "assets/dither-matrices/bayer8.png",
+        "name": "Bayer 8x8"
+      },
+      {
+        "path": "assets/dither-matrices/bayer16.png",
+        "name": "Bayer 16x16"
+      }
+    ],
+    "user_dither_matrix_dir": "user://dither_matrices",
+    "bayer_assets": {
+      "2x2": {
+        "name": "Bayer 2x2",
+        "path": "assets/dither-matrices/bayer2.png",
+        "sha256": "437e8596f79cec9ad2affd97ecd17f7f8d9a7c74800c677bfa540ab7324b67e2",
+        "size": [
+          2,
+          2
+        ],
+        "values": [
+          0,
+          128,
+          192,
+          64
+        ],
+        "min": 0,
+        "max": 192,
+        "distinct": 4,
+        "step": 64
+      },
+      "4x4": {
+        "name": "Bayer 4x4",
+        "path": "assets/dither-matrices/bayer4.png",
+        "sha256": "29505e17ea82ec00488a6ec510defb4a5423f7bc87c9f0fd45088a8cd624b57d",
+        "size": [
+          4,
+          4
+        ],
+        "values": [
+          0,
+          128,
+          32,
+          160,
+          192,
+          64,
+          224,
+          96,
+          48,
+          176,
+          16,
+          144,
+          240,
+          112,
+          208,
+          80
+        ],
+        "min": 0,
+        "max": 240,
+        "distinct": 16,
+        "step": 16
+      },
+      "8x8": {
+        "name": "Bayer 8x8",
+        "path": "assets/dither-matrices/bayer8.png",
+        "sha256": "1ce8656635da84488dca57447bd78ab5bb9aacdb9bcd166aa6921102661ad282",
+        "size": [
+          8,
+          8
+        ],
+        "values": [
+          0,
+          128,
+          32,
+          160,
+          8,
+          136,
+          40,
+          168,
+          192,
+          64,
+          224,
+          96,
+          200,
+          72,
+          232,
+          104,
+          48,
+          176,
+          16,
+          144,
+          56,
+          184,
+          24,
+          152,
+          240,
+          112,
+          208,
+          80,
+          248,
+          120,
+          216,
+          88,
+          12,
+          140,
+          44,
+          172,
+          4,
+          132,
+          36,
+          164,
+          204,
+          76,
+          236,
+          108,
+          196,
+          68,
+          228,
+          100,
+          60,
+          188,
+          28,
+          156,
+          52,
+          180,
+          20,
+          148,
+          252,
+          124,
+          220,
+          92,
+          244,
+          116,
+          212,
+          84
+        ],
+        "min": 0,
+        "max": 252,
+        "distinct": 64,
+        "step": 4
+      },
+      "16x16": {
+        "name": "Bayer 16x16",
+        "path": "assets/dither-matrices/bayer16.png",
+        "sha256": "a68ffa4e96b9539802c1d6bc31df7b1feb815a8d6301d688196b6f0b0b8eebbc",
+        "size": [
+          16,
+          16
+        ],
+        "values": [
+          0,
+          128,
+          32,
+          160,
+          8,
+          136,
+          40,
+          168,
+          2,
+          130,
+          34,
+          162,
+          10,
+          138,
+          42,
+          170,
+          192,
+          64,
+          224,
+          96,
+          200,
+          72,
+          232,
+          104,
+          194,
+          66,
+          226,
+          98,
+          202,
+          74,
+          234,
+          106,
+          48,
+          176,
+          16,
+          144,
+          56,
+          184,
+          24,
+          152,
+          50,
+          178,
+          18,
+          146,
+          58,
+          186,
+          26,
+          154,
+          240,
+          112,
+          208,
+          80,
+          248,
+          120,
+          216,
+          88,
+          242,
+          114,
+          210,
+          82,
+          250,
+          122,
+          218,
+          90,
+          12,
+          140,
+          44,
+          172,
+          4,
+          132,
+          36,
+          164,
+          14,
+          142,
+          46,
+          174,
+          6,
+          134,
+          38,
+          166,
+          204,
+          76,
+          236,
+          108,
+          196,
+          68,
+          228,
+          100,
+          206,
+          78,
+          238,
+          110,
+          198,
+          70,
+          230,
+          102,
+          60,
+          188,
+          28,
+          156,
+          52,
+          180,
+          20,
+          148,
+          62,
+          190,
+          30,
+          158,
+          54,
+          182,
+          22,
+          150,
+          252,
+          124,
+          220,
+          92,
+          244,
+          116,
+          212,
+          84,
+          254,
+          126,
+          222,
+          94,
+          246,
+          118,
+          214,
+          86,
+          3,
+          131,
+          35,
+          163,
+          11,
+          139,
+          43,
+          171,
+          1,
+          129,
+          33,
+          161,
+          9,
+          137,
+          41,
+          169,
+          195,
+          67,
+          227,
+          99,
+          203,
+          75,
+          235,
+          107,
+          193,
+          65,
+          225,
+          97,
+          201,
+          73,
+          233,
+          105,
+          51,
+          179,
+          19,
+          147,
+          59,
+          187,
+          27,
+          155,
+          49,
+          177,
+          17,
+          145,
+          57,
+          185,
+          25,
+          153,
+          243,
+          115,
+          211,
+          83,
+          251,
+          123,
+          219,
+          91,
+          241,
+          113,
+          209,
+          81,
+          249,
+          121,
+          217,
+          89,
+          15,
+          143,
+          47,
+          175,
+          7,
+          135,
+          39,
+          167,
+          13,
+          141,
+          45,
+          173,
+          5,
+          133,
+          37,
+          165,
+          207,
+          79,
+          239,
+          111,
+          199,
+          71,
+          231,
+          103,
+          205,
+          77,
+          237,
+          109,
+          197,
+          69,
+          229,
+          101,
+          63,
+          191,
+          31,
+          159,
+          55,
+          183,
+          23,
+          151,
+          61,
+          189,
+          29,
+          157,
+          53,
+          181,
+          21,
+          149,
+          255,
+          127,
+          223,
+          95,
+          247,
+          119,
+          215,
+          87,
+          253,
+          125,
+          221,
+          93,
+          245,
+          117,
+          213,
+          85
+        ],
+        "min": 0,
+        "max": 255,
+        "distinct": 256,
+        "step": 1
+      }
+    },
+    "core_vs_editor_dither_phase": {
+      "4x4": {
+        "core_table": "vxpe_bayer4",
+        "rank_order_matches": true,
+        "cells_differing": 0,
+        "worst_cell": null,
+        "max_rank_delta": 0,
+        "core_level_range": [
+          0,
+          15
+        ],
+        "editor_threshold_range": [
+          0,
+          240
+        ]
+      },
+      "8x8": {
+        "core_table": "vxpe_bayer8",
+        "rank_order_matches": true,
+        "cells_differing": 0,
+        "worst_cell": null,
+        "max_rank_delta": 0,
+        "core_level_range": [
+          0,
+          63
+        ],
+        "editor_threshold_range": [
+          0,
+          252
+        ]
+      }
+    },
+    "dither_pattern_library_vs_assets": {
+      "2x2": {
+        "core_symbol": "vxpe_dither_bayer2",
+        "asset_sha256": "437e8596f79cec9a",
+        "cells": 4,
+        "exact_match": true,
+        "cells_differing": 0,
+        "first_differing_cell": null,
+        "core_min": 0,
+        "core_max": 192
+      },
+      "4x4": {
+        "core_symbol": "vxpe_dither_bayer4",
+        "asset_sha256": "29505e17ea82ec00",
+        "cells": 16,
+        "exact_match": true,
+        "cells_differing": 0,
+        "first_differing_cell": null,
+        "core_min": 0,
+        "core_max": 240,
+        "rescale_of_legacy_table": {
+          "legacy_symbol": "vxpe_bayer4",
+          "shift": 4,
+          "matches": true,
+          "cells_differing": 0
+        }
+      },
+      "8x8": {
+        "core_symbol": "vxpe_dither_bayer8",
+        "asset_sha256": "1ce8656635da8448",
+        "cells": 64,
+        "exact_match": true,
+        "cells_differing": 0,
+        "first_differing_cell": null,
+        "core_min": 0,
+        "core_max": 252,
+        "rescale_of_legacy_table": {
+          "legacy_symbol": "vxpe_bayer8",
+          "shift": 2,
+          "matches": true,
+          "cells_differing": 0
+        }
+      },
+      "16x16": {
+        "core_symbol": "vxpe_dither_bayer16",
+        "asset_sha256": "a68ffa4e96b95398",
+        "cells": 256,
+        "exact_match": true,
+        "cells_differing": 0,
+        "first_differing_cell": null,
+        "core_min": 0,
+        "core_max": 255
+      }
+    },
+    "gradient_dither_function": "float dither(vec2 uv, float modified_uv, ivec2 image_size, sampler2D dither_texture) { float uv_lower = floor(modified_uv); float uv_upper = floor(modified_uv) + 1.0; ivec2 pixel_size = textureSize(dither_texture, 0); float threshold = texture(dither_texture, uv * vec2(image_size / pixel_size.x)).r; float ramp_val = modified_uv < threshold ? 0.0 : 1.0; // sample at the lower bound colour if ramp_val is 0.0, upper bound color if 1.0 float col_sample = mix(uv_lower, uv_upper, ramp_val); return col_sample; }",
+    "posterize_checker": "float c = mod(a + b, 2.0)",
+    "posterize_round_pair": true,
+    "gradient_map_luma_expression": "(0.2126 * original_color.r) + (0.7152 * original_color.g) + (0.0722 * original_color.b)",
+    "luma_shader_shares_weights": true,
+    "outline_uniforms": [
+      "@uniform vec4 color : source_color = vec4(1.0);",
+      "@uniform float width : hint_range(0, 10, 1) = 1.0;",
+      "@uniform int brush : hint_enum(\"Diamond\", \"Circle\", \"Square\") = 0;",
+      "@uniform bool inside = false;",
+      "@uniform bool keep_border_only = false;"
+    ],
+    "outline_circle_kernel": "offset = floor(sqrt(pow(width + 0.5, 2) - i * i))",
+    "shadow_offset_default": "vec2(5.0, 5.0)",
+    "shadow_color_default": "vec4(0.08, 0.08, 0.08, 0.63)",
+    "shadow_uses_alpha_only": true,
+    "wand_default_tolerance": "0.003",
+    "wand_tolerance_slider_scale": "value / 255.0",
+    "color_select_default_tolerance": "0.003",
+    "tolerance_test": "func similar_colors(c1: Color, c2: Color, tol := 0.392157) -> bool: if c1.is_equal_approx(c2): # Optimization return true if tol == 0.0: # if it skipped the above check then it's obviously false return false return ( absf(c1.r - c2.r) <= tol && absf(c1.g - c2.g) <= tol && absf(c1.b - c2.b) <= tol && absf(c1.a - c2.a) <= tol )",
+    "tolerance_default": "0.196078",
+    "tolerance_is_per_channel": true,
+    "tolerance_shader_mirror": true,
+    "animation_tag_fields": [
+      "name",
+      "color",
+      "from",
+      "to"
+    ],
+    "frame_duration_default": "1.0",
+    "frame_duration_is_multiplier": true,
+    "loop_types": " NO, CYCLE, PINGPONG ",
+    "onion_base_opacity": "0.6",
+    "onion_alpha_falloff": "color.a = opacity / i",
+    "onion_tints": [
+      "Color.BLUE"
+    ],
+    "onion_skinning_past_rate": "1",
+    "onion_skinning_future_rate": "1",
+    "onion_skinning_blue_red": "false",
+    "onion_skinning_past_color": "Color.RED",
+    "onion_skinning_future_color": "Color.BLUE",
+    "indexed_format": "R8",
+    "indexed_max_index": "255",
+    "index_zero_transparent": true,
+    "palette_sort_options": [
+      "NEW_PALETTE",
+      "REVERSE",
+      "HUE",
+      "SATURATION",
+      "VALUE",
+      "LIGHTNESS",
+      "RED",
+      "GREEN",
+      "BLUE",
+      "ALPHA"
+    ],
+    "lightness_sort_space": [
+      "oklab_l"
+    ],
+    "lightness_matrix_row": "0.4122214708 * (c.r) + 0.5363325363 * (c.g) + 0.0514459929 * (c.b)",
+    "peering_bit_order": [
+      "RIGHT_SIDE",
+      "RIGHT_CORNER",
+      "BOTTOM_RIGHT_SIDE",
+      "BOTTOM_RIGHT_CORNER",
+      "BOTTOM_SIDE",
+      "BOTTOM_CORNER",
+      "BOTTOM_LEFT_SIDE",
+      "BOTTOM_LEFT_CORNER",
+      "LEFT_SIDE",
+      "LEFT_CORNER",
+      "TOP_LEFT_SIDE",
+      "TOP_LEFT_CORNER",
+      "TOP_SIDE",
+      "TOP_CORNER",
+      "TOP_RIGHT_SIDE",
+      "TOP_RIGHT_CORNER"
+    ],
+    "peering_bit_count": 16,
+    "autotile_score_match": "10",
+    "autotile_score_mismatch": "2",
+    "autotile_is_scoring_not_bitmask": true,
+    "autotile_random_tie_break": true,
+    "autotile_corner_invalidation": true,
+    "ellipse_bresenham_init": "var dx := 4 * (1 - a) * b * b",
+    "stabilizer_divisor": "Tools.stabilizer_value",
+    "stabilizer_default": "16",
+    "shader_inventory": {
+      "gdshader": 19,
+      "gdshaderinc": 21,
+      "image_effects": 19
+    }
+  },
+  "evidence_files": {
+    "blend_modes_enum": {
+      "path": "src/Classes/Layers/BaseLayer.gd",
+      "sha256": "054c2cf8062dd967ce727ec3ca6323fb93721f6784a94b8a0d96b3cba89555de",
+      "lines": 465
+    },
+    "blend_shader": {
+      "path": "src/Shaders/BlendLayers.gdshader",
+      "sha256": "7597a9be81da4d7a17c117188f62c3ac2e13c9ad83c505bbe67fb8064c78ee06",
+      "lines": 226
+    },
+    "blend_encode": {
+      "path": "src/Autoload/DrawingAlgos.gd",
+      "sha256": "5066018356886e9f28f28b0b7266074363f1a8ee97fa3df4a939a040bbf84cdb",
+      "lines": 1100
+    },
+    "shader_loader": {
+      "path": "src/Classes/ShaderLoader.gd",
+      "sha256": "8993ec5cac7bfff6ac79030e181d2e335d760e4a84e59e2c4408cb9a737b70a3",
+      "lines": 738
+    },
+    "user_dither_dir": {
+      "path": "src/Main.gd",
+      "sha256": "28a5bc360133e2aac5031ce84e30028f4d577e05e1cc84190faada87b10f294a",
+      "lines": 765
+    },
+    "gradient_shader": {
+      "path": "src/Shaders/Effects/Gradient.gdshaderinc",
+      "sha256": "451c2a07177d8929488b741af61a43724988542ce282e1edead6b999d7a20d09",
+      "lines": 166
+    },
+    "posterize_shader": {
+      "path": "src/Shaders/Effects/Posterize.gdshaderinc",
+      "sha256": "4a4757858990f7938f163b17858f2612f0eb84e3a4992acc413f9cd3aa9945b7",
+      "lines": 32
+    },
+    "gradient_map": {
+      "path": "src/Shaders/Effects/GradientMap.gdshaderinc",
+      "sha256": "b3bc9eac6f20759ba79b9015c3727c59d2362ca077470568e22d5bff3b6eea19",
+      "lines": 20
+    },
+    "luma_shader": {
+      "path": "src/Shaders/Effects/Luma.gdshaderinc",
+      "sha256": "4f8dbefbbca50ed46d1bb04a5cf9ac12c5c40ee7bd990b30171f9c8d290dc3d4",
+      "lines": 18
+    },
+    "outline_shader": {
+      "path": "src/Shaders/Effects/OutlineInline.gdshaderinc",
+      "sha256": "193d5683a4542e4e70e17b6893d93ac337fe3206735a2f984f4a8e3b093ba2fb",
+      "lines": 69
+    },
+    "shadow_shader": {
+      "path": "src/Shaders/Effects/DropShadow.gdshaderinc",
+      "sha256": "f0f76db04b6b7061d0a3bbc6e93918c235e50e66e951147558dafdabab570a97",
+      "lines": 36
+    },
+    "magic_wand": {
+      "path": "src/Tools/SelectionTools/MagicWand.gd",
+      "sha256": "28c6ab90c54b8a8c9805e341129e136447397845b45960dbedf9c3a66f4d269e",
+      "lines": 104
+    },
+    "color_select": {
+      "path": "src/Tools/SelectionTools/ColorSelect.gd",
+      "sha256": "ac18feadba2379eb788bc6dac0ff767e0740273336d7d9e0682fa9e86ef23a98",
+      "lines": 78
+    },
+    "drawing_algos_tol": {
+      "path": "src/Autoload/DrawingAlgos.gd",
+      "sha256": "5066018356886e9f28f28b0b7266074363f1a8ee97fa3df4a939a040bbf84cdb",
+      "lines": 1100
+    },
+    "color_select_shader": {
+      "path": "src/Shaders/ColorSelect.gdshader",
+      "sha256": "5d76c69ed908dd7fd14050f0cfc13c2752a7b51edf034f7f8d01022aefe111d4",
+      "lines": 39
+    },
+    "animation_tag": {
+      "path": "src/Classes/AnimationTag.gd",
+      "sha256": "9397ddc89a8a69c19715a5e503752d6a1919a007c09701d6fb154f42f533aa11",
+      "lines": 90
+    },
+    "frame_class": {
+      "path": "src/Classes/Frame.gd",
+      "sha256": "e45afaadd44333a6edb02ee0f37471ed585684f8f0fa2953776423e52fdb3842",
+      "lines": 41
+    },
+    "timeline": {
+      "path": "src/UI/Timeline/AnimationTimeline.gd",
+      "sha256": "84f3a30bed5ce808eae90d5cd95a478dec62dda9e83b06038afbda3072eed3ee",
+      "lines": 1864
+    },
+    "onion_skin": {
+      "path": "src/UI/Canvas/OnionSkinning.gd",
+      "sha256": "5fe06ee3186716482fc4e5bff356ef4346f1548c04193464e2b55b73c9ec82c2",
+      "lines": 41
+    },
+    "global_defaults": {
+      "path": "src/Autoload/Global.gd",
+      "sha256": "616ea605bced28965b95c9522d1dfb1cf73366b8dcd3295cbaad521443c5cbdf",
+      "lines": 1777
+    },
+    "image_extended": {
+      "path": "src/Classes/ImageExtended.gd",
+      "sha256": "b5c554d8434a712e10b303cb0b044d6d259fa4f0fca1f3fc01dca5316fb06232",
+      "lines": 212
+    },
+    "palettes": {
+      "path": "src/Autoload/Palettes.gd",
+      "sha256": "cf1ad1005d31868b05a9bc13faa5fd0bf696719e4986e1f5e630acbd8815e9f5",
+      "lines": 800
+    },
+    "palette_class": {
+      "path": "src/Palette/Palette.gd",
+      "sha256": "39e38f446162a2cf79a98e254460973e01723fa4e50217ffa47430bd4c15890a",
+      "lines": 407
+    },
+    "cel_tilemap": {
+      "path": "src/Classes/Cels/CelTileMap.gd",
+      "sha256": "9503ea6962c5720b12e97a301ef25d5b2525736a15cbd8d5ed241663f07c2789",
+      "lines": 1390
+    },
+    "drawing_algos": {
+      "path": "src/Autoload/DrawingAlgos.gd",
+      "sha256": "5066018356886e9f28f28b0b7266074363f1a8ee97fa3df4a939a040bbf84cdb",
+      "lines": 1100
+    },
+    "base_tool": {
+      "path": "src/Tools/BaseTool.gd",
+      "sha256": "60146821399ba69bb1ac1d34fafe265fa91923de9149d68dcf452925c3ae3fa0",
+      "lines": 513
+    },
+    "tools_autoload": {
+      "path": "src/Autoload/Tools.gd",
+      "sha256": "e462d1961d390b029865fed86b3f06a7210af9dea71f3039d008b8e65e973898",
+      "lines": 1032
+    }
+  },
+  "checks_failed": []
+}

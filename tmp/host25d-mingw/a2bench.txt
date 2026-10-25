@@ -1,0 +1,14 @@
+VXPE GRAPHICS BENCHMARK (median per frame; host clock, not device FPS)
+2.5D billboards 120x160: 0.163 ms/frame; color buffer 38400 B; checksum C65E579F53461D10
+2.5D billboards 240x320: 0.568 ms/frame; color buffer 153600 B; checksum 32FB1BA76EC49D6D
+2.5D ground+batch 120x160: 0.206 ms/frame; color buffer 38400 B; checksum 1E6C0940283BFD9A
+2.5D ground+batch 240x320: 0.724 ms/frame; color buffer 153600 B; checksum 181D66D8710A1531
+3D textured mall 120x160: 2.404 ms/frame; color+depth 76800 B; checksum 3546E0DB097D7E6A
+3D textured mall 240x320: 8.960 ms/frame; color+depth 307200 B; checksum D6482FDA655B1378
+3D exact 120x160: 1.357 ms/frame; color+depth 76800 B; checksum AC028D139031B85B
+3D affine 120x160: 0.882 ms/frame; speedup 1.54x; changed pixels 131/19200; checksum FA62EE2864D3E09E
+3D exact 240x320: 4.646 ms/frame; color+depth 307200 B; checksum 928B59D911CE5D3E
+3D affine 240x320: 2.690 ms/frame; speedup 1.73x; changed pixels 721/76800; checksum 6432645ACF5548FE
+action2d 16x21-tile layer (86016 px): whole-tile copy 0.148 ms | 1:1 blit with flips 0.558 ms | generic resample 1.432 ms (copy 9.70x, 1:1 blit 2.56x)
+action2d game frame 240x320 (2 tile layers + 7 masked sprites + 7 bodies + camera): 0.691 ms/frame; color buffer 153600 B; checksum 085D56BC3476D42C
+action2d simulation only (1 controller + 6 steppers + camera follow/shake): 0.003 ms

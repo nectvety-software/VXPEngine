@@ -337,3 +337,42 @@ VxpScene25D is the fixed-memory 2.5D compositor for perspective video-inspired s
 ## Multi-style ArtStyle pipeline
 
 VxpArtStyle provides fixed-memory runtime visual profiles that compose with SpriteFx, Scene25D, Light2D and Vfx2D. Editor Assets stores the matching art_style block in .asset.dtfe. Profiles cover pixel, cozy, dark fantasy, neon, pastel, handheld, cel-shaded, saturated adventure, strategy RPG, painterly and low-poly 2.5D looks.
+
+## Pixel art (palette, dither, sub-pixel)
+
+Three modules exist because pixel art is a measured constraint, not a taste:
+the ten newest Pixel Joint front-page pieces sampled on 2026-10-22 sit at a
+median of 20 colours, all ten stay at or under 32, and the ten most frequent
+colours already cover 92.8% of the pixels
+(`reports/pixeljoint-survey/survey.json`). RGB565 direct blitting cannot hold
+that, so:
+
+- `graphics/VxpPalette2D.h` — 1 byte per pixel indexed sprites (32-entry
+  palette, 5-bit index plane), an optional shared 1-bit MSB-first mask,
+  nearest-index lookup with a luma-weighted metric
+  (`2*dR^2 + 4*dG^2 + dB^2`) behind a 256-slot direct-mapped cache, palette
+  lock and Bayer palette-dithered lock over a framebuffer rectangle,
+  `vxpe_pal_remap` for re-skinning one index plane through a second palette,
+  and integer hue-drifted ramps (`VxpeRamp2D`, Q10 degrees, Q8 multipliers).
+  Indexed blits are 1:1 by design — `VxpeBlitPal` has no destination size,
+  because scaling a 1bpp silhouette is how pixel art dies.
+- `graphics/VxpRender2D.h` — the same cluster-ordered Bayer matrices
+  (`vxpe_bayer4`, `vxpe_bayer8`) drive the gradient, the RGB565 blit and the
+  indexed blit, so the whole frame shares one screen phase. `VxpeBlit565.dither`
+  turns an alpha blend into hard on/off pixels that never leave the palette:
+  over a 16x24 masked sprite at alpha 136, blending invents 190 off-palette
+  colours and dithering invents 0, at 0.0081 ms versus 0.0044 ms.
+- `graphics/VxpSubpix2D.h` — Q8.8 presentation. Header-inline
+  `vxpe_spx_round_q8`/`vxpe_spx_screen_q8` plus the allocation-free
+  `VxpeSpxWalker`, which keeps the fractional carry that a `>> 8` draw site
+  throws away. Rounding once *after* subtracting the camera origin, not the two
+  operands separately, is what makes a smooth camera and a crisp sprite
+  coexist; `vxpe_spx_walk_settle` drops the fraction on ground contact so an
+  idle animation does not bob.
+
+Evidence, timings and the contact sheet:
+[PIXEL_JOINT_TECHNIQUE.md](PIXEL_JOINT_TECHNIQUE.md). Gates: the
+`vxpe_palette2d_*`, `vxpe_dither2d_*` and `vxpe_subpix2d_*` regression and
+C-API targets plus the `vxpe_pixelart_sheet` fixture in
+`engine/coremre/tests`, driven by `reports/harness_pixelart_sheet.py`; the
+survey re-runs with `reports/harness_pixeljoint_survey.py`.

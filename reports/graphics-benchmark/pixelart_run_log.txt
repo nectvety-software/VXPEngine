@@ -1,0 +1,26 @@
+VXPE GRAPHICS BENCHMARK (median per frame; host clock, not device FPS)
+2.5D billboards 120x160: 0.175 ms/frame; color buffer 38400 B; checksum C65E579F53461D10
+2.5D billboards 240x320: 0.619 ms/frame; color buffer 153600 B; checksum 32FB1BA76EC49D6D
+2.5D ground+batch 120x160: 0.210 ms/frame; color buffer 38400 B; checksum 1E6C0940283BFD9A
+2.5D ground+batch 240x320: 0.757 ms/frame; color buffer 153600 B; checksum 181D66D8710A1531
+3D textured mall 120x160: 2.548 ms/frame; color+depth 76800 B; checksum 3546E0DB097D7E6A
+3D textured mall 240x320: 9.180 ms/frame; color+depth 307200 B; checksum D6482FDA655B1378
+3D exact 120x160: 1.441 ms/frame; color+depth 76800 B; checksum AC028D139031B85B
+3D affine 120x160: 0.903 ms/frame; speedup 1.60x; changed pixels 131/19200; checksum FA62EE2864D3E09E
+3D exact 240x320: 5.189 ms/frame; color+depth 307200 B; checksum 928B59D911CE5D3E
+3D affine 240x320: 2.791 ms/frame; speedup 1.86x; changed pixels 721/76800; checksum 6432645ACF5548FE
+action2d 16x21-tile layer (86016 px): whole-tile copy 0.151 ms | 1:1 blit with flips 0.600 ms | generic resample 1.505 ms (copy 9.93x, 1:1 blit 2.51x)
+action2d game frame 240x320 (2 tile layers + 7 masked sprites + 7 bodies + camera): 0.693 ms/frame; color buffer 153600 B; checksum 24FEA0DB5764F994
+action2d simulation only (1 controller + 6 steppers + camera follow/shake): 0.004 ms
+pixel-art 16x24 masked blit (384 px, steady state): opaque copy 0.0041 ms | alpha-136 blend 0.0081 ms | alpha-136 Bayer dither 0.0044 ms | blend is 1.83x the dithered cost
+pixel-art blit pixels off the source palette in the 16x24 rect: copy 0 | alpha-136 blended 190 | alpha-136 dithered 0
+pixel-art ADD flash 16x24 at alpha 128: blended 0.0058 ms | dithered 0.0062 ms | blend is 0.93x the dithered cost
+indexed vs 565 blit (identical pixels): indexed 0.0036 ms | indexed+dither 0.0032 ms | 565 copy 0.0041 ms | 565 rescaled to 48x72 0.0713 ms
+art footprint, 2-frame 32x24 character: RGB565 plane 1536 B | indexed plane 768 B | shared 1-bit mask 96 B | palette 3 entries x 2 B
+full-screen 240x320 dusk fade over a sky gradient at alpha 136: blended 0.900 ms invents 76800 pixel colours | dithered 0.282 ms invents 0 | blend is 3.19x the dithered cost
+full-screen 240x320 sky gradient: plain 0.120 ms | Bayer-dithered 0.192 ms (+60.2%)
+palette lock 240x320 onto 32 entries, off-palette field, one pass: no cache 26.294 ms = 342.4 ns/px | cache reset per pass 0.526 ms = 6.8 ns/px | dithered, cache reset per pass 3.011 ms = 39.2 ns/px
+palette lock 240x320, warm cache on already-locked art, per pass: plain 0.546 ms | dithered 0.531 ms
+camera mapping per sprite call (1400 calls/unit): integer floor 3.9 ns | Q8 round-once 5.8 ns
+subpixel walker tick: 4.6 ns | 32-step hue-drifted ramp: 1.3 us | atlas quantise 768 px onto 32 entries: uncached 0.258 ms, cached 0.004 ms
+pixel-art fixture checksum (dithered blit + indexed blit over 4A5A): 8CDC127A32C5A4A9

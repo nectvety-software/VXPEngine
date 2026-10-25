@@ -1,7 +1,43 @@
 #include "graphics/VxpRender2D.h"
 
+#include "graphics/VxpAnim2D.h"
+#include "graphics/VxpBlend2D.h"
+#include "graphics/VxpPalette2D.h"
+
 #include <stddef.h>
 #include <string.h>
+
+/* Cluster-ordered Bayer matrices, values normalised to 0..15 and 0..63.
+ * defined here rather than in VxpPalette2D.cpp because every sample links this
+ * translation unit and only some link the palette one. They are the core's only
+ * dither phase: the gradient, the overlay fade, the indexed sprite blit and the
+ * palette lock all threshold against these same numbers, so two dithered layers
+ * on one frame never beat against each other into noise.
+ *
+ * The 8x8 row order is Pixelorama's. Its bayer8.png (sha256 1ce86566..., read by
+ * reports/harness_pixelorama_survey.py) puts 3, 35, 11, 43 then 1, 33, 9, 41 in
+ * its fifth row; this table carried 3, 35, 9, 41 then 1, 33, 11, 43, and
+ * survey.json -> facts.core_vs_editor_dither_phase counted that as 10 of 64
+ * cells apart. No core path read the 8x8 table, so the correction moves no
+ * rendered pixel and only aligns the published array with the reference editor. */
+const uint8_t vxpe_bayer4[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+const uint8_t vxpe_bayer8[64] = {
+     0, 32,  8, 40,  2, 34, 10, 42,
+    48, 16, 56, 24, 50, 18, 58, 26,
+    12, 44,  4, 36, 14, 46,  6, 38,
+    60, 28, 52, 20, 62, 30, 54, 22,
+     3, 35, 11, 43,  1, 33,  9, 41,
+    51, 19, 59, 27, 49, 17, 57, 25,
+    15, 47,  7, 39, 13, 45,  5, 37,
+    63, 31, 55, 23, 61, 29, 53, 21};
+
+/* True when this destination cell is owned by the incoming pixel at the given
+ * coverage. alpha == 255 always owns it: the threshold tops out at 255, and a
+ * full-strength draw must not punch a 1/16 hole pattern. */
+inline int bayer_owned(int dx, int dy, uint8_t alpha) {
+    if (alpha >= 255u) return 1;
+    return alpha > static_cast<uint32_t>(vxpe_bayer4[(dy & 3) * 4 + (dx & 3)]) * 17u;
+}
 
 namespace {
 
@@ -97,8 +133,12 @@ inline uint16_t blend565(uint16_t dst, uint16_t src, uint8_t alpha, uint8_t mode
             return multiply565(dst, src, alpha);
         case VXPE_BLEND_ALPHA:
         case VXPE_BLEND_COPY:
-        default:
             return alpha565(dst, src, alpha);
+        default:
+            /* VXPE_BLEND_DARKEN .. VXPE_BLEND_LUMINOSITY. Kept out of this loop
+             * because they are per-channel table work, not four shifts: the
+             * legacy four stay exactly as fast as they were. */
+            return vxpe_blend_cover565(dst, src, mode, alpha);
     }
 }
 
@@ -185,7 +225,7 @@ void vxpe2d_fill_rect(uint16_t* fb, int fb_w, int fb_h,
 }
 
 /* 4x4 ordered dither, same matrix the toon materials use for cutout. */
-static const uint8_t gradient_bayer[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+static const uint8_t* const gradient_bayer = vxpe_bayer4;
 
 void vxpe2d_gradient_vertical_dithered(uint16_t* fb, int fb_w, int fb_h,
                                        int x, int y, int w, int h,
@@ -282,6 +322,38 @@ void vxpe2d_overlay_rect(uint16_t* fb, int fb_w, int fb_h,
     }
 }
 
+void vxpe2d_overlay_rect_dithered(uint16_t* fb, int fb_w, int fb_h,
+                                  int x, int y, int w, int h,
+                                  uint16_t color, uint8_t alpha, uint8_t blend_mode) {
+    if (fb == nullptr || fb_w <= 0 || fb_h <= 0 || w <= 0 || h <= 0 || alpha == 0) return;
+
+    const int x0 = clamp_i(x, 0, fb_w);
+    const int y0 = clamp_i(y, 0, fb_h);
+    const int x1 = clamp_i(x + w, 0, fb_w);
+    const int y1 = clamp_i(y + h, 0, fb_h);
+
+    /* Coverage is all-or-nothing, so a plain or additive fade writes one
+     * constant colour into the cells it owns and the destination keeps its own
+     * colours everywhere else. Multiply and screen-like modes still depend on
+     * the destination, so they stay on the per-pixel blend. */
+    const bool constant_result =
+        blend_mode == VXPE_BLEND_COPY || blend_mode == VXPE_BLEND_ALPHA;
+
+    for (int py = y0; py < y1; ++py) {
+        uint16_t* row = fb + py * fb_w;
+        if (constant_result) {
+            for (int px = x0; px < x1; ++px) {
+                if (bayer_owned(px, py, alpha)) row[px] = color;
+            }
+            continue;
+        }
+        for (int px = x0; px < x1; ++px) {
+            if (!bayer_owned(px, py, alpha)) continue;
+            row[px] = blend565(row[px], color, 255u, blend_mode);
+        }
+    }
+}
+
 void vxpe2d_blit(uint16_t* fb, int fb_w, int fb_h,
                  const VxpeSprite565* sprite, const VxpeBlit565* op) {
     if (fb == nullptr || sprite == nullptr || op == nullptr ||
@@ -357,9 +429,14 @@ void vxpe2d_blit(uint16_t* fb, int fb_w, int fb_h,
                     const int lx = dx - op->dst_x;
                     const int sx = sx0 + (op->flip_x ? sw - 1 - lx : lx);
                     if (!mask_visible(sprite, sx, sy)) continue;
+                    uint8_t coverage = op->alpha;
+                    if (op->dither) {
+                        if (!bayer_owned(dx, dy, coverage)) continue;
+                        coverage = 255u;
+                    }
                     dst_row[dx] = blend565(dst_row[dx],
                                            tint565(src_row[sx], tint),
-                                           op->alpha, op->blend);
+                                           coverage, op->blend);
                 }
             }
             return;
@@ -390,7 +467,12 @@ void vxpe2d_blit(uint16_t* fb, int fb_w, int fb_h,
             if (!mask_visible(sprite, sx, sy)) continue;
             uint16_t src_px = sprite->pixels[sy * stride + sx];
             src_px = tint565(src_px, tint);
-            dst_row[dx] = blend565(dst_row[dx], src_px, op->alpha, op->blend);
+            uint8_t coverage = op->alpha;
+            if (op->dither) {
+                if (!bayer_owned(dx, dy, coverage)) continue;
+                coverage = 255u;
+            }
+            dst_row[dx] = blend565(dst_row[dx], src_px, coverage, op->blend);
         }
     }
 }
@@ -550,6 +632,17 @@ void vxpe2d_anim_reset(VxpeAnimState* state) {
 void vxpe2d_anim_update(VxpeAnimState* state, const VxpeAnimClip* clip, uint16_t delta_ms) {
     if (state == nullptr || clip == nullptr || clip->frames == nullptr ||
         clip->frame_count == 0 || state->finished) {
+        return;
+    }
+
+    /* A clip that names a cursor mode or a duration scale belongs to VxpAnim2D, whose
+     * step law is the region-aware, scale-aware one; the guard above already refused
+     * shapes it would refuse. Everything else runs the loop/ping_pong body below
+     * unchanged, so a clip written before that module existed cannot shift by one
+     * tick - which is what the sampled atlases' frame hashes are keyed to. */
+    if (clip->mode != VXPE_ANIM_MODE_LEGACY || clip->duration_scale_q8 != 0u) {
+        vxpe_anim_step(state, clip, static_cast<const VxpeAnimTag*>(nullptr),
+                       delta_ms);
         return;
     }
 

@@ -161,6 +161,8 @@ int maxY = pane.getMaxScrollYPixels();
 
 Test đúng phải có content > viewport, tap callback, drag scroll, không click nhầm và thấy bottom items.
 MRE pen path phải forward `TAP → touchDown`, `MOVE → touchDragged`, `RELEASE/ABORT → touchUp`.
+Phía emulator, `EmulatorWidget` phải emit mã MRE (`VM_PEN_EVENT_TAP/MOVE/RELEASE`,
+1/3/2) chứ không phải action Qt — xem Skill 37.
 
 ## Skill 10 — Particle VFX
 
@@ -290,6 +292,21 @@ examples\MiniFarmDemo\run_vxpemu.bat
 Test tối thiểu: launch, render, movement, collision, animation, VFX, UI open/close, list selection, scroll/touch nếu có, app remains responsive.
 
 Nếu screenshot/input automation nhắm nhầm browser/Explorer thì test INVALID.
+
+Chạy lặp lại được bằng core headless (không cần GUI, không cần desktop focus):
+
+```bat
+D:\MRE\VXPEmu\build-new\VXPTest.exe ^
+  %CD%\examples\Surface2DLab\build-arm\main\surface2d_lab.vxp 8 tmp\run tmp\frames.script
+```
+
+Đường dẫn `.vxp` phải tuyệt đối: bản tương đối load fail với
+`VXP file format not recognized` nhưng `loadError` vẫn rỗng, chỉ `frames=0` và
+console tail trong `report.txt` mới lộ ra.
+
+`report.txt` phải có `frames > 0`, `loadError` rỗng, `state != Error`. Exit code
+`0` chỉ nói state cuối là `Running`/`Stopped`; nó không chứng minh có frame nào
+được vẽ, nên vẫn phải đọc `frames`. Chi tiết script: Skill 37.
 
 ## Skill 19 — Package core
 
@@ -791,3 +808,467 @@ thì sửa bridge tool hoặc spec của project, không vá file upstream.
   9.792 byte `.rodata`; 3 frame slime 32x32 = 0.15 s, 6.528 byte `.rodata`.
   Round-trip header → PNG (`tmp/sf_preview.py`) đã xem bằng mắt: silhouette và
   palette giữ nguyên, nền xám đúng chỗ mask trống.
+
+
+## Skill 37 — Kiểm chứng pen/touch qua VXPTest
+
+Dùng khi thêm điều khiển cảm ứng, sửa input path, hoặc nghi "bấm không ăn".
+
+### Hợp đồng
+
+| Lớp | Trách nhiệm |
+|-----|-------------|
+| Guest `handle_penevt` | dispatch theo mã MRE: `VM_PEN_EVENT_TAP=1`, `RELEASE=2`, `MOVE=3`, `LONG_TAP=4`, `DOUBLE_CLICK=5`, `REPEAT=6`, `ABORT=7` |
+| `EmulatorWidget` (`src/ui/EmulatorWidget.cpp`) | `mousePress → TAP`, `mouseMove (khi giữ) → MOVE`, `mouseRelease → RELEASE`, emit qua `touchInput(type, x, y)` với toạ độ **pixel thiết bị** |
+| `EmulatorCore::penEvent` | chuyển tiếp vào guest, không diễn giải lại |
+| Game | `TAP → touchDown`, `MOVE → touchDragged`, `RELEASE/ABORT → touchUp` |
+
+Emit action Qt `0/1/2` là sai: guest không nhận TAP, và nếu release thành TAP
+thì mọi thao tác bị nhân đôi. Đó là bug đã sửa ở `EmulatorWidget` (2026-10);
+comment trong `EmulatorWidget.h` giữ hợp đồng này.
+
+### Recipe đã kiểm chứng (Surface2DLab)
+
+`VXPTest` là runner headless dùng chính `EmulatorCore`:
+
+```bat
+VXPTest.exe <app.vxp tuyệt đối> <seconds> <outdir> <script>
+```
+
+Panel của sample bắt đầu ở `BOTTOM_Y = 242`, nên tap phải có `y >= 242`; tap phía
+trên chỉ di chuyển core. Card fixture (phím `7`) đóng khi bị tap, nên dùng card
+làm "thước đo" trạng thái: tap đổi clip, mở card, rồi hash card đó và so golden.
+
+```text
+wait 1200
+tap 120 270       # TAP + RELEASE sau 80 ms: g_clip_on 1 -> 0
+wait 300
+key 55            # mở card
+wait 500
+hash pen1         # == golden "card-clip-off"
+key 55            # đóng card
+wait 300
+tap 120 270       # tap thứ hai: 0 -> 1
+wait 300
+key 55
+wait 500
+hash pen2         # == golden "card"
+```
+
+Kết quả thật: `pen1 = 0fc97cf7…` (khớp `card-clip-off`), `pen2 = 249c019c…`
+(khớp `card`). Diễn giải:
+
+- `pen1` khác `pen2` ⇒ TAP tới guest và đổi trạng thái;
+- hai tap ⇒ hai lần đổi ⇒ mỗi tap đúng **một** toggle, `RELEASE` không bị đọc
+  thành `TAP` (nếu sai, `pen1` sẽ bằng `card`);
+- trước khi tap, hash frame idle là `1547ad46…` (khác cả hai) ⇒ app đang animate.
+
+### MOVE / drag
+
+Script chỉ có `tap`; chứng minh `MOVE` bằng GUI: drag trong viewport rồi so
+framebuffer với lúc idle (Surface2DLab: ~9.155 px đổi so với ~1.705 px animation
+nền), hoặc thêm verb `drag` vào `VXPTest` nếu cần lặp lại headless.
+
+Chi tiết và gotcha: `docs/RUNTIME_VERIFICATION.md`.
+
+### Triển khai
+
+Sửa source chưa đủ: IDE resolve emulator qua `app/sdk_layout.py`
+(`engine/coremre/sdk/vxpemu` → `%VXPE_VXPEMU%` → `deploy` → `build/Release`).
+Phải build lại (MSVC/NMake), copy `VXPEmu.exe` (và `VXPTest.exe` nếu cần gate)
+sang đúng đường dẫn đó, rồi chạy lại `screen_only_smoke.py` + pen check. Bản ở
+`build-new\` không được IDE dùng.
+
+Chi tiết: `docs/RUNTIME_VERIFICATION.md`.
+
+## Skill 38 — Frame-hash golden cho sample
+
+Dùng khi cần bắt regression raster mà test số liệu không thấy (vị trí pixel,
+clip spill, alpha trộn, màu sai).
+
+### Điều kiện của fixture
+
+- Một màn/khu vực tĩnh mở bằng phím riêng (Surface2DLab: `7`).
+- Không đọc tick, frame counter, random, palette/theme hiện tại.
+- Vẽ bằng **đường code thật** của core (surface/primitive/clip/blend), không vẽ
+  lại bằng tay cho khớp ảnh.
+- Mỗi ô primitive tự có clip để lộ lỗi clip spill; thêm dải hatch hoặc hình
+  tràn viền để thấy phần bị cắt.
+
+### Harness
+
+```bat
+.venv\Scripts\python.exe reports\harness_surface2d_lab.py
+.venv\Scripts\python.exe reports\harness_surface2d_lab.py --update
+```
+
+Harness: build ARM (`build_arm.bat`) → boot qua `VXPTest` → script `7`/`5`/`0`
+→ so `card`, `card-clip-off`, `card-palette` với
+`examples/Surface2DLab/tests/frame_hashes.json`. Hai assert ngữ nghĩa:
+`card == card-palette` và `card != card-clip-off`.
+
+- Thiếu `VXPTest.exe` → in `SKIP` + trả `0` (gate SDK không đỏ vì thiếu emulator);
+  đặt `VXPE_VXPTEST` để trỏ bản có sẵn.
+- Fail → in golden/actual, giữ `card*.bmp` trong thư mục `tmp/surface2d_lab_*`.
+- Đổi primitive có chủ ý → `--update` và commit goldens cùng thay đổi.
+
+### Chứng minh hash không rỗng
+
+Sửa một tham số hình học nhỏ (bán kính sao 10 → 12 px), chạy harness: phải fail
+cả ba frame; revert rồi chạy lại: pass. Không có bước này thì "PASS" chỉ là
+hash của một ảnh chưa từng đổi.
+
+Gate hiện chạy trong `run_windows.bat test` cùng các harness editor/SDK khác.
+
+
+## Skill 39 — Pixel art lõi: palette index, Bayer dither, sub-pixel Q8.8
+
+Dùng khi dựng game pixel-art (nhân vật theo bảng màu, fade/flash có alpha,
+chuyển động chậm dưới 1 px) hoặc khi nghi "màu bở / animation giật". Hướng dẫn
+đầy đủ + số đo: `docs/PIXEL_JOINT_TECHNIQUE.md`; ảnh kiểm chứng:
+`reports/graphics-benchmark/pixelart_sheet.png` (census từng panel trong
+`pixelart_sheet_log.txt`).
+
+### Bằng chứng định lượng (đo 2026-10-22, `reports/pixeljoint-survey/survey.json`)
+
+- 10 ảnh mới nhất trang chủ Pixel Joint: median **20 màu**, **10/10 ≤ 32**,
+  10 màu đầu phủ **92.8%** pixel → `VXPE_PALETTE_MAX 32`, index 1 byte/pixel.
+- Hai đầu ramp: bảo hoà trung bình **0.482** (tối) / **0.647** (sáng), tỷ lệ
+  0.745 → `vxpe_pal_ramp_default()` đặt `sat_start = 191/256`.
+- Trôi hue **trong một cụm hue**: trung bình **42.15°**, rộng nhất **88.36°** →
+  `hue_start_q10 = -60` / `hue_end_q10 = 60` (±21°, tổng 42°). Con số cả-piece
+  (mean 99.9°) là thước đo **sai** — nó so hue của các object không liên quan,
+  đừng lấy lại để đặt preset.
+- Đo lại (cần mạng): `python reports/harness_pixeljoint_survey.py`. Byte ảnh
+  chỉ sống trong `tmp/`; chỉ measurement + URL + digest vào JSON.
+
+### Chọn đường vẽ
+
+- Sprite có palette → `vxpe_pal_blit`. `VxpeBlitPal` **không có** dst_w/dst_h:
+  đường index là 1:1 có chủ đích. Character 32×24 2 frame: plane RGB565
+  **1536 B** → indexed **768 B** + mask 1-bit dùng chung **96 B** + palette
+  3×2 B. Cùng nội dung: indexed **0.0036 ms** vs 565 copy **0.0041 ms**, nhưng
+  resize 565 lên 48×72 tốn **0.0713 ms** (~20×) — muốn to thì tác giả art to,
+  không scale.
+- Alpha/tint trong palette → `dither = 1` thay vì blend. Blit 16×24 alpha 136:
+  blend **0.0081 ms** phát minh **190** màu ngoài palette, dither **0.0044 ms**
+  phát minh **0** (blend đắt gấp **1.83×**). Fade toàn màn 240×320: blend
+  **0.900 ms** + **76800** màu phát minh, dither **0.282 ms** + **0** (**3.19×**).
+- Counter-case phải nói thẳng: gradient trời toàn màn Bayer **đắt hơn** plain,
+  **0.120 → 0.192 ms (+60.2%)**, vì plain đã tự nóc ở bậc RGB565. Dither chỉ
+  đáng khi có palette khoá; không có palette thì nó là chi phí thuần.
+- Palette lock 240×320 lên 32 mục, một pass: không cache **26.294 ms**
+  (342.4 ns/px), cache reset mỗi pass **0.526 ms** (6.8 ns/px), dithered
+  **3.011 ms** (39.2 ns/px); cache ấm trên art đã khoá **0.546** vs **0.531 ms**.
+  `VxpePalCache` (256 slot) bắt buộc reset khi palette đổi, nếu không index trả
+  về thuộc palette cũ. Re-skin (hit flash / poison / team colour) chỉ là một
+  palette write: `vxpe_pal_remap`, index plane giữ nguyên.
+
+### Một pha điểm ảnh cho cả frame
+
+`vxpe_bayer4` / `vxpe_bayer8` định nghĩa **một lần** trong `VxpRender2D.cpp`;
+mọi đường dither (blit 565, blit index, palette lock, gradient, overlay fade)
+threshold bằng `alpha > vxpe_bayer4[(y&3)*4 + (x&3)] * 17`, và `alpha >= 255`
+sở hữu toàn bộ ô. Hai ma trận khác nhau trên cùng frame đọc ra là nhiễu.
+
+### Sub-pixel
+
+- Cấm `>> 8` tại chỗ vẽ. Giữ Q8.8 rồi `vxpe_spx_screen_q8(world, origin)` —
+  làm tròn **một lần sau khi trừ**; round riêng từng operand có thể lệch nguyên
+  1 px vì world và camera mỗi bên mang bias nửa pixel và không có lý do gì để
+  chúng triệt tiêu.
+- `VxpeSpxWalker` cho chuyển động chậm: 96 tick ở 85/256 px/tick — `floor` chỉ
+  dịch **31** lần và luôn **trễ** (worst 255/256 px, đi sớm 0 lần), walker dịch
+  **32** lần, sai số worst **117/256** px, sớm 64 / trễ 32: sai số đối xứng,
+  không tích luỹ. Tick **4.6 ns**.
+- `vxpe_spx_walk_settle()` khi chạm đất (giữ fraction 0.6 px khiến round frame
+  sau kéo xuống 1 px → idle animation nhấp nhô); `vxpe_spx_walk_shift()` cho
+  knockback/apex (giữ fraction); `vxpe_spx_walk_place()` teleport. Đổi tốc độ
+  phải dùng `vxpe_spx_walk_set_vel()`, không gán thẳng `vel_q8`.
+- Camera shake vào `origin` **trước** phép trừ, không cộng sau khi round.
+- Ba hàm convert là `static inline` trong header để mỗi sample tree không phải
+  link thêm object file; **walker nằm trong `VxpSubpix2D.cpp`**, nên source này
+  bắt buộc phải có trong `COREMRE_SOURCES`.
+
+### Gate
+
+- ctest: `vxpe_palette2d_runtime/_c_api`, `vxpe_dither2d_runtime/_c_api`,
+  `vxpe_subpix2d_runtime/_c_api` (suite đầy đủ **39/39**); twin `_c_api` compile
+  header bằng C99 cho game C. Fixture checksum `8CDC127A32C5A4A9`.
+- `reports/harness_pixelart_sheet.py`: build `vxpe_pixelart_sheet` (xoá exe cũ
+  trước, binary stale làm gate trông như pass), chạy, đọc PPM 640×768, kiểm mỗi
+  panel có >1000 px lệch nền tự suy ra, tự viết PNG bằng stdlib, ghi census vào
+  `pixelart_sheet_log.txt` rồi **xem ảnh thật**; `--benchmark` chạy lại
+  `vxpe_graphics_benchmark` và lưu stdout nguyên văn.
+- `VxpeBlit565.clip_x/clip_y` là **toạ độ framebuffer**; struct 0-init nghĩa là
+  clip rỗng → không vẽ gì mà vẫn "không phát minh màu". Mọi assert "0 màu phát
+  minh" phải đi kèm số pixel thực sự đổi. Đã chứng minh bằng red gate K: đặt
+  lại `clip_x = clip_y = 0` → `P1 bayer sprite: 0 of 38400 pixels changed`,
+  **6 FAILURES**, harness abort; revert rồi chạy lại → pass.
+- `tools/pack_core.py` chặn public header có `.cpp` chưa khai báo trong
+  `COREMRE_SOURCES` (chính gate này bắt được `VxpSubpix2D.cpp`: package "đẹp"
+  nhưng chết ở bước link của project dùng nó). Đổi core xong:
+  `python tools/pack_core.py` rồi `python tools/verify_core.py`, và build ARM
+  một sample (`examples/VampireVeilDemo/scripts/build_arm.bat`).
+
+## Skill 40 — Bộ cài Windows: một MSI duy nhất, trình cài đặt nằm trong MSI
+
+Artifact Windows phát hành chỉ còn `dist-installer/VXPEngine-2.0.0-x64.msi`.
+Bootstrapper `Setup.exe` một file và script NSIS đã nghỉ (script cũ nằm ở
+`_archive/nsis-installer-20261023/`). MSI phải tự trả lời double-click bằng đúng bộ
+trang mà NSIS từng cho: chào mừng → chọn thư mục → xác nhận → tiến trình → hoàn tất.
+
+### Nguồn và gate
+
+- Wizard là fragment dùng chung `packaging/windows/VXPEngineUi.wxs`
+  (`WixUI_InstallDir` + `WIXUI_INSTALLDIR=INSTALLFOLDER` + hai Publish bỏ qua trang
+  licence); `VXPEngine.wxs` chỉ `<UIRef Id="VXPEngineWizard" />`.
+- `packaging/windows/installer_ui.ps1` → `Assert-WizardUi` đọc **database của MSI đã
+  link**: bảng Dialog/Control/ControlEvent, trang nào *thắng* mỗi hop (so `Ordering`
+  cao nhất, chỉ tính dòng mà điều kiện không sai trên máy chưa cài gì — Kleene
+  three-valued), `WIXUI_INSTALLDIR`, `Directory.DefaultDir`. Chạy trong
+  `build_release.ps1` ngay sau `light`, và trong `test_installer.ps1` ở **cả hai**
+  nhánh admin / không admin.
+- `packaging/windows/test_wizard_ui.ps1` dựng package probe per-user từ **chính fragment
+  đó** rồi đòi gate đỏ với ba mutant (mất hẳn wizard / mất licence-bypass /
+  `WIXUI_INSTALLDIR` trỏ sai thư mục) và xanh với bản gốc. Thêm `-Walk` gọi
+  `walk_wizard_pages.ps1` chụp ảnh từng trang thật → `reports/wizard-pages/`.
+
+### Bẫy đã trả giá
+
+- `<Property>` đặt trong fragment mà UI không tham chiếu → `light` bỏ im, bảng Property
+  không có `WIXUI_INSTALLDIR`, wizard mở ra trang thư mục rỗng.
+- WiX v3 tên trang hoàn tất là `ExitDialog` (`FinishDlg` là v4); `InstallFinalize` thuộc
+  `InstallExecuteSequence` chứ không phải `InstallUISequence`.
+- Cột sequence tên là `Action` (không có `_` cuối), trong khi `ControlEvent` dùng
+  `Dialog_`/`Control_`; `Directory` có `DefaultDir`, không có `Target`.
+- PowerShell biến không phân biệt hoa/thường: tham số `$Database` đá COM handle
+  `$database` thành string. SQL luôn bọc nháy đơn — backtick của `Value`/`Table` bị
+  escape thành ký tự điều khiển.
+- Dialog MSI đóng trên class `MsiDialogCloseClass` và ở **tiến trình msiexec thứ hai**;
+  `PrintWindow` không vẽ hàng nút Back/Next → chụp bằng `CopyFromScreen` sau
+  `SetProcessDPIAware()` (125% scaling cắt mất đúng dải nút).
+- Nhận diện trang theo **chữ trên trang**, không theo HWND: handle bị cấp lại ngay khi
+  dialog đóng, nên walk theo handle đọc nhầm sang trang kế tiếp và báo giả rằng trang
+  thư mục bị bỏ qua. `VerifyReadyDlg` cũng chứa chữ `&Change` của tập nút maintenance —
+  thứ tự match là bắt buộc.
+
+## Skill 41 — Khung hình console: index plane + hai chế độ trình bày vào panel khác hình với khung vẽ
+
+Dùng khi game phải vừa trong một cửa sổ nhỏ hơn/khác hình dạng với khung vẽ (panel
+160×128 giữa màn 240×320, letterbox, crop an toàn), hoặc khi cần tiết kiệm bộ nhớ
+đệm lớn nhất của app. Mẫu chuẩn: `examples/PocketGearDemo` (App ID 7490181, 240×320,
+khung index 160×144). Trang kỹ thuật: `docs/POCKETGEAR_PRESENTATION.md`. Nguồn:
+`reports/reference/ESPboy_GameGear/` + `reports/espboy-gg-survey/survey.json`.
+
+### Công thức
+
+1. Game vẽ vào `static uint8_t g_frame[FW*FH]` (một byte một pixel), không phải
+   framebuffer. 160×144 = 23.040 B so với 46.080 B RGB565.
+2. **Vẽ HUD vào trong plane đó.** HUD dán đè sau lưng thì không bao giờ gặp bộ
+   resample, và người chơi không thấy gì khi đổi chế độ.
+3. Một hàm `lcd_present()` duy nhất chạm vào rect panel:
+   - *Scaled*: LUT `(i*FW)/LCD_W`, `(i*FH)/LCD_H`, một tap 50/50 **trên trục đang
+     bỏ dòng ảnh**; bỏ qua blend khi hai tap cùng màu
+     (`a == b ? a : BLEND_50(a,b)`).
+   - *Crop*: 1:1, `(FW-LCD_W)/2` cột mỗi bên, `ANCHORS[y0]` cho phần cắt dọc.
+   Panel đúng bằng `FW` thì bảng X suy biến thành identity và crop không cắt cột
+   nào — vẫn giữ hai LUT và vòng lặp chung, chỉ tap phải nhảy sang trục dòng.
+4. Blend RGB565 integer: `((a&b) + (((a^b) & 0xF7DEu) >> 1))`. `0xF7DE` là mask
+   **duy nhất** đúng floor-mean trên buffer native; mask của upstream (`0xDEF6`)
+   chỉ đúng khi pixel đã đảo byte — đo: native+`0xDEF6` lệch tới 36/64 bậc xanh lá.
+5. Ưu tiên sprite kiểu `merge_lut`: byte nền = index 5 bit | flag 0x20, màu 0 là
+   lỗ, sprite đầu chạm thắng → blit chỉ cần test `!= 0`, **không cần mask plane**.
+6. Combo đổi mode: latch khi cả hai phím cùng giữ, debounce 2 frame, và để đường
+   một-key **chết có chủ ý** nếu một-key đã có nghĩa với hệ máy đang mô phỏng.
+7. Offset của LUT là bẫy số một: hằng số của thiết bị gốc cộng thêm gốc của cửa sổ
+   visible (`48 +`, `24 +`) chỉ đúng khi buffer lớn hơn khung hình (VDP 256×192).
+   Plane đã cắt sẵn cửa sổ visible thì bỏ hằng số đó.
+8. Tap hàng xóm có ràng buộc biên mà người ta hay quên: tap `row[sx+1]` trên bảng X
+   identity đọc `g_frame[FW*j + FW]`, tức **một byte ngoài plane** ở pixel góc dưới
+   phải. Tap dọc (`row`/`row + FW`) thì dòng chạm tối đa là `FH-1`, luôn trong.
+
+### Gate
+
+`reports/harness_pocket_gear.py` (đã nằm trong `run_windows.bat test`), golden ở
+`examples/PocketGearDemo/tests/frame_hashes.json`:
+
+- 5 label đóng băng: `card`, `card-again`, `crop-y8`, `crop-y16`, `crop-y0`.
+- Assert ngữ nghĩa: `live-a != live-b`; `card == card-again` (đóng băng, không phải
+  tạm dừng); bốn presentation đôi một khác và khác mọi frame live.
+- **Không** golden hoá frame live: sim tiến theo tick nên số frame tại một mốc thời
+  gian thật đổi giữa các lần chạy (49..64 frame/12 s).
+- Card phải chốt cả **phase animation** và mọi decay trong shell (bar PSG), nếu
+  không hash trôi theo `g_tick`.
+- Chứng minh gate cắn bằng mutation một-số cho *từng* đường. `reports/mutate_pocketgear_geometry.py`
+  (chạy tay: nó sửa `src/main.c`, build, so golden, rồi restore và build lại bản
+  nguyên vẹn; kết quả đo 2026-10-23):
+
+  | mutation | label đỏ |
+  | --- | --- |
+  | `CROP_X +1` cột | `crop-y0`, `crop-y8`, `crop-y16` |
+  | `LCD_W 160→156` | cả 5 |
+  | pick Y `+1` dòng | `card`, `card-again` |
+  | bỏ blend ở scaled | `card`, `card-again` |
+
+### Bẫy đã trả giá
+
+- `for (row = FH/PG_TILE; row < LVL_H; ++row)` với cửa sổ 144 dòng và tile 8 px là
+  `18..18` → màn chơi **không vẽ gì cả**, mọi assert vẫn xanh. Chỉ contact sheet nhìn ra.
+- Tile trời lặp trên ~84 dòng air: 4 pixel sáng trong tile 8×8 thành lưới chấm chéo.
+  Tile lặp thì **phẳng**; gradient và sao để vào strip không tile.
+- Ngân sách dọc của shell phải tính trước: một block đặt ở `DPAD_CY + 44` (=306, cao
+  34 px) tràn quá SH=320, sprite biến mất và chữ đè viền.
+- `key` của VXPTest nhấn một mã 180 ms, không diễn đạt được hai-phím-cùng-giữ →
+  combo latch chỉ xác minh bằng tay; thêm vào harness một tap-target tương đương
+  một-ngón (`ACT_MODE`) để gate vẫn đi được đường đó.
+- Nới panel thì **kiểm tra dải nhãn hai bên bằng mắt, không bằng counter**. Panel
+  160 cột kéo bezel thành 32..208, đúng phần đất của nhãn `LFT`/`RGT` (21..39,
+  209..227) trên cùng dải hàng; chip mode ăn theo `BEZEL_X/BEZEL_W` nên viền của nó
+  đè lên nhãn. Fix: `CHIP_X = LCD_X + 2`, `CHIP_W = LCD_W - 4`, và PSG dùng chung
+  hai hằng đó để hai readout dưới màn thẳng cột. Frame-hash gate vẫn xanh toàn bộ
+  trước khi nhìn ảnh.
+
+## Skill 42 — Đưa gói coremre đã ký vào một host ARM thứ hai
+
+Dùng khi phải chứng minh lõi đóng gói (`packaging/coremre/<ver>/`) dùng được ngoài
+cây engine — ví dụ với một emulator ARM khác không phải VXPEmu — hoặc khi cần biết
+một app build từ **gói** có ra khung hình giống hệt bản build từ `engine/coremre`
+không. Mẫu đã làm: VXPQeaf (`D:\MRE\VXPQeaf Emu`, Unicorn ARM Thumb, MSVC host,
+firmware phân giải theo **tên symbol**). Trang kỹ thuật: `docs/QEAF_INTEGRATION.md`,
+gate: `reports/harness_qeaf_core.py`.
+
+### Công thức
+
+1. **Chọn gói theo digest, không theo version.** Hai gói cùng tên `2.0.0` có thể
+   khác nội dung thật: bản cài ở `C:\Program Files\VXPEngine` có 271 tệp và
+   **không** có `VxpPalette2D.h`, bản trong work tree có 327 tệp và có. Bộ chọn
+   phải chạy `tools/verify_core.py` (chữ ký RSA + SHA-256 từng tệp) rồi đòi mọi
+   header app sẽ include phải tồn tại trên đĩa, và in digest của manifest đã chọn.
+2. **Truyền gói bằng `-DCOREMRE_PACKAGE_DIR`**, không copy source sang repo host.
+   `cmake/UseCoremre.cmake` tự `add_library(coremre STATIC ...)` từ `src/` của gói.
+   Khóa ký không bao giờ rời khỏi engine — gói chỉ mang public pem.
+3. **Ép build vào cây riêng** (`build-coremre-package/`) thay vì `build-arm/`, nếu
+   không sẽ phá đúng cái build mà frame-hash gate đang tham chiếu.
+4. **So framebuffer, đừng so log nạp.** Host kiểu func_map trả NULL kèm warning
+   khi thiếu symbol — app vẫn "chạy", chỉ là im lặng làm hỏng một nửa tính năng.
+   Số `vm_get_sym_entry` và số lần `-> 00000000` là để đọc, không phải để PASS.
+5. **Grab ở độ phân giải gốc**, không chụp cửa sổ. Host nào cũng có một đường ghi
+   framebuffer thô (VXPQeaf: `ShotRec::capture()` sau khi `sf::Image::create`);
+   ảnh đó so được trực tiếp với golden VXPEmu từng điểm ảnh.
+6. **So cả hai thứ tự kênh và in cả hai con số.** Đừng âm thầm sửa ảnh cho khớp:
+   lệch R/B là lỗi của host và phải hiện ra trong bảng kết quả.
+7. **Chừa một ảnh đối chứng.** Thêm khung hình *chưa* đóng băng fixture: cùng tool
+   phải báo khác hàng nghìn điểm ảnh. Không có dòng đó thì "0 điểm ảnh khác" chỉ
+   chứng minh tool không nhìn thấy gì.
+
+### Gate
+
+`reports/harness_qeaf_core.py` (đã nằm trong `run_windows.bat test`):
+
+- headless: verify gói → đủ header → mọi ảnh chụp đã lưu khớp golden → đột biến
+  1 điểm ảnh phải FAIL → host vẫn còn lỗi tráo kênh.
+- `--build`: xoá cây build, cross-build sạch, so `sha256(.vxp)` với lần trước
+  (build không tái lập được là FAIL).
+- `--live`: boot host, bấm phím ghim card, chụp, so. Cần desktop.
+- Không có host thì in `SKIP` và exit 0 — máy thiếu emulator không được làm đỏ bộ test.
+
+Số đã đo (2026-10-23, panel 160×128; `reports/qeaf/integration.json` +
+`reports/qeaf/compare-*.json`): `.vxp` build từ gói **391.911 B**,
+`sha256 3b0a65af…51ed` giống nhau qua ba lần build sạch; khung hình khớp golden
+**0/76.800** điểm ảnh khác (sau khi đổi kênh R/B — ảnh ghi ra lệch **66.382** điểm);
+ảnh chụp lúc còn chạy khác **1.115**; build từ gói nhỏ hơn build từ work tree
+**3.432 B** (snapshot trễ hơn source, không phải lỗi).
+
+### Bẫy đã trả giá
+
+- Host nhiều lõi: không truyền `-n` thì VXPQeaf khởi động sidecar Kotlin, cái **không
+  nạp được ELF ARM** và thoát mà không báo gì ra màn hình. Log chỉ dừng ở
+  `JVM sidecar runtime: ...java.exe`.
+- PowerShell + native args: `-DMRE_SDK=$env:MRE_SDK` ở vị trí bareword **không được
+  mở rộng**, cmake nhận đúng chuỗi `$env:MRE_SDK`. Và `"a" + "b", "c"` trong
+  `@(...)` parse thành `"a" + ("b","c")` → cả danh sách define dồn một tham số.
+  Nối chuỗi nào bọc ngoặc cái đó.
+- Click vào UI của host đua với activation: cú đầu sau `SetForegroundWindow` bị
+  ImGui bỏ. Phải settle ~1,5 s và retry, nếu không gate đỏ ngẫu nhiên.
+- Ảnh chụp của host có thể sai thứ tự kênh trong khi ảnh trên màn hình đúng —
+  hai đường render khác nhau dù cùng một buffer.
+- Host ghi log debug bằng đường dẫn **tương đối** (`ArmApp.cpp:85`), nên phải đặt
+  CWD vào temp dir nếu không muốn rác rơi vào thư mục đang gọi script.
+- Host không kiểm chữ ký app (`ArmApp.cpp:43-53` chỉ nhìn magic byte `\x7fELF` /
+  zlib): một `--live` xanh **không** nói gì về đường ký. Check ký duy nhất ở đây là
+  `verify_core.py` trên gói lõi.
+
+## Skill 43 — Đóng gói và ký `.vxp`: hai đường ký, một phán quyết
+
+Dùng khi phải biến một project thành file đưa lên máy bán lẻ được, hoặc khi cần
+biết một chữ ký có thật sự không đổi hành vi không. Mẫu đã làm:
+`examples/PocketGearDemo` → `pocket_gear.vxp`. Trang kỹ thuật:
+`docs/VXP_PACKAGING_SIGNING.md`, gate: `reports/harness_pocket_gear_signed.py`,
+script project: `scripts/build_arm_signed.bat` + `tools/sign_build.py`.
+
+### Công thức
+
+1. **Đóng gói trước, ký sau, và đếm byte.** Gói là output của `build_arm.bat`
+   (`build-arm/main/<app>.vxp`); ký chỉ là lần viết cuối vào trailer 86 byte:
+   `MARKER B4 56 44 45 31 30` + LE32 cert id + 64 byte chữ ký + LE32 tagpos + 8
+   byte 0.
+2. **Biết mình đang dùng đường ký nào.** Engine có hai đường và chúng không thay
+   được cho nhau:
+   * `engine/coremre/tools/vxp_signer.py` — RSA-**SHA1** bằng khóa RSA-512 engine
+     tự sinh cho cặp App ID/Vendor
+     (`%LOCALAPPDATA%\VXPEngine\signing\apps\<appid>-<vendor>\private.pem`).
+     File ra đời có certid 100 và chữ ký khác 0, nhưng ROM giải mã bằng khóa
+     cert100 công khai → **chỉ máy dev/VXPEmu**.
+   * `vxpsign.exe go` với khóa cert100 trong keystore — RSA-**MD5** trên
+     `MD5(MD5(part1) + MD5(tags))` → **mọi máy S30+**.
+3. **`will-run` là phán quyết duy nhất.** `vxpsign info` in `S30+: PASS` cho cả
+   bản dev, vì nó chỉ đọc certid và đếm byte khác 0. `will-run` chạy đúng phép
+   giải mã RSA mà firmware chạy. Gate phải **đòi** hai cái bất đồng ở bản dev —
+   nếu không, ngày `info` biết kiểm khóa, gate chuyển sang xanh giả mà không ai hay.
+4. **Chứng minh ký là trung tính bằng ba lớp**, không bằng một:
+   cùng kích thước → đúng N byte khác và chúng nằm trong vùng chữ ký + 1 byte
+   cert-id của bảng tag → rồi chạy lại **đúng tour VXPTest của gate chưa ký** trên
+   file đã ký và đòi toàn bộ frame golden khớp.
+5. **Khóa không vào project.** Truyền khóa cho `vxpsign` bằng **tên tệp trần** với
+   CWD là keystore; trong project chỉ có đường dẫn keystore, và nó đọc được từ
+   `VXPE_KEYSTORE` / `VXPE_RETAIL_KEY`. Sau khi xong, gọi
+   `signing_service.leaked_signing_artifacts()` và đòi rỗng.
+6. **App ID / RAM lấy từ descriptor**, đừng nhớ tay. `mre.ram_kb` phải là 800:
+   VXPEmu cộng `max(512 KiB, tag*1024)` rồi trừ segment đã nạp khỏi đó — mã bị
+   tính hai lần, nên tag 512 KB làm `vm_malloc` fail ngay cả khi app chỉ cần 512.
+
+### Gate
+
+`reports/harness_pocket_gear_signed.py` (đã nằm trong `run_windows.bat test`):
+container (kích thước không đổi, chỉ byte cert-id + vùng 64 byte chữ ký bị viết)
+→ ba `will-run` (UNSIGNED / REFUSES / RETAIL WILL OPEN) → boot + 5 frame golden.
+`--shots` giữ ảnh của bản đã ký trong `reports/pocketgear/signed/` để xem bằng mắt.
+Máy không có keystore thì in `SKIP`, exit 0.
+
+Số đã đo (2026-10-23, `reports/pocketgear/signing.json`): gói **395.343 B**,
+`sha256 65cfbbef…6c1d`, tagpos **394.924**; bản retail **cùng 395.343 B**, lệch đúng
+**65 byte** = 1 byte tag tại offset **394.961** (`0x01`→`0x64`) + **64/64** byte chữ
+ký, byte cuối khác nằm ở 395.330 (trong trailer); bản dev **395.333 B (−10)** vì
+signer còn viết lại tag IMSI thành `*` (byte độ dài 12→2 tại 395.037) và đổi **133**
+byte tag; cả hai bản đều `info=PASS`, `will-run` thì REFUSES so với RETAIL WILL OPEN;
+bản đã ký khớp **5/5** frame golden (`state=Stopped frames=62 fps=5`).
+
+### Bẫy đã trả giá
+
+- **Lệch kích thước = có gì đó đã đóng gói lại**, không phải "đã ký". Đường retail
+  đọc 65 byte và viết 65 byte.
+- **Cert id ROM đọc nằm ở bảng tag, không ở word trailer.** Bản retail thật có
+  trailer `const=…01000000` (cert id 1) mà vẫn mở được; bản dev có `…64000000` mà
+  vẫn bị từ chối. Tool chỉ soi trailer sẽ đoán sai cả hai.
+- **`vxp_signer.py` để lại backup theo timestamp mỗi lần ký**
+  (`_backup()`, không có cờ tắt). Gate ký ở mọi lần test sẽ tích ~395 KB/lần —
+  phải tự dọn, giữ đúng một bản.
+- **`.bat` cần CRLF** còn `* text=auto` trong `.gitattributes` lưu bằng LF; file
+  batch toàn LF parse sai ngay trong khối `( ... )`, và triệu chứng là
+  *"The filename, directory name, or volume label syntax is incorrect"* chứ không
+  phải lỗi cú pháp.
+- **`for /f` không parse được đường dẫn có dấu ngoặc kép**, kể cả khi chính lệnh đó
+  chạy tốt khi gọi trực tiếp. Để logic trong Python, batch file chỉ gọi script.
+- **Console cp1252**: chuỗi trả về từ `signing_service.describe()` đầy dấu tiếng
+  Việt và thành mojibake khi in qua `cmd`. Script mà batch gọi phải in ASCII.

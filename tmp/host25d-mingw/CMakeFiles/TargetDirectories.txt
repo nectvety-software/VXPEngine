@@ -19,6 +19,14 @@ D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_dungeonfx_regression.dir
 D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_pixel_font_regression.dir
 D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_scatter_regression.dir
 D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_soft3d_regression.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_action2d_regression.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_action2d_c_api.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_combat2d_regression.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_combat2d_c_api.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_input2d_regression.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_input2d_c_api.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_hud2d_regression.dir
+D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_hud2d_c_api.dir
 D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/vxpe_graphics_benchmark.dir
 D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/test.dir
 D:/MRE/VXPEngine/tmp/host25d-mingw/CMakeFiles/edit_cache.dir

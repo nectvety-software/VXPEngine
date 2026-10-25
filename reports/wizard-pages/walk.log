@@ -1,0 +1,22 @@
+cleanup (pre-clean) msiexec /x {8D7EC584-CA74-416E-8773-FC3EACC3DFE3} exit=0
+cleanup (pre-clean) msiexec /x path exit=1605 (1605 = nothing was installed)
+step 1: page='welcome' class='MsiDialogCloseClass' pid=26712
+  controls: &Next | Cancel | WixUI_Bmp_Dialog | &Back | The Setup Wizard will install VXPEngine Wizard Probe on your computer. Click Next to continue or Cancel to exit the Setup Wizard. | Welcome to the VXPEngine Wizard Probe Setup Wizard | The Setup Wizard will update VXPEngine Wizard Probe on your computer. Click Next to continue or Cancel to exit the Setup Wizard.
+  image: C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineWizardProbe\step01_welcome.png
+  pushed: Next
+step 2: page='folder' class='MsiDialogCloseClass' pid=26712
+  controls: &Next | &Back | Cancel | WixUI_Bmp_Banner | &Change... | Click Next to install to the default folder or click Change to choose another. | Destination Folder | Install VXPEngine Wizard Probe to:
+  image: C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineWizardProbe\step02_folder.png
+  pushed: Next
+step 3: page='ready' class='MsiDialogCloseClass' pid=26712
+  controls: &Install | &Install | &Change | &Change | Re&pair | &Remove | &Remove | &Update | &Update | Cancel | &Back | WixUI_Bmp_Banner | Ready to install VXPEngine Wizard Probe | Click Install to begin the installation. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard. | Ready to change VXPEngine Wizard Probe | Click Change to begin the installation. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard. | Ready to repair VXPEngine Wizard Probe | Click Repair to repair the installation of VXPEngine Wizard Probe. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard. | Ready to remove VXPEngine Wizard Probe | Click Remove to remove VXPEngine Wizard Probe from your computer. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard. | Ready to update VXPEngine Wizard Probe | Click Update to update VXPEngine Wizard Probe from your computer. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard.
+  image: C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineWizardProbe\step03_ready.png
+  pushed: Install
+step 4: page='finish' class='MsiDialogCloseClass' pid=26712
+  controls: &Finish | Cancel | WixUI_Bmp_Dialog | &Back | Click the Finish button to exit the Setup Wizard. | Completed the VXPEngine Wizard Probe Setup Wizard
+  image: C:\Users\doxuanhop\AppData\Local\Temp\VXPEngineWizardProbe\step04_finish.png
+  pushed: Finish
+step 5: no wizard window left (walk finished)
+sequence: welcome -> folder -> ready -> finish
+captures: 4
+elapsed seconds: 21

@@ -1,0 +1,15 @@
+{
+  "capture": "reports/qeaf/vxpqeaf-pocketgear-live.png",
+  "golden": "reports/pocketgear/card.png",
+  "pixels": 76800,
+  "as_saved": {
+    "differing": 66535,
+    "max_delta": 255
+  },
+  "rb_swapped": {
+    "differing": 1115,
+    "max_delta": 255
+  },
+  "best": "rb_swapped",
+  "match": false
+}

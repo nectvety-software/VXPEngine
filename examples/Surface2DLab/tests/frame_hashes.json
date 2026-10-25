@@ -1,0 +1,10 @@
+{
+  "vxp": "surface2d_lab.vxp",
+  "screen": "240x320",
+  "note": "Static primitive card (key 7) of examples/Surface2DLab; regenerate with `python reports/harness_surface2d_lab.py --update`.",
+  "frames": {
+    "card-clip-off": "0fc97cf755b034bf3d7ab2b4c3836590f2dc800a63a1b3144e781535ff9f2c57",
+    "card-palette": "249c019cd21d70ba4187a4515acbd22eabb9206ebe215ece85b1253c86dadecd",
+    "card": "249c019cd21d70ba4187a4515acbd22eabb9206ebe215ece85b1253c86dadecd"
+  }
+}

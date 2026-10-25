@@ -66,6 +66,7 @@ from .vpe_pixel_panel import VpePixelPanel
 from .terra_panel import TerraPanel
 from .story_hud_panel import StoryHudPanel
 from .font_styles_panel import FontStylesPanel
+from .pixel_art_templates import make_potion_template
 from .custom_dialog import ColorPickerDialog, CustomDialog, NoticeDialog
 from .icons import icon
 from smart_slice import detect_content_regions
@@ -117,6 +118,13 @@ IMAGE_DESTINATIONS = (
     ("Map / tileset", "assets/map/tileset"),
     ("Biểu tượng game / ứng dụng", "assets/app-icon"),
 )
+
+PIXEL_ART_PALETTES = {
+    "Potion Mana": "#17233F #303B68 #43577F #7284B4 #9DB7D0 #D9EBF4 #07519B #087FC9 #19C8E3 #75F4F3 #F5FFFF #693521 #9A542D #E6A35A #43577F #F7F5E8",
+    "Potion Health": "#2C1830 #623052 #744C76 #AB87AA #E5B8CB #FFF0E8 #951C45 #D62E58 #F35B72 #FFB2A0 #FFF8E8 #693521 #9A542D #E6A35A #873C52 #F7E8D8",
+    "Fire / Amber": "#251B2D #563047 #8A3C37 #B64B35 #E46532 #FF963F #FFD15D #FFF1A8 #7A2E52 #A44762 #D86A74 #F1A0A5 #492C36 #8B5945 #C78A5C #F3D8A3",
+    "Classic 16": "#111827 #293449 #40556B #60758A #8794A3 #B3B9BB #E5E3D8 #FFFFFF #321D29 #753443 #B65045 #F0805C #345A48 #528568 #86B77C #D5D995",
+}
 
 
 class _AssetEditorTitleBar(QWidget):
@@ -332,6 +340,8 @@ class AssetCanvas(QWidget):
         self.brush_color = QColor("#ff8a3d")
         self.brush_size = 1
         self.pixel_color_depth = 32
+        self.symmetry_x = False
+        self.filled_shapes = False
         self.grid_visible = True
         self.grid_width = 16
         self.grid_height = 16
@@ -770,13 +780,15 @@ class AssetCanvas(QWidget):
     def _commit_frame_shape(self, tool: str, start: QPoint, end: QPoint) -> None:
         painter = QPainter(self.image); painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
         painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
-        painter.setPen(self._frame_pen()); painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.setPen(self._frame_pen())
+        painter.setBrush(QColor(self.quantize_color(self.brush_color)) if self.filled_shapes else Qt.BrushStyle.NoBrush)
         painter.drawPath(self._frame_shape_path(tool, start, end)); painter.end()
 
     def _commit_free_frame(self, points: list[QPoint]) -> None:
         painter = QPainter(self.image); painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
         painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
-        painter.setPen(self._frame_pen()); painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.setPen(self._frame_pen())
+        painter.setBrush(QColor(self.quantize_color(self.brush_color)) if self.filled_shapes else Qt.BrushStyle.NoBrush)
         painter.drawPath(self._free_frame_path(points, close=True)); painter.end()
 
     def wheelEvent(self, event: QWheelEvent) -> None:
@@ -810,6 +822,10 @@ class AssetCanvas(QWidget):
             pen = QPen(self.quantize_color(self.brush_color), self.brush_size, Qt.PenStyle.SolidLine, Qt.PenCapStyle.SquareCap, Qt.PenJoinStyle.MiterJoin)
         painter.setPen(pen)
         painter.drawLine(start, end)
+        if self.symmetry_x:
+            mirror_start = QPoint(self.image.width() - 1 - start.x(), start.y())
+            mirror_end = QPoint(self.image.width() - 1 - end.x(), end.y())
+            painter.drawLine(mirror_start, mirror_end)
         painter.end()
         self.image_changed.emit()
         self.update()
@@ -1150,7 +1166,7 @@ class AssetEditorDialog(QDialog):
         panel.setWidgetResizable(True)
         panel.setFrameShape(QFrame.Shape.NoFrame)
         panel.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        panel.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        panel.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         panel.setMinimumWidth(160)
         panel.setMaximumWidth(300)
 
@@ -1317,6 +1333,39 @@ class AssetEditorDialog(QDialog):
         brush_hint.setWordWrap(True)
         layout.addWidget(brush_hint)
 
+        layout.addWidget(self._section_label("BẢNG MÀU PIXEL ART"))
+        self.pixel_palette_combo = QComboBox()
+        for palette_name in PIXEL_ART_PALETTES:
+            self.pixel_palette_combo.addItem(palette_name, palette_name)
+        self.pixel_palette_combo.currentIndexChanged.connect(self._apply_pixel_palette)
+        layout.addWidget(self.pixel_palette_combo)
+        self.pixel_palette_grid = QGridLayout()
+        self.pixel_palette_grid.setSpacing(3)
+        self.palette_buttons: list[QToolButton] = []
+        for index in range(16):
+            swatch = QToolButton()
+            swatch.setCheckable(True)
+            swatch.setFixedSize(25, 25)
+            swatch.clicked.connect(lambda _checked=False, i=index: self._choose_palette_index(i))
+            self.palette_buttons.append(swatch)
+            self.pixel_palette_grid.addWidget(swatch, index // 4, index % 4)
+        layout.addLayout(self.pixel_palette_grid)
+
+        self.symmetry_checkbox = QCheckBox("Đối xứng trái / phải")
+        self.symmetry_checkbox.setToolTip("Mỗi nét pixel được phản chiếu qua trục giữa của canvas.")
+        self.symmetry_checkbox.toggled.connect(lambda enabled: setattr(self.canvas, "symmetry_x", enabled))
+        layout.addWidget(self.symmetry_checkbox)
+        self.filled_shape_checkbox = QCheckBox("Tô đầy hình học")
+        self.filled_shape_checkbox.setToolTip("Tô màu bên trong ellipse, chữ nhật và đa giác bằng màu cọ hiện tại.")
+        self.filled_shape_checkbox.toggled.connect(lambda enabled: setattr(self.canvas, "filled_shapes", enabled))
+        layout.addWidget(self.filled_shape_checkbox)
+
+        self.potion_template_button = QPushButton("Tạo mẫu bình mana pixel-art")
+        self.potion_template_button.setIcon(icon("fa5s.flask"))
+        self.potion_template_button.setToolTip("Tạo sprite 64×80 trong suốt để tiếp tục vẽ, đổi màu hoặc xuất PNG.")
+        self.potion_template_button.clicked.connect(self.create_potion_template)
+        layout.addWidget(self.potion_template_button)
+
         layout.addWidget(self._section_label("THÔNG TIN"))
         self.info_label = QLabel()
         self.info_label.setObjectName("AssetInfoLabel")
@@ -1324,6 +1373,7 @@ class AssetEditorDialog(QDialog):
         layout.addWidget(self.info_label)
         layout.addStretch()
         self._set_brush_color(QColor("#ff8a3d"))
+        self._apply_pixel_palette(0)
         panel.setWidget(content)
         return panel
 
@@ -3707,6 +3757,48 @@ class AssetEditorDialog(QDialog):
         self.canvas.brush_color = QColor(color)
         self.color_hex.setText(color.name(QColor.NameFormat.HexArgb) if color.alpha() < 255 else color.name())
         self.color_button.setStyleSheet(f"background-color: {color.name()}; border: 1px solid #667085; border-radius: 6px;")
+        if hasattr(self, "palette_buttons"):
+            selected = color.rgba()
+            for button in self.palette_buttons:
+                matches = QColor(button.property("paletteColor") or "#000000").rgba() == selected
+                button.setChecked(matches)
+
+    def _apply_pixel_palette(self, _index: int = 0) -> None:
+        if not hasattr(self, "pixel_palette_combo"):
+            return
+        name = str(self.pixel_palette_combo.currentData() or "Potion Mana")
+        codes = PIXEL_ART_PALETTES.get(name, PIXEL_ART_PALETTES["Potion Mana"]).split()
+        for button, code in zip(self.palette_buttons, codes):
+            button.setProperty("paletteColor", code)
+            button.setStyleSheet(
+                f"QToolButton {{ background: {code}; border: 1px solid #667085; border-radius: 4px; }}"
+                "QToolButton:checked { border: 2px solid #F3C969; }"
+            )
+            button.setToolTip(f"Màu pixel {code}")
+        if name in {"Potion Mana", "Potion Health"}:
+            self._set_brush_color(QColor(codes[8]))
+
+    def _choose_palette_index(self, index: int) -> None:
+        if not 0 <= index < len(self.palette_buttons):
+            return
+        code = str(self.palette_buttons[index].property("paletteColor") or "#FFFFFF")
+        self._set_brush_color(QColor(code))
+
+    def create_potion_template(self) -> None:
+        self._push_undo()
+        self.stop_playback()
+        self.current_source = None
+        self._editing_existing_project_asset = False
+        self.saved_path = None
+        image = make_potion_template("mana")
+        self.canvas.set_image(image)
+        self.asset_name.setText("potion_mana_pixel.png")
+        self.asset_type_combo.setCurrentText("Nhân vật / Sprite")
+        self._set_pixel_mode(16, activate=False)
+        self.tile_w.setValue(8); self.tile_h.setValue(8)
+        self._toggle_grid(True)
+        self._update_document_title("Mẫu bình mana pixel-art")
+        self._set_status("Đã tạo bình mana 64×80. Hãy chỉnh sprite rồi mở Áp dụng để xuất PNG.")
 
     def _hex_color_changed(self) -> None:
         color = QColor(self.color_hex.text().strip())

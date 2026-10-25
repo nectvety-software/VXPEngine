@@ -227,6 +227,9 @@ CMakeFiles/vxpe_graphics_benchmark.dir/vxpe_graphics_benchmark.cpp.obj
  C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stddef.h
  C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stdint.h
  C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/syslimits.h
+ D:/MRE/VXPEngine/engine/coremre/include/action2d/VxpBody2D.h
+ D:/MRE/VXPEngine/engine/coremre/include/action2d/VxpCamera2D.h
+ D:/MRE/VXPEngine/engine/coremre/include/action2d/VxpTilemap2D.h
  D:/MRE/VXPEngine/engine/coremre/include/graphics/VxpRender2D.h
  D:/MRE/VXPEngine/engine/coremre/include/graphics/VxpScene25D.h
  D:/MRE/VXPEngine/engine/coremre/include/graphics/VxpSpriteFx.h

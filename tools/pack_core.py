@@ -94,7 +94,31 @@ def pack() -> Path:
     shutil.copy2(ROOT / "docs" / "ACTOR_SPRITES.md", out / "docs" / "ACTOR_SPRITES.md")
     shutil.copy2(ROOT / "docs" / "STORY_STAGES_2D.md", out / "docs" / "STORY_STAGES_2D.md")
     shutil.copy2(ROOT / "docs" / "PIXEL_FONT_STYLES.md", out / "docs" / "PIXEL_FONT_STYLES.md")
+    shutil.copy2(ROOT / "docs" / "SURFACE2D_PRIMITIVES.md", out / "docs" / "SURFACE2D_PRIMITIVES.md")
     shutil.copy2(ROOT / "docs" / "CORE_25D_3D_RENDERING.md", out / "docs" / "CORE_25D_3D_RENDERING.md")
+    shutil.copy2(ROOT / "docs" / "CORE_ACTION2D.md", out / "docs" / "CORE_ACTION2D.md")
+    shutil.copy2(ROOT / "docs" / "PIXEL_JOINT_TECHNIQUE.md",
+                 out / "docs" / "PIXEL_JOINT_TECHNIQUE.md")
+    shutil.copy2(ROOT / "docs" / "SPRITE_FORGE_INTEGRATION.md",
+                 out / "docs" / "SPRITE_FORGE_INTEGRATION.md")
+    shutil.copy2(ROOT / "docs" / "RUNTIME_VERIFICATION.md",
+                 out / "docs" / "RUNTIME_VERIFICATION.md")
+    shutil.copy2(ROOT / "docs" / "POCKETGEAR_PRESENTATION.md",
+                 out / "docs" / "POCKETGEAR_PRESENTATION.md")
+
+    # SDK docs là thứ người dùng đọc trước khi mở source, nên một link nội bộ
+    # hỏng (hoặc một guide quên không copy) phải đỏ ngay ở đây.
+    shipped_docs = {p.name for p in (out / "docs").glob("*.md")}
+    broken_links = []
+    for name in sorted(shipped_docs):
+        text = (out / "docs" / name).read_text(encoding="utf-8", errors="replace")
+        for target in re.findall(r"\]\((?!https?://)([A-Za-z0-9_.-]+\.md)\)", text):
+            if target not in shipped_docs:
+                broken_links.append(f"{name} -> {target}")
+    if broken_links:
+        raise RuntimeError(
+            "SDK docs chứa link tới file không được đóng gói: "
+            + ", ".join(sorted(set(broken_links))))
 
     cmake_text = (CORE_SRC / "CMakeLists.txt").read_text(encoding="utf-8")
     match = re.search(r"set\(COREMRE_SOURCES\s+(.*?)\n\)", cmake_text, re.DOTALL)
@@ -104,6 +128,22 @@ def pack() -> Path:
     missing = [item for item in sources_rel if not (out / item).is_file()]
     if missing:
         raise RuntimeError(f"Thiếu source coremre: {', '.join(missing)}")
+
+    # Gói core copy nguyên thư mục include/, nên một module public có header mà
+    # chưa khai báo trong COREMRE_SOURCES vẫn đóng gói "đẹp" và chỉ chết ở bước
+    # link của project dùng nó. Chặn ngay tại đây thay vì để người dùng phát hiện.
+    registered = set(sources_rel)
+    unregistered = []
+    for header in sorted((CORE_SRC / "include").rglob("Vxp*.h")):
+        impls = sorted((CORE_SRC / "src").rglob(header.stem + ".cpp"))
+        for impl in impls:
+            rel = impl.relative_to(CORE_SRC).as_posix()
+            if rel not in registered:
+                unregistered.append(f"{header.relative_to(CORE_SRC).as_posix()} -> {rel}")
+    if unregistered:
+        raise RuntimeError(
+            "Header public có bản .cpp nhưng chưa nằm trong COREMRE_SOURCES "
+            f"(project sẽ fail link): {', '.join(unregistered)}")
     (out / "cmake" / "CoremreSources.cmake").write_text(
         'set(COREMRE_SOURCES\n  ' + "\n  ".join(f"${{_COREMRE_ROOT}}/{r}" for r in sources_rel) + "\n)\n",
         encoding="utf-8",

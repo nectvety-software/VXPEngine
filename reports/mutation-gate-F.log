@@ -1,0 +1,80 @@
+== module F ==
+CAUGHT        the far end of a region is not clamped               FAIL: with the far end clamped to the last frame and the near end left alone
+CAUGHT        a reversed region resolves instead of refusing       FAIL: an origin past the last frame is refused
+CAUGHT        the far end refuses instead of clamping              FAIL: a tag whose end runs off the sheet resolves
+CAUGHT        tag lookup case-folds                                FAIL: compare is exact: case differs, so the tag does not resolve
+CAUGHT        an unnamed tag is reachable by name                  FAIL: the empty string is a name
+CAUGHT        tag_at is bounded past the count instead of at it    FAIL: one past is nothing
+CAUGHT        the search stops one row short                       FAIL: the empty string is a name
+CAUGHT        the per-frame duration table is ignored              FAIL: with no scale set a frame lasts the milliseconds its table says
+CAUGHT        the frame index clamp is inverted                    FAIL: with no scale set a frame lasts the milliseconds its table says
+CAUGHT        a zero duration reads the frame rate instead of one tick FAIL: a zero duration is one tick
+CAUGHT        the one-tick floor is dropped                        FAIL: a 256th of the scale floors both frames to the one-tick minimum: 40 ms -> 
+CAUGHT        the duration saturation is dropped                   FAIL: the widest entry times the widest scale saturates
+CAUGHT        the scale default is not unity                       FAIL: with no scale set a frame lasts the milliseconds its table says
+CAUGHT        the floor of the scale is a round                    FAIL: 40 ms floors to the tick while 160 ms floors from 2.5 to 2: 40 ms -> 1, 16
+CAUGHT        the region snap ignores a frame past the end         FAIL: a cursor outside the new region snaps to its first frame, forwards and fre
+CAUGHT        the snap reverses the cursor                         FAIL: a cursor outside the new region snaps to its first frame, forwards and fre
+CAUGHT        a one-frame region burns time                        FAIL: a one-frame region holds its frame and gains no time
+CAUGHT        the step guard is a constant                         FAIL: cycle at 240 ms: frame 5, elapsed 0
+CAUGHT        the cycle does not wrap                              FAIL: cycle at 480 ms: frame 0, elapsed 0
+CAUGHT        the far bounce does not reverse                      FAIL: ping-pong idle at 200 ms: frame 0, 0 elapsed
+CAUGHT        the near bounce does not reverse                     FAIL: ping-pong idle at 399 ms: frame 1, 39 elapsed
+CAUGHT        a stopped cursor restarts at the beginning           FAIL: once at 160 ms: frame 2, 0 elapsed, finished 1
+CAUGHT        an off-sheet cursor still gets a neighbour           FAIL: an off-sheet cursor has no neighbours, even when an offset reaches back on
+CAUGHT        the ghost is the frame itself                        FAIL: one step back is the previous frame
+CAUGHT        the falloff does not fall off                        FAIL: the falloff is opacity over i
+CAUGHT        a layer below one is off instead of full strength    FAIL: layer below one is the full strength
+CAUGHT        the tint ignores blue_red                            FAIL: with blue-red off a ghost keeps its own colours
+CAUGHT        the past and future tints are swapped                FAIL: the past ghost is red
+CAUGHT        the descriptor's layer counts are not the capacity   FAIL: a layer past the descriptor's own count is not configured
+CAUGHT        a zero-opacity descriptor still draws                FAIL: a fully transparent onion is off
+CAUGHT        the ghost replaces instead of laying over            FAIL: and it composites rather than replaces
+CAUGHT        the ghost's strength is the descriptor's opacity     FAIL: coverage is the falloff at that distance
+CAUGHT        the ghost shows the current frame's rectangle        FAIL: the source rectangle is the neighbour's own cell
+CAUGHT        a refusing reset reports success                     FAIL: reset and region resolution agree on a tag's usability
+CAUGHT        a named mode is not honoured                         FAIL: cycle at 480 ms: frame 0, elapsed 0
+CAUGHT        a stopped clip loops                                 FAIL: loop 0 ping_pong 0 at delta 483: the step law and the legacy body disagree
+CAUGHT        the legacy ping-pong pair wraps instead              FAIL: loop 1 ping_pong 0 at delta 483: the step law and the legacy body disagree
+equivalent-expected the far-layer fast path clamps the divisor          
+== module F99 ==
+CAUGHT        twin: the duration scale rounds up                   FAIL code=41 ctx=69
+CAUGHT        twin: a zero duration is the frame rate              FAIL code=40 ctx=3
+CAUGHT        twin: the near end clamps and the far end does not   FAIL code=30 ctx=0
+CAUGHT        twin: a reversed region resolves                     FAIL code=31 ctx=4
+CAUGHT        twin: tag_at is bounded past the count               FAIL code=21 ctx=3
+CAUGHT        twin: the search stops one row short                 FAIL code=20 ctx=0
+CAUGHT        twin: tag lookup case-folds                          FAIL code=20 ctx=1
+CAUGHT        twin: an unnamed tag is found                        FAIL code=20 ctx=0
+CAUGHT        twin: the per-frame table is ignored                 FAIL code=40 ctx=1
+CAUGHT        twin: the frame index clamp is inverted              FAIL code=40 ctx=1
+CAUGHT        twin: the cycle does not wrap                        FAIL code=50 ctx=200
+CAUGHT        twin: the far bounce does not reverse                FAIL code=50 ctx=300
+CAUGHT        twin: the near bounce does not reverse               FAIL code=50 ctx=300
+CAUGHT        twin: a stopped cursor restarts                      FAIL code=50 ctx=100
+CAUGHT        twin: the step guard is a constant                   FAIL code=51 ctx=20
+CAUGHT        twin: the region snap ignores a frame past the end   FAIL code=55 ctx=2
+CAUGHT        twin: a one-frame region burns time                  FAIL code=50 ctx=105
+CAUGHT        twin: an off-sheet cursor still gets a neighbour     FAIL code=70 ctx=642
+CAUGHT        twin: the falloff rounds instead of truncating       FAIL code=71 ctx=514
+CAUGHT        twin: the descriptor's counts are not the capacity   FAIL code=80 ctx=2
+CAUGHT        twin: the tint ignores blue_red                      FAIL code=72 ctx=2
+CAUGHT        twin: the ghost's rectangle is the current frame     FAIL code=81 ctx=7
+CAUGHT        twin: a refusing reset reports success               FAIL code=13 ctx=8
+SURVIVED-GAP   twin: the legacy pair means the opposite            
+SURVIVED-GAP   twin: the legacy ping-pong pair wraps               
+CAUGHT        twin: the scale default halves the frames            FAIL code=40 ctx=0
+CAUGHT        twin: the ghost replaces instead of laying over      FAIL code=81 ctx=7
+== module F2 ==
+CAUGHT        the hand-off needs both a mode and a scale           FAIL: a named once mode stops even when loop says cycle
+CAUGHT        the hand-off never happens                           FAIL: a named once mode stops even when loop says cycle
+CAUGHT        the hand-off also runs the legacy body               FAIL: on the clip's last frame
+CAUGHT        the hand-off passes the tag table                    FAIL: on the clip's last frame
+SURVIVED-GAP   a finished clip is stepped again                    
+CAUGHT        the legacy step guard is a constant                  FAIL: loop 0 ping_pong 0 at delta 245: the step law and the legacy body disagree
+
+mutations 71  caught 67  surviving gaps 3  pattern misses 0  expected-equivalent 1
+  ! F99: twin: the legacy pair means the opposite (survived)
+  ! F99: twin: the legacy ping-pong pair wraps (survived)
+  ! F2: a finished clip is stepped again (survived)
+artifact: reports/mutation-gate/mutation.json

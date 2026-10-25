@@ -17,6 +17,19 @@ third_party/agent-sprite-forge/** -text
 *.gif binary
 *.ico binary
 
+# PPM is the raw P6 pixel dump the offscreen harnesses write, and the auto
+# detection above only calls a file binary when it finds a NUL byte. A panel
+# whose darkest channel never reaches 0 has none, so `text=auto` treats it as
+# text and core.autocrlf injects a CR in front of every 0x0A *pixel* byte:
+# measured in a scratch repo with autocrlf=true, a 213-byte PPM came out of
+# commit+checkout at 387 bytes and did not match its own digest, while the same
+# file under `*.ppm binary` round-tripped byte-exact. The panels in
+# reports/graphics-benchmark are exactly that case, and a corrupt PPM decodes as
+# a wrong-but-plausible image, so nothing downstream would notice.
+*.ppm binary
+*.pgm binary
+*.pbm binary
+
 # Golden import fixtures must keep their exact bytes through a clone.
 # tools/vxp_import_sprite_forge.py writes LF and the importer test compares the
 # re-baked header against the committed one byte for byte. On a Windows clone

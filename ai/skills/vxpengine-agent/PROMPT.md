@@ -206,6 +206,47 @@ D:\Program\Python\python.exe D:\MRE\VXPEmu\tools\screen_only_smoke.py <VXPEmu.ex
 Xác minh render thật bằng PrintWindow (backing store, đúng cửa sổ) thay vì
 ImageGrab toàn màn hình; so sánh 2 frame cách nhau để chứng minh animate.
 
+### Scripted headless run (VXPTest)
+
+`VXPTest.exe` (repo `D:\MRE\VXPEmu`, dùng chính `EmulatorCore` của GUI) chạy
+`.vxp` không cửa sổ và điều khiển được input:
+
+```bat
+VXPTest.exe <app.vxp> <seconds> <outdir> [script]
+```
+
+Script gồm `wait <ms>`, `key <mre-code>`, `tap <x> <y>`, `hash <label>`,
+`shot <label>`; ghi `report.txt`, `shot_NN.bmp`, `<label>.hash` (sha256 pixel
+RGB32). Đọc `frames > 0`, `loadError` rỗng và `state != Error` — exit code 0
+không chứng minh app sống.
+
+### Pen input contract
+
+Guest dispatch `handle_penevt` theo mã MRE, không theo action Qt:
+
+```text
+VM_PEN_EVENT_TAP = 1   VM_PEN_EVENT_RELEASE = 2   VM_PEN_EVENT_MOVE = 3
+```
+
+`EmulatorWidget` phải emit đúng các mã này qua `touchInput(type, x, y)` với toạ
+độ **pixel thiết bị**. Emit action Qt `0/1/2` từng làm touch không bao giờ tới
+app, hoặc mỗi thao tác bị nhân đôi khi release bị đọc thành tap. Kiểm chứng
+bằng một tap vào điều khiển nhị phân: trạng thái phải đổi đúng **một** lần;
+sau đó drag và so framebuffer với lúc idle để chứng minh `MOVE` tới app.
+
+Sửa VXPEmu trong repo chưa đủ: IDE lấy binary theo `app/sdk_layout.py`
+(`sdk/vxpemu`, `VXPE_VXPEMU`, `deploy`, `build/Release`) nên phải copy bản mới
+vào đúng đường dẫn rồi chạy lại smoke/pen check. Chi tiết:
+`docs/RUNTIME_VERIFICATION.md`.
+
+### Frame-hash gate
+
+App có fixture tĩnh (không tick/random/palette) phải được bảo vệ bằng frame
+hash trong `run_windows.bat test`. Mẫu: `examples/Surface2DLab` phím `7`,
+harness `reports/harness_surface2d_lab.py`, goldens
+`examples/Surface2DLab/tests/frame_hashes.json`, cập nhật bằng `--update`.
+Không gọi PASS nếu chưa chứng minh hash fail khi primitive đổi.
+
 Reference samples:
 
 ```text

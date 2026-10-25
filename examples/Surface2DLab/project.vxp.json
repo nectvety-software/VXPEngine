@@ -1,0 +1,22 @@
+{
+  "format": "VXPEngine VXP Project",
+  "format_version": 1,
+  "engine_version": "2.0.0",
+  "name": "Surface2DLab",
+  "app_name": "surface2d_lab",
+  "developer": "VXPstore",
+  "template": "blank",
+  "screen": {
+    "width": 240,
+    "height": 320,
+    "type": "MRE QVGA Portrait"
+  },
+  "mre": {
+    "sdk_version": "3.0",
+    "api": "File ProMng",
+    "ram_kb": "800",
+    "imsi": "91234567890",
+    "app_id": "6053301"
+  },
+  "app_id": "6053301"
+}

@@ -14,9 +14,17 @@
                   Schedule="afterInstallInitialize" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
-    <Property Id="ARPNOMODIFY" Value="1" />
+    <!-- WixUI_InstallDir, the dialog set VXPEngineUi.wxs pulls in, already declares
+         ARPNOMODIFY=1 in its own wixlib. Declaring it here as well is a duplicate
+         symbol once light links -ext WixUIExtension (LGHT0091), which is what the first
+         wizard-bearing release build failed on. -->
     <Property Id="ARPPRODUCTICON" Value="VXPEngineIcon" />
     <Icon Id="VXPEngineIcon" SourceFile="$(var.ProjectRoot)\app\resources\resources\app-icon.ico" />
+
+    <!-- The wizard itself lives in VXPEngineUi.wxs so the probe build in
+         test_wizard_ui.ps1 can compile the identical fragment before this 600 MB
+         package is linked. -->
+    <UIRef Id="VXPEngineWizard" />
 
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramFiles64Folder">

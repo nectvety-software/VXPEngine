@@ -1,0 +1,2501 @@
+{
+  "method": "one primitive per run mutated in the module source, the module's regression test rebuilt against the mutant with the host g++ at -std=c++11 -Iinclude, and the run required to exit non-zero",
+  "cxx": "C:/msys64/mingw64/bin/g++.exe",
+  "measured_utc": "2026-10-23T11:34:00Z",
+  "sources": {
+    "src/graphics/VxpBlend2D.cpp": "f5a5cc47db4334661fe82c457e5f18072d470a66fcc0aff3831b2450dabbcad0",
+    "src/graphics/VxpDitherPattern.cpp": "d3217f0482703855327edf4e735c4396b3eae37cc815b9eeaf9e5214d7e43e06",
+    "src/graphics/VxpToneMap2D.cpp": "68d4bd45c9fd0624ec0ada642153d376b295a71f720facacf02b2e3d68d9c2ec",
+    "src/graphics/VxpOutline2D.cpp": "cea2846ffec7b24e9495c519e3db227c4d192731bd9269a41bbf6bf4e2779a7b",
+    "src/graphics/VxpReplace2D.cpp": "85d54ce7805d8151b5d24ac6294a60fecbbc2421abc57901eb30ae6d6fddf5c0",
+    "src/graphics/VxpAnim2D.cpp": "18ac890a656cb1ae268521e714c5c6e6184e3197099bdc7a7f32f7ca9093c132",
+    "src/graphics/VxpRender2D.cpp": "e50fa35340752788ed93f5c8fb589cfdb96500f23d57eda76cedde0a75c1d685"
+  },
+  "tests": {
+    "tests/vxpe_blend2d_regression.cpp": "e453ebacfd3a103e0d5c0884c5510635bd1854376d6cf5182ee0a6ff64766f5a",
+    "tests/vxpe_dither_pattern_regression.cpp": "c73d267fe7a483dc7e8c7d879e8714a584d6525025fcb59b78e5dc94ff56e098",
+    "tests/vxpe_tonemap2d_regression.cpp": "efc68dfee9808fadd7d2cd58441475961a0ca0615a20dad04c9182d6f2062518",
+    "tests/vxpe_tonemap2d_c_api.c": "5dff86199a510c38787be0054a6a69e276f5f7fe511d00be09e1612a9f600d0f",
+    "tests/vxpe_outline2d_regression.cpp": "b7fc49206050db28e150d2052edca511c22149e7b32d689c6a22522b47337744",
+    "tests/vxpe_outline2d_c_api.c": "579266b0d154a42c87b7ad8d872ed9cafd0c8cb3711a98660e7e46cd414b7b7d",
+    "tests/vxpe_replace2d_regression.cpp": "e8714b544a64ed45534d6bd2608d7d5cbf36fc44e53e96e63205e4edf81c9025",
+    "tests/vxpe_replace2d_c_api.c": "b534a295e43abeaf072940f6fcd3bb8d049a09c7d6cbbee392d52ef0848d5144",
+    "tests/vxpe_anim2d_regression.cpp": "4c097921828b0eeb765ac365344747a31dd9c566fb7054be1c2df054a064b30d",
+    "tests/vxpe_anim2d_c_api.c": "5d9fe6be3ea2f598873a5cf1b2a4378fa5df9840f428275681f18ac2f42fcf5d"
+  },
+  "totals": {
+    "mutations": 253,
+    "caught": 179,
+    "surviving_gaps": 0,
+    "pattern_misses": 65,
+    "build_failures": 65,
+    "expected_equivalent": 9
+  },
+  "results": [
+    {
+      "module": "A",
+      "label": "overlay dark branch loses its factor two",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "BlendLayers.gdshader case 10 mixes 2.0*prev*cur; the undoubled form is plain multiply.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: overlay (M=31) base 2 blend 20 -> 1, float formula gives 3"
+    },
+    {
+      "module": "A",
+      "label": "overlay light branch loses its factor two",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 10's other branch is 1 - 2.0*(1-cur)*(1-prev), not screen.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: overlay (M=31) base 16 blend 0 -> 16, float formula gives 1"
+    },
+    {
+      "module": "A",
+      "label": "hard light reads the base instead of the blend",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 12 rounds current_color, case 10 rounds prev_color - the asymmetry is the mode.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: hard light (M=31) base 0 blend 17 -> 0, float formula gives 3"
+    },
+    {
+      "module": "A",
+      "label": "soft light never takes the sqrt branch",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 11 picks sqrt(x)*(2y-1)+2x(1-y) once round(x) is 1.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: soft light (M=31) base 16 blend 0 -> 8, float formula gives 10"
+    },
+    {
+      "module": "A",
+      "label": "soft light never takes the square branch",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the dark half of case 11 is 2xy + x^2*(1-2y).",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: soft light (M=31) base 1 blend 21 -> 3, float formula gives 1"
+    },
+    {
+      "module": "A",
+      "label": "color burn stops inverting",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 4 is 1.0 - (1.0 - prev)/current.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: color burn (M=31) base 0 blend 1 -> 31, float formula gives 0"
+    },
+    {
+      "module": "A",
+      "label": "screen is computed as multiply",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 7 is 1.0 - (1.0 - prev)*(1.0 - current).",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: screen (M=31) base 0 blend 2 -> 0, float formula gives 2"
+    },
+    {
+      "module": "A",
+      "label": "exclusion drops its factor two",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 14 is prev + current - 2.0*prev*current.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: exclusion (M=31) base 2 blend 20 -> 21, float formula gives 19"
+    },
+    {
+      "module": "A",
+      "label": "linear burn forgets to subtract the range",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 5 is prev + current - 1.0.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: linear burn (M=31) base 0 blend 2 -> 2, float formula gives 0"
+    },
+    {
+      "module": "A",
+      "label": "divide leaves an empty channel as the base",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "an empty divisor saturates; keeping the base would make divide a no-op on black pixels.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: divide (M=31) base 1 blend 0 -> 1, float formula gives 31"
+    },
+    {
+      "module": "A",
+      "label": "luminosity takes the blend's saturation",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 20 keeps the base hue and saturation and takes only the blend's luma.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: luminosity from black drains any hue"
+    },
+    {
+      "module": "A",
+      "label": "hue takes the base's own hue",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "case 17 is hsl(current.h, prev.s, prev.l).",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: hue mode depends only on the base's saturation and lightness"
+    },
+    {
+      "module": "A",
+      "label": "dither phase reads layer coordinates",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "one screen phase per frame: a layer-anchored matrix beats against the layers under it.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the dither phase stays anchored to screen coordinates"
+    },
+    {
+      "module": "A",
+      "label": "dithered cells keep partial coverage",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a dithered pixel is owned outright, otherwise the fade invents in-between colours.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a dithered blend layer owns exactly the cells the blitter owns"
+    },
+    {
+      "module": "A",
+      "label": "coverage blends backwards",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the shader composes mix(prev, result, cur.a).",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a quarter coverage sits a quarter of the way from target to source"
+    },
+    {
+      "module": "A",
+      "label": "an id past the table falls back to the target",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the editor's switch default is NORMAL: the blend lands on the target.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an id past the table behaves like NORMAL: the blend lands on the target"
+    },
+    {
+      "module": "A",
+      "label": "the RGB565 layer's mask test is inverted",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a set mask bit means visible, MSB first, like VxpeSprite565.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the mask's set bit draws"
+    },
+    {
+      "module": "A",
+      "label": "the indexed layer's mask test is inverted",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the indexed entry point carries its own copy of the mask read.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an indexed layer's mask draws only the two bits that are set"
+    },
+    {
+      "module": "A",
+      "label": "an out-of-range palette index is drawn",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "reading past the palette end is an out-of-bounds read of the struct.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an out-of-range index leaves the target alone"
+    },
+    {
+      "module": "A",
+      "label": "clipping to the frame's right/bottom removed in both entry points",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the guard-band assertions in the test see the write land outside the buffer.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: only the part of the layer inside the framebuffer is painted"
+    },
+    {
+      "module": "A",
+      "label": "the RGB565 entry point alone loses its right/bottom clip",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the two entry points each carry their own copy of the four clamps.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: only the part of the layer inside the framebuffer is painted"
+    },
+    {
+      "module": "A",
+      "label": "the indexed entry point alone loses its right/bottom clip",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "same, for vxpe2d_blend_rect_pal.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the indexed layer paints exactly the intersection"
+    },
+    {
+      "module": "A",
+      "label": "a zero stride is taken literally in the RGB565 layer",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "stride 0 means packed rows, which only shows with row-varying content.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a stride of zero packs the rows at the layer width, not at 0"
+    },
+    {
+      "module": "A",
+      "label": "a zero stride is taken literally in the indexed layer",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "same rule, second copy.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the indexed entry point reads stride 0 as the layer width too"
+    },
+    {
+      "module": "A",
+      "label": "full coverage takes the lerp instead of the shortcut",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "cover565 at 255 is (b*1 + r*255 + 128)>>8 = r for every 565 channel triple, so the guard is a speed path only.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "A",
+      "label": "zero coverage takes the lerp instead of the shortcut",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "cover565 at 0 is (b*256 + r*0 + 128)>>8 = b, so the guard is a speed path only.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "B",
+      "label": "bayer4's first two cells transposed",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the tables are transcriptions of bayer4.png (sha 29505e17), not derivations.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the built-in 4 x 4 table is the asset's bytes, cell for cell"
+    },
+    {
+      "module": "B",
+      "label": "the ownership step goes strict",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "Gradient.gdshaderinc:86 is `modified_uv < threshold ? 0.0 : 1.0` - a tie takes the upper level.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: Bayer 2x2 owns at its threshold and not one below"
+    },
+    {
+      "module": "B",
+      "label": "an empty draw owns the zero-threshold cell",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the documented deviation from the editor: coverage 0 must paint nothing on a framebuffer.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: Bayer 2x2 paints nothing at coverage 0"
+    },
+    {
+      "module": "B",
+      "label": "a dithered fill with no coverage paints one cell per tile",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the fill's own empty guard, which the per-cell loop cannot supply for the 0-threshold cell.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: coverage 0 fills nothing with any pattern"
+    },
+    {
+      "module": "B",
+      "label": "tiling takes a remainder instead of a mask",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a remainder is negative for negative rows, and the editor's texture repeat is a modulo lattice.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a valid authored pattern still reads its own table at negative coordinates"
+    },
+    {
+      "module": "B",
+      "label": "the fill indexes its column without masking",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "past the end of a 4-cell table on the fifth column - the read has to stay inside the pattern.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a clipped fill keeps the screen phase it was clipped at"
+    },
+    {
+      "module": "B",
+      "label": "the 4x4 descriptor's level shift is wrong",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "byte == level << level_shift is the identity that keeps one table serving both accessors.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: built-in 1 reports level shift 4"
+    },
+    {
+      "module": "B",
+      "label": "ok() stops requiring self-consistency",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the tiling is (y & mask) * size, so a mask wider than the size reads past the caller's table.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a mask wider than the size is rejected"
+    },
+    {
+      "module": "B",
+      "label": "init accepts a size that cannot tile by masking",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "32x32 needs 1024 thresholds and a 3x3 needs a divide; ARMv5TE has neither cheaply.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: init() says yes to size 32 only when it is 2, 4, 8 or 16"
+    },
+    {
+      "module": "B",
+      "label": "the fill loses its right/bottom clip",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the guard bands around the test's framebuffer are the only thing that can observe the overrun.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a fill that overruns the window stops at its edge"
+    },
+    {
+      "module": "B",
+      "label": "the fill loses its left/top clamp",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a negative origin then writes at negative indices - clipped, never wrapped.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and its left/top clip holds: nothing wrote before the window"
+    },
+    {
+      "module": "B",
+      "label": "the full-coverage shortcut in owned() removed",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "every cell is a uint8_t threshold, so 255 >= cell already owns - the guard is a speed path only.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "B2",
+      "label": "both blend bodies ignore the pattern argument",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the patterned entry points would be a no-op wrapper over the legacy rule.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: the same layer with the 4x4 pattern owns the 16-threshold cell too"
+    },
+    {
+      "module": "B2",
+      "label": "an unusable pattern is trusted anyway",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a hand-filled struct that contradicts its own size must degrade to the frame's existing phase.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a broken pattern falls back to the legacy rule"
+    },
+    {
+      "module": "B2",
+      "label": "the RGB565 wrapper drops the pattern",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the wrapper is the only thing threading the matrix into the loop.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the same layer with the 4x4 pattern owns the 16-threshold cell too"
+    },
+    {
+      "module": "B2",
+      "label": "the indexed wrapper drops the pattern",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a re-skinned layer has to dither on the same matrix as an RGB565 one.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an indexed layer honours the pattern too"
+    },
+    {
+      "module": "C",
+      "label": "luma drops its rounding half",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "measured on all 65536 codes: truncating is up to 2 below the float luma and moves every gradient-map bin.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: pure red"
+    },
+    {
+      "module": "C",
+      "label": "luma swaps the green and blue weights",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "Rec.709 is 0.2126 / 0.7152 / 0.0722 (GradientMap.gdshaderinc:13); swapped, every pixel lands in another band.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: pure green"
+    },
+    {
+      "module": "C",
+      "label": "luma reads green as a 5-bit field",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "green is the 6-bit middle field - dropping its top bit halves every mid-tone.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: white has luma 255, not 254"
+    },
+    {
+      "module": "C",
+      "label": "red widens like green",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "VxpColorGrade.cpp:20-25 is the 565 <-> 8-bit mapping the colour grade uses; a posterise LUT on another one disagrees with the grade on the same frame.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: white has luma 255, not 254"
+    },
+    {
+      "module": "C",
+      "label": "the band index loses its repeat_disable clamp",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "GradientMap.gdshaderinc:14 samples at value 1.0, i.e. luma 255 = count, one texel past the ramp.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the ramp index picks the texel the clamped sampler picks"
+    },
+    {
+      "module": "C",
+      "label": "the band index divides by 256",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "floor((luma/255)*count) is the texel a point sampler picks; /256 moves every band edge and makes the last entry unreachable.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the ramp index picks the texel the clamped sampler picks"
+    },
+    {
+      "module": "C",
+      "label": "the band index trusts a zero count",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "luma*0/255 is already 0, so the guard is the documented contract that a caller cannot index nothing, not an observable branch.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an empty map indexes 0 instead of running off a null ramp"
+    },
+    {
+      "module": "C",
+      "label": "the window lets the right edge overrun",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the guard bands around the test surfaces are the only thing that can see the write land outside the buffer.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a window past the bottom-right edge stops at the edge"
+    },
+    {
+      "module": "C",
+      "label": "the window lets the bottom edge overrun",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "same rule one row at a time: a bottom overrun writes past the end of the framebuffer.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a window past the bottom-right edge stops at the edge"
+    },
+    {
+      "module": "C",
+      "label": "the window accepts an empty or empty-sized target",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "the half-open test subsumes it: w 0 leaves x1 == x0, and a non-positive fb_w or fb_h is already caught by x >= fb_w.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C",
+      "label": "the RGB565 map writes one ramp entry everywhere",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the effect is a per-pixel luma lookup; a constant write is what a caller that forgot the lookup gets.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: every pixel becomes the ramp texel at its own luma"
+    },
+    {
+      "module": "C",
+      "label": "the palette remap stores the band index",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "an index is not a colour - the golden palette tables fail on the first entry.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: each palette entry takes the ramp colour at its own luma"
+    },
+    {
+      "module": "C",
+      "label": "the ramp builder accepts an unreachable length",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a uint8_t count cannot reach entries past 255, so a longer ramp is a caller error, not a finer gradient.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: invalid ramp requests return 0 and write nothing"
+    },
+    {
+      "module": "C",
+      "label": "the ramp builder stops interpolating",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "Gradient.gdshaderinc:134-135 is the no-interpolation branch; the between-key colours are the whole point of the helper.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a red-to-blue 5-ramp sits on the measured per-channel lerp"
+    },
+    {
+      "module": "C",
+      "label": "the ramp builder loses its last-key clamp",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "at i = n-1 the weight on b is rem = 0, so the read never enters the mix; the ternary is an out-of-bounds-read guard, not a value guard.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C",
+      "label": "the indexed map skips the palette snap",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "without the nearest search the LUT holds the low bits of a colour as an index, which is not the ramp entry the luma picked.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: 32 greys onto an 8-step ramp land on four per band"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map leaves its LUT tail undefined",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a legal R8 plane can hold 255 and the table is 256 wide, so an unresolved byte still has to answer with itself.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the LUT tail past the palette is identity, not garbage"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map samples the ramp one band short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the golden 4-per-band LUT is the band law, so a short count moves the top bands of every source colour.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: 32 greys onto an 8-step ramp land on four per band"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map clamps its ramp length to the request",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a 64-step request writes past fx->ramp - the clamp is what keeps the struct fixed-capacity.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a 64-step ramp is clamped to 32"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map resolves past the source palette",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a palette claiming 33 entries reads color[32] out of bounds and echoes a count the header forbids.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and a source palette claiming 33 entries resolves 32"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map drops the transparent pin",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a hole has no colour to sample; without the pin the byte the blitter skips becomes a ramp entry.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and stays itself"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map pins any index it is named",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "naming a hole outside the palette must leave the resolved entries alone - the test asks for 200 and still expects index 0 to map.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and pins nothing, leaving index 0 to map normally"
+    },
+    {
+      "module": "C",
+      "label": "the indexed map accessor ignores the table",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the one-index entry point is how a game recolours a single pixel; identity makes it a no-op wrapper.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and the plane matches the LUT byte for byte"
+    },
+    {
+      "module": "C",
+      "label": "the indexed plane loop ignores the table",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "'every byte of the window moves' is exactly this assertion.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and the plane matches the LUT byte for byte"
+    },
+    {
+      "module": "C",
+      "label": "the indexed rect aliases a narrow stride",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the test draws with a stride under the width and requires the plane left untouched.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a stride under the width is refused, not drawn"
+    },
+    {
+      "module": "C",
+      "label": "the indexed rect takes stride 0 literally",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "stride 0 means packed rows as in VxpeSpritePal; taken literally the guard rejects the draw and the implicit and explicit strides disagree.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and the plane matches the LUT byte for byte"
+    },
+    {
+      "module": "C",
+      "label": "the posterise dither applies both offsets",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "Posterize.gdshaderinc:21-27 mixes a +it and a -it row by the parity; one sign collapses the 2x2 checker to a single level map.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: colors 2 at maximum dither: LUT matches the shader maths"
+    },
+    {
+      "module": "C",
+      "label": "the posterise level loses its top clamp",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "v = 1.0 with the plus offset rounds colors + 0.5 up to colors + 1; the clamp is the port of the shader's float-to-byte store.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: colors 2 at maximum dither: LUT matches the shader maths"
+    },
+    {
+      "module": "C",
+      "label": "the posterise level back-conversion truncates",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "round(level*255/colors): the folded +colors/2 is the rounding, and without it a fifth of the red codes sit one step low.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: colors 2 at maximum dither: LUT matches the shader maths"
+    },
+    {
+      "module": "C",
+      "label": "the posterise red table narrows like green",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "red and blue are 5-bit fields (>>3) and green 6-bit (>>2); the golden LUTs are transcribed per field.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: colors 2 at maximum dither: LUT matches the shader maths"
+    },
+    {
+      "module": "C",
+      "label": "the posterise green table narrows like red",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the other half of the same asymmetry, on the 64-entry table.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: colors 2 at maximum dither: LUT matches the shader maths"
+    },
+    {
+      "module": "C",
+      "label": "the posterise init accepts an out-of-range offset",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "hint_range(0.0, 0.5) caps the uniform, so 257 is an offset past half a level - the case the header says must be refused.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a dither outside 0..256 is refused"
+    },
+    {
+      "module": "C",
+      "label": "the posteriser ignores the pixel parity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the plus half exists only to be selected by (x + y) & 1; forcing 0 makes a dithered posterise a plain one.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: colors 2 at half the maximum offset: both parities over all 65536 colours"
+    },
+    {
+      "module": "C",
+      "label": "the posteriser reads the blue table for red",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "measured over all 65535 settings init accepts: fx.r and fx.b are byte-identical every time, because both 5-bit fields resolve from the same widen5(code). No test can see this cross-read - and that is a fact about the struct, not coverage nobody looked for.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C",
+      "label": "the rectangle phase keys on the column alone",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "Posterize.gdshaderinc:17-19 is mod(floor(mod(x,2)) + floor(mod(y,2)), 2); column-only breaks the screen lattice a sprite shares with its background.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: each cell goes through its own parity half"
+    },
+    {
+      "module": "C99",
+      "label": "twin: the indexed map skips the palette snap",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin hand-restates the 2dR2+4dG2+dB2 metric, so it fails on a different assertion than the C++ test.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the indexed map leaves its LUT tail undefined",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin fills a full R8 plane, so a byte past the palette is read through the tail.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the indexed map samples the ramp one band short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's reference LUTs are hand-typed, so an off-by-one band count cannot be hidden by sharing code.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the indexed map drops the transparent pin",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin names a hole and asserts the byte keeps itself.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the indexed plane loop ignores the table",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's geometry counts (moved / touched) are cell-by-cell, so an identity plane fails immediately.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the indexed rect aliases a narrow stride",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin draws with a short stride and requires every byte left at the sentinel.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the band index loses its clamp",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin samples at luma 255, where the unclamped index is one past the ramp.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: luma drops its rounding half",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin restates the weights independently, so the two tests are not the same transcription.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the posterise dither applies both offsets",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin carries hand-typed golden LUTs for the plus half at colors 2 and 16.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "C99",
+      "label": "twin: the posteriser ignores the pixel parity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin counts the cells that actually alternate, so a single-parity table zeroes that count.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "D",
+      "label": "the circle brush loses its +width term",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "OutlineInline.gdshaderinc:22 is floor(sqrt(pow(width+0.5,2)-i*i)); the +width is what carries the quarter.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 1 width 1 row -1: got 0 want 1"
+    },
+    {
+      "module": "D",
+      "label": "the circle brush rounds up instead",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "n + 1 crosses (k+1)^2 on exactly the rows where n was one below it, which is the rim of the disc.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 1 width 0 row 0: got 1 want 0"
+    },
+    {
+      "module": "D",
+      "label": "the restoring square root shifts the wrong way",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the digit-pair step returns result + bit, not half of it; every circle row comes out short.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 1 width 1 row -1: got 0 want 1"
+    },
+    {
+      "module": "D",
+      "label": "the dilate loop stops one row short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rows is 2*width+1, so the last slot keeps whatever the caller's stack held.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 0 width 0 row 0: got 90 want 0"
+    },
+    {
+      "module": "D",
+      "label": "the kernel table is written one slot high",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "radius is subtracted from the row index at read time, so a high write shifts the whole kernel.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 0 width 0 row 0: got 90 want 0"
+    },
+    {
+      "module": "D",
+      "label": "the diamond brush stops folding the sign of i",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "line 20 is width - abs(i): the unmirrored form is a triangle, so the ring leans one way.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 0 width 1 row -1: got 2 want 0"
+    },
+    {
+      "module": "D",
+      "label": "the square brush grows one column short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "line 24 is width outright; at width 0 it also stores the negative extent the rows law forbids.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel brush 2 width 0 row 0: got -1 want 0"
+    },
+    {
+      "module": "D",
+      "label": "the kernel's row count loses its centre row",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rows is the scan bound, so one short skips the row the shape's own pixel sits on.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel 0 width 0 header fields wrong (rows 0 radius 0)"
+    },
+    {
+      "module": "D",
+      "label": "the kernel's radius is one short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "radius centres the row index; shortening it reads the table one row up and never reaches the last.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: kernel 0 width 0 header fields wrong (rows 1 radius -1)"
+    },
+    {
+      "module": "D",
+      "label": "init accepts a brush id past the three",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "hint_enum(Diamond, Circle, Square) has no fourth case, and an id past it must not select the else branch.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: brush id 3 was accepted"
+    },
+    {
+      "module": "D",
+      "label": "init leaves a rejected kernel uninitialised",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the header promises a zeroed table so a caller that ignores the return value reads rows 0 rather than a stale kernel.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: width -1 rejected but the table was left uninitialised"
+    },
+    {
+      "module": "D",
+      "label": "the paint test forgets the body",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "line 54 is (output.a > 0.0) == inside && contrary_neighbour; without the first operand every pixel with a contrary neighbour paints.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: brush 0 width 1 painted 5 ring pixels, want 4"
+    },
+    {
+      "module": "D",
+      "label": "the 565 neighbour test inverts its polarity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "line 30 ORs (neighbour_empty == inside); flipped, an outside ring needs an empty neighbour - which every pixel has.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: ring of one pixel, brush 0 width 1: 9 pixels touched, want 5"
+    },
+    {
+      "module": "D",
+      "label": "the indexed neighbour test inverts its polarity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the same test on the other coverage form: one flip leaves the indexed ring invisible while the RGB565 ring grows.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the indexed empty sprite painted 5 pixels (brush 0 width 0)"
+    },
+    {
+      "module": "D",
+      "label": "the row offset loses its centring",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the table is stored for i = -radius..+radius, so an uncentred row reads the kernel width rows too low.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: ring of one pixel, brush 0 width 1: 4 pixels touched, want 5"
+    },
+    {
+      "module": "D",
+      "label": "the hole mask is indexed by the plane's stride",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "VxpRender2D.cpp:52-56 indexes the 1-bit mask by the sprite's width while the pixel plane uses its stride; the outline has to ring the same holes the blit skips.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: an inside ring on a solid block eats its 16-pixel border"
+    },
+    {
+      "module": "D",
+      "label": "the hole mask reads LSB-first",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the packer writes MSB-first, so a flipped bit order rings the shape's own holes.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: ring of one pixel, brush 0 width 1: 0 pixels touched, want 5"
+    },
+    {
+      "module": "D",
+      "label": "out of bounds stops reading as empty",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the shader samples the texture with clamp and the border term zeroes it; here an off-sprite neighbour is empty, which is what stops an outside ring wrapping past the edge.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": ""
+    },
+    {
+      "module": "D",
+      "label": "the opaque flag stops meaning covered",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "mask_visible's first clause: a solid sprite that still carries a mask is opaque, and the outline must agree with the blit that draws it.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and a mask it carries cannot punch a hole in it"
+    },
+    {
+      "module": "D",
+      "label": "a stale palette index becomes a colour",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "an index past the count is a read past the 32-entry table, not a colour - the rule VxpBlend2D.cpp:334 applies and vxpe_pal_blit does not.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an index outside the palette is a hole, and rings"
+    },
+    {
+      "module": "D",
+      "label": "the indexed mask stops vetoing",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the index plane and the 1-bit mask are two conditions on one pixel; dropping the second draws a ring around a cell the blit would skip.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a cleared indexed mask bit changes the picture"
+    },
+    {
+      "module": "D",
+      "label": "the body colour is read from the unpadded plane",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the pixel plane is stride-padded, and the inside ring mixes the body's own colour, so a width-indexed read tints it from the wrong cell.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and leaves its 3x3 core alone"
+    },
+    {
+      "module": "D",
+      "label": "border-only keeps the body anyway",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "lines 63-64 set output.a to 0 when keep_border_only is on, so the body stays exactly as the screen had it.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: a width-0 border-only outline is an invisible sprite"
+    },
+    {
+      "module": "D",
+      "label": "the inside ring composites over the framebuffer",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "line 55 is mix(body_rgb, color.rgb, color.a) when inside; compositing over the screen instead turns an eaten border into a grown one.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: an inside ring mixes the body toward its colour"
+    },
+    {
+      "module": "D",
+      "label": "the window inflates on the wrong side",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "an outside ring reaches width past the sprite on every side; an inside one lives on the sprite's own pixels - swapping them clips the ring the shader draws.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: ring of one pixel, brush 0 width 1: 1 pixels touched, want 5"
+    },
+    {
+      "module": "D",
+      "label": "the window stops clamping the far edge",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the request is the sprite rectangle plus the ring margin, so an unclamped right edge walks off the surface.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: offscreen shadow case 1 painted 38 pixels"
+    },
+    {
+      "module": "D",
+      "label": "the window stops clamping the near edge",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a negative origin with a wide inflate is the case the int64 bounds were added for; unclamped, it writes before the framebuffer.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: blob brush 0 at the maximum width wrote outside the framebuffer"
+    },
+    {
+      "module": "D",
+      "label": "an empty clip stops meaning the whole surface",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the VxpeBlitPal convention is that clip 0 means no clip; treating it as a zero-size box draws nothing at all.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: ring of one pixel, brush 0 width 1: 0 pixels touched, want 5"
+    },
+    {
+      "module": "D",
+      "label": "the shadow stops erasing itself under the body",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "DropShadow.gdshaderinc:17 is mix(shadow, 0.0, original.a): the shadow must not show through the body it belongs to.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the second body pixel erases it too"
+    },
+    {
+      "module": "D",
+      "label": "the shadow samples forward instead of back",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the silhouette is read at -offset so it lands at +offset; the sign is the direction of the light.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: a single pixel with offset (2,1) painted 0 pixels, want 1"
+    },
+    {
+      "module": "D",
+      "label": "the shadow window is the unshifted rectangle",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "only the shifted rectangle can hold a shadow pixel - the border term of lines 19-29 arriving by construction rather than by a multiply.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: a single pixel with offset (2,1) painted 0 pixels, want 1"
+    },
+    {
+      "module": "D",
+      "label": "the shadow refuses a full-coverage draw",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the guard is on zero coverage; refusing 255 drops the opaque shadow and keeps the invisible one.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: a single pixel with offset (2,1) painted 0 pixels, want 1"
+    },
+    {
+      "module": "D",
+      "label": "the outline ignores the horizontal flip",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the flip belongs on the base position, not on the kernel offsets; ignoring it draws the unflipped art's ring on a flipped sprite.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL:   flip_x w2 out 565: (19,15) local (3,3) mirror (24,15): got F800 want 7DBB"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the kernel records a width one past the request",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin reads the four bookkeeping fields as integers, and the width is what the outside window is inflated by.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=32 ctx=0"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the diamond brush mirrors the wrong way",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's diamond law is width - abs(i) on both halves, so a kernel that only folds the positive side fails the closed-form total 2w^2+2w+1.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=36 ctx=1"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the circle table is graded by the float path",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin proves each row against 4k^2 <= 4n+1 < 4(k+1)^2 and against hand-emitted rows, neither of which a shifted n can satisfy.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=37 ctx=17"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the ring scan counts the centre twice",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the twin's reference counts total samples over the kernel and compares against the opaque ones, so a one-wide window disagrees with the closed forms.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=50 ctx=0"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the body gate keeps empty pixels",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the twin sweeps the differential on both planes and the inside ring mixes a colour read at the body's own cell.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=50 ctx=0"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the hole mask is indexed by the stride",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the twin's planes are padded (SPITCH 8, width 6) and it rebuilds the mask with / and %, so a stride-indexed mask cannot match its own grid.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=50 ctx=0"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the stale-index rule is dropped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin fills a plane with 200 over a 31-entry palette and requires nothing to be drawn, in both modes and in the shadow.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=140 ctx=0"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the indexed mask veto is dropped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin voids one covered pixel through the mask and requires the shape to lose it.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=146 ctx=4"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the inside ring stops reading the body's colour",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the twin's first shadow law is that colour never changes a shadow while it always changes an inside ring; both arms are graded.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=50 ctx=13"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the outside window is not inflated",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the twin counts a one-pixel sprite's ring at width 10 as exactly 440 painted cells, which needs the full 21x21 window.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=50 ctx=8"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the shadow ignores the flip",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the twin's flipped-shadow arms run both axes on both planes, because the erasure and the sample are two separate flipped reads.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=129 ctx=8"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the opaque flag stops meaning covered",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's third arm in the shape section draws a holed mask under opaque 1 and demands the solid rectangle's cell count, then the same mask under opaque 0 and counts the mask bits it kept.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=98 ctx=3"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the shadow's source read is not flipped",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "erasing under the body without flipping the sample leaves a shadow whose bite does not follow the art it silhouettes.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=129 ctx=8"
+    },
+    {
+      "module": "D99",
+      "label": "twin: the far edge stops being clamped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin wraps the surface in a sentinel band, and its offscreen arms put the sprite one pixel past the right edge.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=161 ctx=25"
+    },
+    {
+      "module": "E",
+      "label": "the red field is extracted one bit low",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "RGB565 red is bits 15..11; the regression sweeps all 65536 colours against the widened tables, so a shifted read disagrees with the box on every colour.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tolerance 0: 0 of 65536 colours matched, want only 2861"
+    },
+    {
+      "module": "E",
+      "label": "the green field is read as five bits",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "green is the six-bit field; masking it to 31 splits the band and the golden counts (13x25x13 at tolerance 100) fall.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tolerance 0: 2 of 65536 colours matched, want only 2861"
+    },
+    {
+      "module": "E",
+      "label": "the blue field keeps a shift",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "blue is bits 4..0 verbatim; the predicate-is-the-box arm tests every colour against the per-channel abs law.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tolerance 0: 0 of 65536 colours matched, want only 2861"
+    },
+    {
+      "module": "E",
+      "label": "the half-open range becomes inclusive",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "[lo, lo+n) is what makes the zero struct match nothing; <= accepts the code one past the band and breaks the golden volumes.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tolerance 0: 2 of 65536 colours matched, want only 2861"
+    },
+    {
+      "module": "E",
+      "label": "a code below the band origin counts as inside",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the wrap is the whole test: saturating at zero accepts every darker colour, which the brute-force band scan sees immediately.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tolerance 0: 48 of 65536 colours matched, want only 2861"
+    },
+    {
+      "module": "E",
+      "label": "the scan skips code zero",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "black-at-100 is [0,13) on red and blue; starting at 1 moves the origin and the golden bands name the origin.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 0 red code 0: core [0,0), scan [0,1]"
+    },
+    {
+      "module": "E",
+      "label": "the scan stops one code early",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "tolerance 255 must cover 32, 64 and 32 codes; dropping the top code gives 31, 63 and 31.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 0 red code 31: core [0,0), scan [31,32]"
+    },
+    {
+      "module": "E",
+      "label": "the band length excludes its last code",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the count is inclusive of both edges; every golden volume shrinks and tolerance 0 gives an empty band.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 0 red code 0: core [0,0), scan [0,1]"
+    },
+    {
+      "module": "E",
+      "label": "the tolerance test is strict",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "DrawingAlgos.gd:754-764 compares abs() <= tol; a strict test drops the boundary code and makes tolerance 0 match nothing at all.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 0 red code 0: core [0,0), scan [0,1]"
+    },
+    {
+      "module": "E",
+      "label": "the channel distance is signed, not absolute",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the shader takes abs() on each channel; a signed difference accepts every darker code whatever the tolerance.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 0 red code 1: core [0,2), scan [1,2]"
+    },
+    {
+      "module": "E",
+      "label": "five-bit widening loses its rounding bias",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the widening must be VxpColorGrade.cpp:20-25's, or the band disagrees with the gradient map on the same frame; the table arms read it as data.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 8 red code 2: core [1,4), scan [1,3]"
+    },
+    {
+      "module": "E",
+      "label": "six-bit widening loses its rounding bias",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "same law, six-bit side: code 11 becomes 44 instead of 45 and the step minima the suite measures move.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 4 green code 10: core [9,12), scan [9,11]"
+    },
+    {
+      "module": "E",
+      "label": "the green scan is solved as a five-bit field",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "six_bit selects widen6 inside the scan; widening a 6-bit code through the 5-bit mapping is the off-by-one the goldens catch.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: tol 4 green code 0: core [0,1), scan [0,2]"
+    },
+    {
+      "module": "E",
+      "label": "init accepts a tolerance past the slider",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "256 would truncate to 0, i.e. exact match - the one setting that silently changes what a region recolours. The rejection table feeds 256, 1<<20 and INT_MAX.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and one above the range"
+    },
+    {
+      "module": "E",
+      "label": "a rejected init leaves the caller's bytes",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the zeroed struct is the encoding that matches nothing; leaving garbage behind makes ignoring the return value recolour by accident.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a rejected init left byte 0 at 5A"
+    },
+    {
+      "module": "E",
+      "label": "init still reports failure as success",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the return value is the only signal a rejected band is not usable; the rejection arm asserts 0 for all six bad tolerances.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a negative tolerance is refused"
+    },
+    {
+      "module": "E",
+      "label": "the rect writes the matched colour, not the replacement",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the differential builds its own want[] from fx.replacement, and the replacement colour is chosen outside the band.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: (6,0): source F046 became E82B, want 2965 at tolerance 100"
+    },
+    {
+      "module": "E",
+      "label": "the rect drops the far clip",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "an oversized window then walks off the plane into the sentinel guard band the suite wraps every fixture in.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: off both origins, past both ends: the draw left the destination's guard band"
+    },
+    {
+      "module": "E",
+      "label": "an offscreen origin is used unclamped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the negative-origin arms clip; unclamped they index before the row and the guard check reports the write.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: off both origins, past both ends: the draw left the destination's guard band"
+    },
+    {
+      "module": "E",
+      "label": "a window that misses the plane still draws",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "proven equivalent rather than a gap: with the far clamp still in place a left/above miss sets x1 = right <= 0 and y0 = 0, so x0 < x1 fails and the call returns 0 without drawing - the clause is defensive and the offscreen arms pass through the same refusal. Deleting the far clamp instead is the separate case above, and that one the guard bands catch.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "E",
+      "label": "a narrow pitch is honoured anyway",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "both plane forms refuse a stride shorter than the width: each row's tail would alias onto the next row's head. Two arms, two planes.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL: a stride narrower than the plane is refused"
+    },
+    {
+      "module": "E",
+      "label": "the palette clamp cancels the walk instead of bounding it",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the suite hands a count of 0xA0 to a table filled with the target and requires VXPE_PALETTE_MAX writes; bounding the walk and cancelling it are different answers, and only one of them recolours the art.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a past-the-table count clamps to the table instead of cancelling it"
+    },
+    {
+      "module": "E",
+      "label": "the palette clamp never fires",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "0xA0 is a legal count byte and an illegal index: the suite fills the tail it wrapped around the palette with the same colour as the table, so an unclamped walk counts entries the caller never handed over.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a past-the-table count clamps to the table instead of cancelling it"
+    },
+    {
+      "module": "E",
+      "label": "the palette walk runs the whole table",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "entries past count are the caller's garbage; the suite fills them with a colour inside the band and requires the return count to stay at the in-count matches.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a zero-count palette writes nothing"
+    },
+    {
+      "module": "E",
+      "label": "the palette rewrite paints the matched colour",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a self-replace is the no-op the reference differential checks cell by cell.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: every entry is the reference answer"
+    },
+    {
+      "module": "E",
+      "label": "the palette rewrite reports a write it did not make",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the return value is the number of entries recoloured, which the editor's status line reads; the twin asserts it against its own accept count.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the rewrite reports the entries it wrote"
+    },
+    {
+      "module": "E",
+      "label": "stale index bytes become palette entries",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a byte at or above count has no colour to compare; the index arm fills the plane with 200 over an eight-entry palette and requires those cells to stay.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and a stale index is never read as a colour"
+    },
+    {
+      "module": "E",
+      "label": "holes are recoloured like any other index",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "this is the ported alpha term: exact tolerance on black, whose entry is the transparent slot, repaints every hole in the plane.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a transparent index never moves, even onto its own colour"
+    },
+    {
+      "module": "E",
+      "label": "the transparent destination is allowed",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "aiming a recolour at the transparent slot turns it into an erase; the refused-destination loop names that arm.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: refused destination index arm 2 draws nothing"
+    },
+    {
+      "module": "E",
+      "label": "the index remap writes the transparent slot",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the reference remap expects the named destination byte, and the fixture's destination is not zero.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the index plane is the reference remap, byte by byte"
+    },
+    {
+      "module": "E",
+      "label": "a null struct is dereferenced by the predicate",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the whole-65536 sweeps call match565 with the never-initialised struct; the null arm is a defined-input test, not a crash test.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "E99",
+      "label": "twin: the origin is stored in the count's byte",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin fills all ten fields positionally and byte-compares its struct against the core's, so a field pair swapped in init reads back wrong.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=11 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the tolerance byte is the spare",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin asserts fx.tolerance equals the slider value it asked for, in the three editor-default arms.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=11 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the replacement is not remembered",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's RREPL is outside its own target band, so the copy-pass picture and the replacement-cell count both disagree.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=11 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the blue field is scanned as six bits",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "blue is five bits; the twin solves the 5-bit band by closed form for every code 0..31 and every slider setting.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=11 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the widening is the raw code scaled by eight",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin restates the same integer as 8c + (7c+15)/31 and reads the two against each other as tables, so a truncation that loses the carry shows up on code 3.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=20 ctx=5"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the six-bit widening uses the five-bit divisor",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's w6 table is literal data; a 63-code field widened by 31 exceeds 255 and the band solve cannot match it.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=11 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the source row is read at the plane width",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin's planes are padded (RPITCH 13 over RW 11) and it grades every cell against its own slope, so rows after the first read different colours.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=12 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the destination row is written at the plane width",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin checks its guard band as well as the picture: writing at 11 while reading at 13 smears rows and paints sentinels.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=12 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the index row is read at the plane width",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the index fixture is IPITCH 12 over IW 9, and its reference remap is per-cell, so a width-strided walk disagrees from row one on.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=90 ctx=4"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the column loop runs one past the clip",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "both plane forms are graded cell by cell against a want[] that is exactly the clipped box, and the guard band is checked.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=51 ctx=29"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the row loop runs one past the clip",
+      "expected_sites": 2,
+      "expected_red": true,
+      "why": "the last row's extra write lands in the sentinel band the twin wraps around every plane.",
+      "status": "caught",
+      "occurrences": 2,
+      "first_failure": "FAIL code=51 ctx=29"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the index test compares the byte, not its colour",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the whole point of the indexed form is that the byte indexes a colour; the twin's palette has the target at entries 1 and 2 and a different colour at 3.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=90 ctx=18"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the palette rewrite stops at the count clamp",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin hands it a count of 0xA0 over a table filled with the target and requires exactly VXPE_PALETTE_MAX writes, all of them inside the table; a clamped-away walk returns 0, and the wrapped tail proves the same arm for a clamp deleted outright.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=82 ctx=0"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the palette clamp never fires",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the other half of the clamp law: a cancelled walk returns 0 and an unclamped one returns more than the table, and because the wrapped tail carries the target colour the overrun is counted as well as written.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=82 ctx=159"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the match helper inverts its answer",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the zero-struct arm sweeps all 65536 colours and requires none of them to match.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=12 ctx=11"
+    },
+    {
+      "module": "E99",
+      "label": "twin: the empty-band answer is the whole field",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "unreachable by construction: tolerance 0..255 always leaves the target code inside its own band, so scan_range has no empty answer to give. The struct's zero encoding is still gated through the rejection arms, which do reach it.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "E99",
+      "label": "twin: the final empty-window test is load-bearing",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "provably redundant: after x < width, y < height, x+w > 0 and y+h > 0 with w and h positive, max(0,x) < min(width,x+w) holds for both axes. Recorded as an equivalent mutant rather than a pass.",
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
+    },
+    {
+      "module": "F",
+      "label": "the far end of a region is not clamped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the gate resolves the tail tag (4..99 of an 8-frame sheet) to 4..7 and sums the table's usable widths to 16 frames; moving the clamp to the near end leaves `to` at 99, so both the width and every cursor comparison past frame 7 read outside the atlas.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccD5UZld.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdelAd8.o:F_m0.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccD5UZld.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdelAd8.o:F_m0.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "a reversed region resolves instead of refusing",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "playing half of the wrong region is worse than not playing: the gate hands a reversed tag to tag_region and to reset_at and requires both to refuse and to leave the caller's from/to untouched.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cclo3Rvn.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw8dIXN.o:F_m1.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cclo3Rvn.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw8dIXN.o:F_m1.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "the far end refuses instead of clamping",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "AnimationTimeline.gd:884 clamps with mini(); the gate's tail tag has to resolve to a four-frame region, and refusing it makes the whole tag unplayable.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczXwjMy.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBvEL2r.o:F_m2.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczXwjMy.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBvEL2r.o:F_m2.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "tag lookup case-folds",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the gate looks up Idle, wal, walks and a trailing space and requires -1 for each; a case-folded compare finds idle for the first and a fold that touches punctuation finds it for the others.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc7SiSGr.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsTEIQ4.o:F_m3.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc7SiSGr.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsTEIQ4.o:F_m3.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "an unnamed tag is reachable by name",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the table's null-named row is index 4 and the gate asserts no name ever finds it - a caller that gets it back would play a region it never asked for by a name the descriptor does not have.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczBFKhu.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchgjGBC.o:F_m4.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczBFKhu.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchgjGBC.o:F_m4.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "tag_at is bounded past the count instead of at it",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the gate asks for the row at tag_count and at 0xFFFF and requires NULL from both; the off-by-one hands back the row one past the table.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccUUKDoM.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccCtmhXj.o:F_m5.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccUUKDoM.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccCtmhXj.o:F_m5.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "the search stops one row short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the last row of the table is the empty-name tag, which the gate finds by name and by index, and whose region it plays.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp00ci4.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccHceWA2.o:F_m6.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp00ci4.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccHceWA2.o:F_m6.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "the per-frame duration table is ignored",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the fixture is uneven (40,40,80,40,40,160,40,40) precisely so a flat read cannot pass: the duration table arms, the multi-frame crossings and the reference cursor all disagree.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSso5pg.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PXGdL.o:F_m7.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSso5pg.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PXGdL.o:F_m7.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "the frame index clamp is inverted",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a public helper cannot assume the caller's frame is in range: the gate asks for frame 8 and frame 999 of an 8-frame clip and requires frame 0's duration, and every in-range frame now answers 40.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccwHj5qt.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6qiKiE.o:F_m8.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccwHj5qt.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6qiKiE.o:F_m8.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "a zero duration reads the frame rate instead of one tick",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "zero means unset, and the legacy helper has read it as one tick since it was written; the gate has an explicit zero-duration arm and a 0-duration clip in the reference sweep.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbeVWXA.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbsDShj.o:F_m9.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbeVWXA.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbsDShj.o:F_m9.cpp:(.text+0"
+    },
+    {
+      "module": "F",
+      "label": "the one-tick floor is dropped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the header claims a floor of one millisecond so a fast clip can never reach a zero duration and stall the advance loop; the gate's 4 ms frame at scale 1 answers 1, and a zero answer would let the guard burn its iterations without moving the cursor while the reference kept time.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccDCguTF.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdQVr68.o:F_m10.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccDCguTF.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdQVr68.o:F_m10.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the duration saturation is dropped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the gate's widest arm is a 65535 ms frame at a large scale, which has to saturate rather than wrap to nothing - a wrapped duration makes the cursor run away through the whole region in one tick.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxfOamF.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccVBDMLV.o:F_m11.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxfOamF.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccVBDMLV.o:F_m11.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the scale default is not unity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "0 is the zero-initialised spelling of 1.0x, so every clip written before this module halves its own frame times under the mutant - the legacy duration table and the sprite-forge frame timings both break.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxRwJ6N.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccAdqKAA.o:F_m12.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxRwJ6N.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccAdqKAA.o:F_m12.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the floor of the scale is a round",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the gate's reference duration is a uint64 divide by 256 and it sweeps every frame against every scale in a table, so a rounding-up core disagrees on the first setting whose low byte is 128 or more.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccj0Ro5T.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchsAnoe.o:F_m13.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccj0Ro5T.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchsAnoe.o:F_m13.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the region snap ignores a frame past the end",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the gate steps attack (6..7) then switches to idle (0..2) with 12 ms and requires frame 0; the mutant leaves the cursor at 7 and reports 12 ms against a frame nobody is on.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6b4hI1.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsay3dV.o:F_m14.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6b4hI1.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsay3dV.o:F_m14.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the snap reverses the cursor",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "a new region plays forwards from its first frame; the gate reads state->direction after a switch, and a ping-pong region's next tick would bounce off its own origin.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccuAi0V0.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBjDgZr.o:F_m15.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccuAi0V0.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBjDgZr.o:F_m15.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a one-frame region burns time",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "AnimationTimeline.gd:891-896 refuses to play a single-frame animation; the mutant falls through, so the cursor keeps the elapsed time and the gate's hold-and-gain-nothing arm sees a clock that runs on a frame with nowhere to go.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccETY307.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cciWRTp5.o:F_m16.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccETY307.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cciWRTp5.o:F_m16.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the step guard is a constant",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "one tick can cross the whole region: the gate feeds a 16 ms delta to a 4 ms clip and counts four frames, and its reference cursor does the same over 2488 arms - a four-step guard stops mid-region and leaves the clock carrying time the reference spent.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZbHsE9.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccTJsH7J.o:F_m17.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZbHsE9.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccTJsH7J.o:F_m17.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the cycle does not wrap",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the last frame of a cycling region has to return to the first; the gate's wrap counters (exactly one wrap for a ten-step walk) and its triangle-wave reference both stop at the end instead.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctLw6pk.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZHXolD.o:F_m18.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctLw6pk.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZHXolD.o:F_m18.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the far bounce does not reverse",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the reversal at the far end is what makes ping-pong a triangle: the mutant walks one step back and then forwards again, oscillating on the last two frames, which the 512-entry REF_SEQ visit table and the periodicity arms both reject.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccP62OXq.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZ6B5xr.o:F_m19.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccP62OXq.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZ6B5xr.o:F_m19.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the near bounce does not reverse",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "ping-pong reverses at both ends; the mutant walks off the front of the region, which the invariant sweep counts as a cursor outside its region (the gate requires 0 of those).",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjCsorq.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxzTHJd.o:F_m20.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjCsorq.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxzTHJd.o:F_m20.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a stopped cursor restarts at the beginning",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "ONCE means it stops: the gate's once arms read finished=1 on the last frame with a clean clock, its order table asserts a delta past the end leaves the cursor on the last frame, and the invariant sweep forbids any move once the flag is set.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctBV7Yo.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccE52M2M.o:F_m21.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctBV7Yo.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccE52M2M.o:F_m21.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "an off-sheet cursor still gets a neighbour",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "frame 9 of an 8-frame sheet has no neighbours even when an offset reaches back onto it: the gate asks for current 9 layer 2 and current -3 layer 3 and requires -1, and the C twin sweeps current -2..9 against a walk that falls off the sheet.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5CGc2s.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchMVVZs.o:F_m22.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5CGc2s.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchMVVZs.o:F_m22.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the ghost is the frame itself",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "layer 1 is the neighbour, not the current frame - the gate's drawn cell and the atlas's per-cell red field come out of the neighbour's rectangle.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cct7IkGi.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccqRR6DX.o:F_m23.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cct7IkGi.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccqRR6DX.o:F_m23.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the falloff does not fall off",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "opacity/i is the whole law (OnionSkinning.gd:37); the gate's literal sequence 153,76,51,38,30,25,21,19 and the strict fade inequality on the drawn pixel both break.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjEoy9x.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc3vtvmD.o:F_m24.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjEoy9x.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc3vtvmD.o:F_m24.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a layer below one is off instead of full strength",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the header says a layer below 1 answers the descriptor's own opacity; the gate asserts 153 there and the twin asserts it at layer 0 and -6.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PMpfQ.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSiU93i.o:F_m25.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PMpfQ.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSiU93i.o:F_m25.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the tint ignores blue_red",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "blue-red off is the neutral tint that lets coloured art survive a ghost; the gate draws an untinted ghost and requires the source's green and blue to stay, and the twin parses the tint back into its three fields.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccV1vdyH.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJsjRgZ.o:F_m26.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccV1vdyH.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJsjRgZ.o:F_m26.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the past and future tints are swapped",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "Canvas.gd:43-46 tints the past red and the future blue; the direction cue is the point, and both gates read the fields back from the word.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccWx8o5v.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc4fe3GB.o:F_m27.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccWx8o5v.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc4fe3GB.o:F_m27.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the descriptor's layer counts are not the capacity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "asking for layer 4 of a two-layer past would put light on the canvas nobody configured; the gate counts the ghosts drawn around every frame at two settings and the twin counts min(capacity, frames on that side) at both ends of the sheet.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccomEqpy.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccI5fgIk.o:F_m28.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccomEqpy.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccI5fgIk.o:F_m28.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a zero-opacity descriptor still draws",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "opacity 0 is the switch that turns onion skinning off; the gate's off-setting arm and the twin's refusal table both require a 0 return.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccU6dbKQ.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyVnoie.o:F_m29.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccU6dbKQ.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyVnoie.o:F_m29.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the ghost replaces instead of laying over",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "an afterimage is a translucent layer on top of whatever is already on screen; the gate draws the ghost over a lit field and requires the underneath to survive, and the twin compares its own ALPHA-blended hand operation pixel for pixel.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccmnXM8R.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyWSpZY.o:F_m30.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccmnXM8R.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyWSpZY.o:F_m30.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the ghost's strength is the descriptor's opacity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the per-layer falloff has to reach the blit, not the raw setting: the gate's drawn pixel is strictly darker than the solid field and the twin's hand-built op is the layer-2 value 76, not 153.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cco82Hb4.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp8Z1IF.o:F_m31.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cco82Hb4.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp8Z1IF.o:F_m31.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the ghost shows the current frame's rectangle",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the whole point is the neighbour's cells; the gate's atlas puts a different red field in every cell, so a current-frame ghost is a visible wrong number, and the twin names the cell it expects.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccO35Hre.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccOhTLXk.o:F_m32.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccO35Hre.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccOhTLXk.o:F_m32.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a refusing reset reports success",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "reset_at returns 0 exactly when the region does not resolve and falls back to the plain reset; a caller that trusts a 1 would assume it is standing on the tag's origin.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccYaU5cp.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczyVhVZ.o:F_m33.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccYaU5cp.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczyVhVZ.o:F_m33.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a named mode is not honoured",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "cycle and ping-pong are the two shapes a caller picks on purpose - the gate's per-mode 512-entry visit tables and the dispatcher arms break the moment the named mode is rewritten.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccStUYoy.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cckB2voF.o:F_m34.cpp:(.text+0x91): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccStUYoy.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cckB2voF.o:F_m34.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "a stopped clip loops",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the legacy pair still has to mean what it meant: loop off stops, and the gate's legacy-equivalence arms run every (loop, ping_pong) combination against vxpe2d_anim_update.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBh4TcJ.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccnPfPbk.o:F_m35.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBh4TcJ.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccnPfPbk.o:F_m35.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the legacy ping-pong pair wraps instead",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "likewise: ping_pong on reverses at the ends, and the legacy arms compare the two implementations cursor for cursor over a long delta sequence.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw4lmLD.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccG16NL0.o:F_m36.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw4lmLD.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccG16NL0.o:F_m36.cpp:(.text"
+    },
+    {
+      "module": "F",
+      "label": "the far-layer fast path clamps the divisor",
+      "expected_sites": 1,
+      "expected_red": false,
+      "why": "provably neutral, and worth recording because it is the mutant the twin caught in the other direction: for any layer above 255 the divisor is already larger than the largest numerator the descriptor can hold (opacity <= 255 < layer), so the early return and the integer divide below it answer 0 identically. The branch is a documented fast path, not a law - which is exactly why the previous clamp-to-255 spelling of it was a bug (255/255 is 1, not 0) and why this arm is expected green.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJiTzLw.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5oYwtB.o:F_m37.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJiTzLw.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5oYwtB.o:F_m37.cpp:(.text"
+    },
+    {
+      "module": "F2",
+      "label": "the hand-off needs both a mode and a scale",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "naming a cursor mode is enough to leave the legacy path: the gate's dispatcher arms count ten moves and one wrap for a mode-only clip, which the legacy body reads as loop/ping_pong instead.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a named once mode stops even when loop says cycle"
+    },
+    {
+      "module": "F2",
+      "label": "the hand-off never happens",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "every clip then runs the old body, so a named mode, a duration scale and a region are all ignored - the dispatcher arms and the once-stop counts break, and the sampled-atlas clips that do use them would not.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a named once mode stops even when loop says cycle"
+    },
+    {
+      "module": "F2",
+      "label": "the hand-off also runs the legacy body",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "double advance: the cursor moves once under the region law and again under the loop/ping_pong law in the same tick, which the gate's move and wrap counters and the reference cursor both see.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: on the clip's last frame"
+    },
+    {
+      "module": "F2",
+      "label": "the hand-off passes the tag table",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "an untagged update is the whole clip, not its first region; the dispatcher arms walk a clip that has tags and would stop inside tag zero.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: on the clip's last frame"
+    },
+    {
+      "module": "F2",
+      "label": "a finished clip is stepped again",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the stop is meant to be permanent: the gate's order table keeps stepping a finished cursor and requires no move, and its invariant sweep forbids a leak past a stop.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the update guard, not the step helper, is what refuses a finished legacy clip"
+    },
+    {
+      "module": "F2",
+      "label": "the legacy step guard is a constant",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the legacy-equivalence arms feed every delta from 0 to 896 step 7 through vxpe2d_anim_update and against vxpe_anim_step: at 896 ms a 40 ms clip crosses twenty frames in one call, so a four-step guard stops mid-walk and reports a clock the step law has already spent.",
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: loop 0 ping_pong 0 at delta 245: the step law and the legacy body disagree (frame 4 vs 5, elapsed 45 vs 5)"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the duration scale rounds up",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rx_scaled is the quotient split (base/256)*mult + ((base%256)*mult)/256, which is a floor by construction and has no rounding term; the twin sweeps it against the helper for every frame of the table at three scales and then drives the cursor with the numbers it computed.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m0_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m0_src0.o:F99_m0.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m0_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: a zero duration is the frame rate",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rx_base answers one tick for an unset duration and the twin's duration table arms compare all eight frames, including its own zero entry, against the helper.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m1_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m1_src0.o:F99_m1.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m1_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the near end clamps and the far end does not",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 30 resolves every tag in the table against the twin's own clamped pair, so a region that runs to 99 fails before the cursor is ever stepped - and the total-width arm would then count 100 frames.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m2_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m2_src0.o:F99_m2.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m2_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: a reversed region resolves",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 31 requires the refusals to leave from and to untouched, which the twin checks with a sentinel pair it fills before the call.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m3_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m3_src0.o:F99_m3.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m3_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: tag_at is bounded past the count",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin walks the table's own ends: the row at tag_count and the row at 0xFFFF both have to answer NULL, and a widened or narrowed count is graded against the count, not the array.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m4_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m4_src0.o:F99_m4.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m4_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the search stops one row short",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 20 finds every non-null name in the table by the name stored in the table, and the last row is the empty-name tag.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m5_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m5_src0.o:F99_m5.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m5_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: tag lookup case-folds",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin asserts Idle, wal, walks, a trailing space and two names that do not exist all answer -1; a fold collides on the first of those.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m6_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m6_src0.o:F99_m6.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m6_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: an unnamed tag is found",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "index 4 is the null-named row, and the twin asserts that no name ever finds it: Idle, wal, walks, a trailing space, ghost and nothing all answer -1, and each of them reaches row 4 before any match, so the mutant returns 4 where the table says the name does not exist.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m7_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m7_src0.o:F99_m7.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m7_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the per-frame table is ignored",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "RDUR is 40,40,80,40,40,160,40,40 and the twin drives the cursor with deltas taken from its own split product, so a flat 40 desynchronises the walk at the third frame.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m8_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m8_src0.o:F99_m8.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m8_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the frame index clamp is inverted",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rx_base reads frame 0 for an index past the sheet, and arm 41 compares the helper for frames 8 and 999 as well as every frame in range.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m9_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m9_src0.o:F99_m9.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m9_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the cycle does not wrap",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rx_visit's k mod n is the closed form of a wrap and the twin walks each region for 2n+2 visits one exact duration at a time, so a cursor that sticks at the end disagrees on the first wrap.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m10_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m10_src0.o:F99_m10.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m10_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the far bounce does not reverse",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin never reads state->direction: its triangle wave n-1 -|n-1 - (k mod 2n-2)| is the whole reversal, and the period arm additionally demands that exactly 2n-2 advances return the state to its origin.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m11_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m11_src0.o:F99_m11.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m11_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the near bounce does not reverse",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the same from the other end - and the walk would leave the region, which every cursor arm checks against the resolved from/to pair.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m12_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m12_src0.o:F99_m12.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m12_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: a stopped cursor restarts",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rx_visit clamps a terminal cursor at n-1 forever and the twin's `stops` arm requires finished=1 with a clean clock on the last frame, then checks the ticks after it are no-ops.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m13_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m13_src0.o:F99_m13.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m13_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the step guard is a constant",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 51 delivers a whole region's time as one delta - up to 2n+2 durations - and requires the same cursor the frame-by-frame walk reached.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m14_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m14_src0.o:F99_m14.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m14_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the region snap ignores a frame past the end",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 55 steps attack, switches to a region whose origin is behind the cursor and requires the snap; without the near test the cursor keeps its frame and its elapsed time instead.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m15_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m15_src0.o:F99_m15.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m15_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: a one-frame region burns time",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 54 is the editor's own refusal (AnimationTimeline.gd:891-896) and the empty-name tag's region is exactly one frame, so the cursor would keep accumulating and the remainder arm's equality with the whole-delta walk breaks too.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m16_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m16_src0.o:F99_m16.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m16_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: an off-sheet cursor still gets a neighbour",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "this is the arm that found the bug: rx_walk_frame steps one frame at a time and falls off the sheet, so it refuses a current outside 0..count-1, while the mutant resolves current 9 layer 2 back onto frame 7 - the twin sweeps current -2..9 at every layer to the capacity.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m17_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m17_src0.o:F99_m17.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m17_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the falloff rounds instead of truncating",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin grades the same quotient two ways that neither divide: a count of subtractions, and the two-sided floor identity q*i <= opacity < (q+1)*i. A rounded quotient fails the identity's upper half at every layer whose remainder is at least i/2.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m18_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m18_src0.o:F99_m18.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m18_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the descriptor's counts are not the capacity",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 82 counts the ghosts that resolve around every frame of the sheet at the full capacity and at past=future=2, and expects min(2, frames on that side) - a cancelled bound counts to the sheet's end both times.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m19_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m19_src0.o:F99_m19.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m19_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the tint ignores blue_red",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin parses each tint back into 5/6/5-bit fields and requires 31/63/31 when the flag is off; the mutant answers 31/0/0 on the past side.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m20_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m20_src0.o:F99_m20.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m20_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the ghost's rectangle is the current frame",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 81 names the rectangle for layer 2 of frame 5 (cell 3) and the draw arm compares the painted field against a hand-built op for the same cell, so a current-frame ghost is the wrong number in a place the twin can see.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m21_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m21_src0.o:F99_m21.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m21_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: a refusing reset reports success",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the twin asserts reset_at returns 1 for every region it resolves and 0 for one that does not, before it trusts the cursor it left behind.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m22_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m22_src0.o:F99_m22.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m22_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the legacy pair means the opposite",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 60 runs the legacy (loop, ping_pong) combinations through both the step helper and vxpe2d_anim_update and requires them to agree; a stopped clip that starts wrapping disagrees immediately.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m23_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m23_src0.o:F99_m23.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m23_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the legacy ping-pong pair wraps",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "the same arm, on the other half of the pair.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m24_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m24_src0.o:F99_m24.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m24_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the scale default halves the frames",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "rx_dur treats an unset scale as 256 and the twin's cursor walks use it, so a halved default moves every boundary the helper itself reports.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m25_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m25_src0.o:F99_m25.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m25_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    },
+    {
+      "module": "F99",
+      "label": "twin: the ghost replaces instead of laying over",
+      "expected_sites": 1,
+      "expected_red": true,
+      "why": "arm 81 asserts the blend field is ALPHA and arm 82 compares the painted pixels with its own ALPHA op - a COPY op writes a solid cell, which also breaks the strict fade inequality against the solid field.",
+      "status": "build-failed",
+      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m26_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m26_src0.o:F99_m26.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m26_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+    }
+  ]
+}
