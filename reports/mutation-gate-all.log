@@ -190,44 +190,44 @@ CAUGHT        twin: the match helper inverts its answer            FAIL code=12 
 equivalent-expected twin: the empty-band answer is the whole field      
 equivalent-expected twin: the final empty-window test is load-bearing   
 == module F ==
-BUILD-FAIL    the far end of a region is not clamped              
-BUILD-FAIL    a reversed region resolves instead of refusing      
-BUILD-FAIL    the far end refuses instead of clamping             
-BUILD-FAIL    tag lookup case-folds                               
-BUILD-FAIL    an unnamed tag is reachable by name                 
-BUILD-FAIL    tag_at is bounded past the count instead of at it   
-BUILD-FAIL    the search stops one row short                      
-BUILD-FAIL    the per-frame duration table is ignored             
-BUILD-FAIL    the frame index clamp is inverted                   
-BUILD-FAIL    a zero duration reads the frame rate instead of one tick
-BUILD-FAIL    the one-tick floor is dropped                       
-BUILD-FAIL    the duration saturation is dropped                  
-BUILD-FAIL    the scale default is not unity                      
-BUILD-FAIL    the floor of the scale is a round                   
-BUILD-FAIL    the region snap ignores a frame past the end        
-BUILD-FAIL    the snap reverses the cursor                        
-BUILD-FAIL    a one-frame region burns time                       
-BUILD-FAIL    the step guard is a constant                        
-BUILD-FAIL    the cycle does not wrap                             
-BUILD-FAIL    the far bounce does not reverse                     
-BUILD-FAIL    the near bounce does not reverse                    
-BUILD-FAIL    a stopped cursor restarts at the beginning          
-BUILD-FAIL    an off-sheet cursor still gets a neighbour          
-BUILD-FAIL    the ghost is the frame itself                       
-BUILD-FAIL    the falloff does not fall off                       
-BUILD-FAIL    a layer below one is off instead of full strength   
-BUILD-FAIL    the tint ignores blue_red                           
-BUILD-FAIL    the past and future tints are swapped               
-BUILD-FAIL    the descriptor's layer counts are not the capacity  
-BUILD-FAIL    a zero-opacity descriptor still draws               
-BUILD-FAIL    the ghost replaces instead of laying over           
-BUILD-FAIL    the ghost's strength is the descriptor's opacity    
-BUILD-FAIL    the ghost shows the current frame's rectangle       
-BUILD-FAIL    a refusing reset reports success                    
-BUILD-FAIL    a named mode is not honoured                        
-BUILD-FAIL    a stopped clip loops                                
-BUILD-FAIL    the legacy ping-pong pair wraps instead             
-BUILD-FAIL    the far-layer fast path clamps the divisor          
+CAUGHT        the far end of a region is not clamped               FAIL: with the far end clamped to the last frame and the near end left alone
+CAUGHT        a reversed region resolves instead of refusing       FAIL: an origin past the last frame is refused
+CAUGHT        the far end refuses instead of clamping              FAIL: a tag whose end runs off the sheet resolves
+CAUGHT        tag lookup case-folds                                FAIL: compare is exact: case differs, so the tag does not resolve
+CAUGHT        an unnamed tag is reachable by name                  FAIL: the empty string is a name
+CAUGHT        tag_at is bounded past the count instead of at it    FAIL: one past is nothing
+CAUGHT        the search stops one row short                       FAIL: the empty string is a name
+CAUGHT        the per-frame duration table is ignored              FAIL: with no scale set a frame lasts the milliseconds its table says
+CAUGHT        the frame index clamp is inverted                    FAIL: with no scale set a frame lasts the milliseconds its table says
+CAUGHT        a zero duration reads the frame rate instead of one tick FAIL: a zero duration is one tick
+CAUGHT        the one-tick floor is dropped                        FAIL: a 256th of the scale floors both frames to the one-tick minimum: 40 ms -> 
+CAUGHT        the duration saturation is dropped                   FAIL: the widest entry times the widest scale saturates
+CAUGHT        the scale default is not unity                       FAIL: with no scale set a frame lasts the milliseconds its table says
+CAUGHT        the floor of the scale is a round                    FAIL: 40 ms floors to the tick while 160 ms floors from 2.5 to 2: 40 ms -> 1, 16
+CAUGHT        the region snap ignores a frame past the end         FAIL: a cursor outside the new region snaps to its first frame, forwards and fre
+CAUGHT        the snap reverses the cursor                         FAIL: a cursor outside the new region snaps to its first frame, forwards and fre
+CAUGHT        a one-frame region burns time                        FAIL: a one-frame region holds its frame and gains no time
+CAUGHT        the step guard is a constant                         FAIL: cycle at 240 ms: frame 5, elapsed 0
+CAUGHT        the cycle does not wrap                              FAIL: cycle at 480 ms: frame 0, elapsed 0
+CAUGHT        the far bounce does not reverse                      FAIL: ping-pong idle at 200 ms: frame 0, 0 elapsed
+CAUGHT        the near bounce does not reverse                     FAIL: ping-pong idle at 399 ms: frame 1, 39 elapsed
+CAUGHT        a stopped cursor restarts at the beginning           FAIL: once at 160 ms: frame 2, 0 elapsed, finished 1
+CAUGHT        an off-sheet cursor still gets a neighbour           FAIL: an off-sheet cursor has no neighbours, even when an offset reaches back on
+CAUGHT        the ghost is the frame itself                        FAIL: one step back is the previous frame
+CAUGHT        the falloff does not fall off                        FAIL: the falloff is opacity over i
+CAUGHT        a layer below one is off instead of full strength    FAIL: layer below one is the full strength
+CAUGHT        the tint ignores blue_red                            FAIL: with blue-red off a ghost keeps its own colours
+CAUGHT        the past and future tints are swapped                FAIL: the past ghost is red
+CAUGHT        the descriptor's layer counts are not the capacity   FAIL: a layer past the descriptor's own count is not configured
+CAUGHT        a zero-opacity descriptor still draws                FAIL: a fully transparent onion is off
+CAUGHT        the ghost replaces instead of laying over            FAIL: and it composites rather than replaces
+CAUGHT        the ghost's strength is the descriptor's opacity     FAIL: coverage is the falloff at that distance
+CAUGHT        the ghost shows the current frame's rectangle        FAIL: the source rectangle is the neighbour's own cell
+CAUGHT        a refusing reset reports success                     FAIL: reset and region resolution agree on a tag's usability
+CAUGHT        a named mode is not honoured                         FAIL: cycle at 480 ms: frame 0, elapsed 0
+CAUGHT        a stopped clip loops                                 FAIL: loop 0 ping_pong 0 at delta 483: the step law and the legacy body disagree
+CAUGHT        the legacy ping-pong pair wraps instead              FAIL: loop 1 ping_pong 0 at delta 483: the step law and the legacy body disagree
+equivalent-expected the far-layer fast path clamps the divisor          
 == module F2 ==
 CAUGHT        the hand-off needs both a mode and a scale           FAIL: a named once mode stops even when loop says cycle
 CAUGHT        the hand-off never happens                           FAIL: a named once mode stops even when loop says cycle
@@ -236,98 +236,33 @@ CAUGHT        the hand-off passes the tag table                    FAIL: on the 
 CAUGHT        a finished clip is stepped again                     FAIL: the update guard, not the step helper, is what refuses a finished legacy c
 CAUGHT        the legacy step guard is a constant                  FAIL: loop 0 ping_pong 0 at delta 245: the step law and the legacy body disagree
 == module F99 ==
-BUILD-FAIL    twin: the duration scale rounds up                  
-BUILD-FAIL    twin: a zero duration is the frame rate             
-BUILD-FAIL    twin: the near end clamps and the far end does not  
-BUILD-FAIL    twin: a reversed region resolves                    
-BUILD-FAIL    twin: tag_at is bounded past the count              
-BUILD-FAIL    twin: the search stops one row short                
-BUILD-FAIL    twin: tag lookup case-folds                         
-BUILD-FAIL    twin: an unnamed tag is found                       
-BUILD-FAIL    twin: the per-frame table is ignored                
-BUILD-FAIL    twin: the frame index clamp is inverted             
-BUILD-FAIL    twin: the cycle does not wrap                       
-BUILD-FAIL    twin: the far bounce does not reverse               
-BUILD-FAIL    twin: the near bounce does not reverse              
-BUILD-FAIL    twin: a stopped cursor restarts                     
-BUILD-FAIL    twin: the step guard is a constant                  
-BUILD-FAIL    twin: the region snap ignores a frame past the end  
-BUILD-FAIL    twin: a one-frame region burns time                 
-BUILD-FAIL    twin: an off-sheet cursor still gets a neighbour    
-BUILD-FAIL    twin: the falloff rounds instead of truncating      
-BUILD-FAIL    twin: the descriptor's counts are not the capacity  
-BUILD-FAIL    twin: the tint ignores blue_red                     
-BUILD-FAIL    twin: the ghost's rectangle is the current frame    
-BUILD-FAIL    twin: a refusing reset reports success              
-BUILD-FAIL    twin: the legacy pair means the opposite            
-BUILD-FAIL    twin: the legacy ping-pong pair wraps               
-BUILD-FAIL    twin: the scale default halves the frames           
-BUILD-FAIL    twin: the ghost replaces instead of laying over     
+CAUGHT        twin: the duration scale rounds up                   FAIL code=41 ctx=69
+CAUGHT        twin: a zero duration is the frame rate              FAIL code=40 ctx=3
+CAUGHT        twin: the near end clamps and the far end does not   FAIL code=30 ctx=0
+CAUGHT        twin: a reversed region resolves                     FAIL code=31 ctx=4
+CAUGHT        twin: tag_at is bounded past the count               FAIL code=21 ctx=3
+CAUGHT        twin: the search stops one row short                 FAIL code=20 ctx=0
+CAUGHT        twin: tag lookup case-folds                          FAIL code=20 ctx=1
+CAUGHT        twin: an unnamed tag is found                        FAIL code=20 ctx=0
+CAUGHT        twin: the per-frame table is ignored                 FAIL code=40 ctx=1
+CAUGHT        twin: the frame index clamp is inverted              FAIL code=40 ctx=1
+CAUGHT        twin: the cycle does not wrap                        FAIL code=50 ctx=200
+CAUGHT        twin: the far bounce does not reverse                FAIL code=50 ctx=300
+CAUGHT        twin: the near bounce does not reverse               FAIL code=50 ctx=300
+CAUGHT        twin: a stopped cursor restarts                      FAIL code=50 ctx=100
+CAUGHT        twin: the step guard is a constant                   FAIL code=51 ctx=20
+CAUGHT        twin: the region snap ignores a frame past the end   FAIL code=55 ctx=2
+CAUGHT        twin: a one-frame region burns time                  FAIL code=50 ctx=105
+CAUGHT        twin: an off-sheet cursor still gets a neighbour     FAIL code=70 ctx=642
+CAUGHT        twin: the falloff rounds instead of truncating       FAIL code=71 ctx=514
+CAUGHT        twin: the descriptor's counts are not the capacity   FAIL code=80 ctx=2
+CAUGHT        twin: the tint ignores blue_red                      FAIL code=72 ctx=2
+CAUGHT        twin: the ghost's rectangle is the current frame     FAIL code=81 ctx=7
+CAUGHT        twin: a refusing reset reports success               FAIL code=13 ctx=8
+CAUGHT        twin: the legacy pair means the opposite             FAIL code=60 ctx=481
+CAUGHT        twin: the legacy ping-pong pair wraps                FAIL code=60 ctx=481
+CAUGHT        twin: the scale default halves the frames            FAIL code=40 ctx=0
+CAUGHT        twin: the ghost replaces instead of laying over      FAIL code=81 ctx=7
 
-mutations 253  caught 179  surviving gaps 0  pattern misses 65  expected-equivalent 9
-  ! F: the far end of a region is not clamped (build-failed)
-  ! F: a reversed region resolves instead of refusing (build-failed)
-  ! F: the far end refuses instead of clamping (build-failed)
-  ! F: tag lookup case-folds (build-failed)
-  ! F: an unnamed tag is reachable by name (build-failed)
-  ! F: tag_at is bounded past the count instead of at it (build-failed)
-  ! F: the search stops one row short (build-failed)
-  ! F: the per-frame duration table is ignored (build-failed)
-  ! F: the frame index clamp is inverted (build-failed)
-  ! F: a zero duration reads the frame rate instead of one tick (build-failed)
-  ! F: the one-tick floor is dropped (build-failed)
-  ! F: the duration saturation is dropped (build-failed)
-  ! F: the scale default is not unity (build-failed)
-  ! F: the floor of the scale is a round (build-failed)
-  ! F: the region snap ignores a frame past the end (build-failed)
-  ! F: the snap reverses the cursor (build-failed)
-  ! F: a one-frame region burns time (build-failed)
-  ! F: the step guard is a constant (build-failed)
-  ! F: the cycle does not wrap (build-failed)
-  ! F: the far bounce does not reverse (build-failed)
-  ! F: the near bounce does not reverse (build-failed)
-  ! F: a stopped cursor restarts at the beginning (build-failed)
-  ! F: an off-sheet cursor still gets a neighbour (build-failed)
-  ! F: the ghost is the frame itself (build-failed)
-  ! F: the falloff does not fall off (build-failed)
-  ! F: a layer below one is off instead of full strength (build-failed)
-  ! F: the tint ignores blue_red (build-failed)
-  ! F: the past and future tints are swapped (build-failed)
-  ! F: the descriptor's layer counts are not the capacity (build-failed)
-  ! F: a zero-opacity descriptor still draws (build-failed)
-  ! F: the ghost replaces instead of laying over (build-failed)
-  ! F: the ghost's strength is the descriptor's opacity (build-failed)
-  ! F: the ghost shows the current frame's rectangle (build-failed)
-  ! F: a refusing reset reports success (build-failed)
-  ! F: a named mode is not honoured (build-failed)
-  ! F: a stopped clip loops (build-failed)
-  ! F: the legacy ping-pong pair wraps instead (build-failed)
-  ! F: the far-layer fast path clamps the divisor (build-failed)
-  ! F99: twin: the duration scale rounds up (build-failed)
-  ! F99: twin: a zero duration is the frame rate (build-failed)
-  ! F99: twin: the near end clamps and the far end does not (build-failed)
-  ! F99: twin: a reversed region resolves (build-failed)
-  ! F99: twin: tag_at is bounded past the count (build-failed)
-  ! F99: twin: the search stops one row short (build-failed)
-  ! F99: twin: tag lookup case-folds (build-failed)
-  ! F99: twin: an unnamed tag is found (build-failed)
-  ! F99: twin: the per-frame table is ignored (build-failed)
-  ! F99: twin: the frame index clamp is inverted (build-failed)
-  ! F99: twin: the cycle does not wrap (build-failed)
-  ! F99: twin: the far bounce does not reverse (build-failed)
-  ! F99: twin: the near bounce does not reverse (build-failed)
-  ! F99: twin: a stopped cursor restarts (build-failed)
-  ! F99: twin: the step guard is a constant (build-failed)
-  ! F99: twin: the region snap ignores a frame past the end (build-failed)
-  ! F99: twin: a one-frame region burns time (build-failed)
-  ! F99: twin: an off-sheet cursor still gets a neighbour (build-failed)
-  ! F99: twin: the falloff rounds instead of truncating (build-failed)
-  ! F99: twin: the descriptor's counts are not the capacity (build-failed)
-  ! F99: twin: the tint ignores blue_red (build-failed)
-  ! F99: twin: the ghost's rectangle is the current frame (build-failed)
-  ! F99: twin: a refusing reset reports success (build-failed)
-  ! F99: twin: the legacy pair means the opposite (build-failed)
-  ! F99: twin: the legacy ping-pong pair wraps (build-failed)
-  ! F99: twin: the scale default halves the frames (build-failed)
-  ! F99: twin: the ghost replaces instead of laying over (build-failed)
+mutations 253  caught 243  surviving gaps 0  pattern misses 0  expected-equivalent 10
 artifact: reports/mutation-gate/mutation.json

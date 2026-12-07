@@ -8,13 +8,17 @@
  */
 #include "graphics/VxpPalette2D.h"
 
+#include "graphics/VxpBlend2D.h"
+
 #include <stddef.h>
 
 namespace {
 
 /* Each graphics module keeps its own blend helpers; see VxpSpriteFx.cpp and
  * VxpVfx2D.cpp for the same idiom. Sharing them would put a header in the hot
- * include chain of every blit for four inlined lines. */
+ * include chain of every blit for four inlined lines. The modes beyond those
+ * four are not duplicated: they dispatch into VxpBlend2D, so an indexed layer
+ * and an RGB565 layer in the same frame agree on what SCREEN means. */
 inline int clamp_i(int v, int lo, int hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
@@ -81,7 +85,12 @@ inline uint16_t blend565(uint16_t dst, uint16_t src, uint8_t alpha, uint8_t mode
     switch (mode) {
         case VXPE_BLEND_ADD: return add565(dst, src, alpha);
         case VXPE_BLEND_MULTIPLY: return multiply565(dst, src, alpha);
-        default: return alpha565(dst, src, alpha);
+        case VXPE_BLEND_COPY:
+        case VXPE_BLEND_ALPHA: return alpha565(dst, src, alpha);
+        default:
+            /* DARKEN..LUMINOSITY (VXPE_BLEND_DARKEN upward) live in VxpBlend2D so
+             * the indexed and the RGB565 layers share one formula per mode. */
+            return vxpe_blend_cover565(dst, src, mode, alpha);
     }
 }
 
@@ -392,6 +401,20 @@ uint16_t vxpe_pal_shift565(uint16_t color565, int16_t hue_q10,
     s = s * sat_q8 / 256;
     l = l * val_q8 / 256;
     return from_hls(h, s, l);
+}
+
+void vxpe_pal_hls(uint16_t color565, VxpeHls* out) {
+    if (out == nullptr) return;
+    int h, s, l;
+    hls565(color565, h, s, l);
+    out->h_q10 = static_cast<int16_t>(h);
+    out->s = static_cast<uint8_t>(s);
+    out->l = static_cast<uint8_t>(l);
+}
+
+uint16_t vxpe_pal_from_hls(const VxpeHls* hls) {
+    if (hls == nullptr) return 0;
+    return from_hls(hls->h_q10, hls->s, hls->l);
 }
 
 void vxpe_pal_ramp_default(VxpeRamp2D* cfg) {

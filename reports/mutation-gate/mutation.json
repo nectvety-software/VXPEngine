@@ -1,7 +1,7 @@
 {
   "method": "one primitive per run mutated in the module source, the module's regression test rebuilt against the mutant with the host g++ at -std=c++11 -Iinclude, and the run required to exit non-zero",
   "cxx": "C:/msys64/mingw64/bin/g++.exe",
-  "measured_utc": "2026-10-23T11:34:00Z",
+  "measured_utc": "2026-10-27T01:07:48Z",
   "sources": {
     "src/graphics/VxpBlend2D.cpp": "f5a5cc47db4334661fe82c457e5f18072d470a66fcc0aff3831b2450dabbcad0",
     "src/graphics/VxpDitherPattern.cpp": "d3217f0482703855327edf4e735c4396b3eae37cc815b9eeaf9e5214d7e43e06",
@@ -25,11 +25,11 @@
   },
   "totals": {
     "mutations": 253,
-    "caught": 179,
+    "caught": 243,
     "surviving_gaps": 0,
-    "pattern_misses": 65,
-    "build_failures": 65,
-    "expected_equivalent": 9
+    "pattern_misses": 0,
+    "build_failures": 0,
+    "expected_equivalent": 10
   },
   "results": [
     {
@@ -1858,8 +1858,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the gate resolves the tail tag (4..99 of an 8-frame sheet) to 4..7 and sums the table's usable widths to 16 frames; moving the clamp to the near end leaves `to` at 99, so both the width and every cursor comparison past frame 7 read outside the atlas.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccD5UZld.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdelAd8.o:F_m0.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccD5UZld.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdelAd8.o:F_m0.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: with the far end clamped to the last frame and the near end left alone"
     },
     {
       "module": "F",
@@ -1867,8 +1868,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "playing half of the wrong region is worse than not playing: the gate hands a reversed tag to tag_region and to reset_at and requires both to refuse and to leave the caller's from/to untouched.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cclo3Rvn.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw8dIXN.o:F_m1.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cclo3Rvn.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw8dIXN.o:F_m1.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an origin past the last frame is refused"
     },
     {
       "module": "F",
@@ -1876,8 +1878,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "AnimationTimeline.gd:884 clamps with mini(); the gate's tail tag has to resolve to a four-frame region, and refusing it makes the whole tag unplayable.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczXwjMy.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBvEL2r.o:F_m2.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczXwjMy.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBvEL2r.o:F_m2.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a tag whose end runs off the sheet resolves"
     },
     {
       "module": "F",
@@ -1885,8 +1888,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the gate looks up Idle, wal, walks and a trailing space and requires -1 for each; a case-folded compare finds idle for the first and a fold that touches punctuation finds it for the others.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc7SiSGr.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsTEIQ4.o:F_m3.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc7SiSGr.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsTEIQ4.o:F_m3.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: compare is exact: case differs, so the tag does not resolve"
     },
     {
       "module": "F",
@@ -1894,8 +1898,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the table's null-named row is index 4 and the gate asserts no name ever finds it - a caller that gets it back would play a region it never asked for by a name the descriptor does not have.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczBFKhu.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchgjGBC.o:F_m4.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczBFKhu.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchgjGBC.o:F_m4.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the empty string is a name"
     },
     {
       "module": "F",
@@ -1903,8 +1908,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the gate asks for the row at tag_count and at 0xFFFF and requires NULL from both; the off-by-one hands back the row one past the table.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccUUKDoM.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccCtmhXj.o:F_m5.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccUUKDoM.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccCtmhXj.o:F_m5.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: one past is nothing"
     },
     {
       "module": "F",
@@ -1912,8 +1918,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the last row of the table is the empty-name tag, which the gate finds by name and by index, and whose region it plays.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp00ci4.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccHceWA2.o:F_m6.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp00ci4.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccHceWA2.o:F_m6.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the empty string is a name"
     },
     {
       "module": "F",
@@ -1921,8 +1928,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the fixture is uneven (40,40,80,40,40,160,40,40) precisely so a flat read cannot pass: the duration table arms, the multi-frame crossings and the reference cursor all disagree.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSso5pg.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PXGdL.o:F_m7.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSso5pg.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PXGdL.o:F_m7.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: with no scale set a frame lasts the milliseconds its table says"
     },
     {
       "module": "F",
@@ -1930,8 +1938,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "a public helper cannot assume the caller's frame is in range: the gate asks for frame 8 and frame 999 of an 8-frame clip and requires frame 0's duration, and every in-range frame now answers 40.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccwHj5qt.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6qiKiE.o:F_m8.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccwHj5qt.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6qiKiE.o:F_m8.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: with no scale set a frame lasts the milliseconds its table says"
     },
     {
       "module": "F",
@@ -1939,8 +1948,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "zero means unset, and the legacy helper has read it as one tick since it was written; the gate has an explicit zero-duration arm and a 0-duration clip in the reference sweep.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbeVWXA.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbsDShj.o:F_m9.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbeVWXA.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccbsDShj.o:F_m9.cpp:(.text+0"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a zero duration is one tick"
     },
     {
       "module": "F",
@@ -1948,8 +1958,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the header claims a floor of one millisecond so a fast clip can never reach a zero duration and stall the advance loop; the gate's 4 ms frame at scale 1 answers 1, and a zero answer would let the guard burn its iterations without moving the cursor while the reference kept time.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccDCguTF.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdQVr68.o:F_m10.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccDCguTF.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccdQVr68.o:F_m10.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a 256th of the scale floors both frames to the one-tick minimum: 40 ms -> 1, 160 ms -> 1"
     },
     {
       "module": "F",
@@ -1957,8 +1968,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the gate's widest arm is a 65535 ms frame at a large scale, which has to saturate rather than wrap to nothing - a wrapped duration makes the cursor run away through the whole region in one tick.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxfOamF.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccVBDMLV.o:F_m11.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxfOamF.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccVBDMLV.o:F_m11.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the widest entry times the widest scale saturates"
     },
     {
       "module": "F",
@@ -1966,8 +1978,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "0 is the zero-initialised spelling of 1.0x, so every clip written before this module halves its own frame times under the mutant - the legacy duration table and the sprite-forge frame timings both break.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxRwJ6N.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccAdqKAA.o:F_m12.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxRwJ6N.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccAdqKAA.o:F_m12.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: with no scale set a frame lasts the milliseconds its table says"
     },
     {
       "module": "F",
@@ -1975,8 +1988,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the gate's reference duration is a uint64 divide by 256 and it sweeps every frame against every scale in a table, so a rounding-up core disagrees on the first setting whose low byte is 128 or more.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccj0Ro5T.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchsAnoe.o:F_m13.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccj0Ro5T.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchsAnoe.o:F_m13.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: 40 ms floors to the tick while 160 ms floors from 2.5 to 2: 40 ms -> 1, 160 ms -> 2"
     },
     {
       "module": "F",
@@ -1984,8 +1998,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the gate steps attack (6..7) then switches to idle (0..2) with 12 ms and requires frame 0; the mutant leaves the cursor at 7 and reports 12 ms against a frame nobody is on.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6b4hI1.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsay3dV.o:F_m14.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc6b4hI1.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccsay3dV.o:F_m14.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a cursor outside the new region snaps to its first frame, forwards and fresh"
     },
     {
       "module": "F",
@@ -1993,8 +2008,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "a new region plays forwards from its first frame; the gate reads state->direction after a switch, and a ping-pong region's next tick would bounce off its own origin.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccuAi0V0.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBjDgZr.o:F_m15.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccuAi0V0.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBjDgZr.o:F_m15.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a cursor outside the new region snaps to its first frame, forwards and fresh"
     },
     {
       "module": "F",
@@ -2002,8 +2018,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "AnimationTimeline.gd:891-896 refuses to play a single-frame animation; the mutant falls through, so the cursor keeps the elapsed time and the gate's hold-and-gain-nothing arm sees a clock that runs on a frame with nowhere to go.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccETY307.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cciWRTp5.o:F_m16.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccETY307.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cciWRTp5.o:F_m16.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a one-frame region holds its frame and gains no time"
     },
     {
       "module": "F",
@@ -2011,8 +2028,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "one tick can cross the whole region: the gate feeds a 16 ms delta to a 4 ms clip and counts four frames, and its reference cursor does the same over 2488 arms - a four-step guard stops mid-region and leaves the clock carrying time the reference spent.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZbHsE9.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccTJsH7J.o:F_m17.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZbHsE9.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccTJsH7J.o:F_m17.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: cycle at 240 ms: frame 5, elapsed 0"
     },
     {
       "module": "F",
@@ -2020,8 +2038,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the last frame of a cycling region has to return to the first; the gate's wrap counters (exactly one wrap for a ten-step walk) and its triangle-wave reference both stop at the end instead.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctLw6pk.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZHXolD.o:F_m18.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctLw6pk.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZHXolD.o:F_m18.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: cycle at 480 ms: frame 0, elapsed 0"
     },
     {
       "module": "F",
@@ -2029,8 +2048,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the reversal at the far end is what makes ping-pong a triangle: the mutant walks one step back and then forwards again, oscillating on the last two frames, which the 512-entry REF_SEQ visit table and the periodicity arms both reject.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccP62OXq.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZ6B5xr.o:F_m19.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccP62OXq.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccZ6B5xr.o:F_m19.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: ping-pong idle at 200 ms: frame 0, 0 elapsed"
     },
     {
       "module": "F",
@@ -2038,8 +2058,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "ping-pong reverses at both ends; the mutant walks off the front of the region, which the invariant sweep counts as a cursor outside its region (the gate requires 0 of those).",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjCsorq.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxzTHJd.o:F_m20.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjCsorq.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccxzTHJd.o:F_m20.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: ping-pong idle at 399 ms: frame 1, 39 elapsed"
     },
     {
       "module": "F",
@@ -2047,8 +2068,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "ONCE means it stops: the gate's once arms read finished=1 on the last frame with a clean clock, its order table asserts a delta past the end leaves the cursor on the last frame, and the invariant sweep forbids any move once the flag is set.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctBV7Yo.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccE52M2M.o:F_m21.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cctBV7Yo.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccE52M2M.o:F_m21.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: once at 160 ms: frame 2, 0 elapsed, finished 1"
     },
     {
       "module": "F",
@@ -2056,8 +2078,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "frame 9 of an 8-frame sheet has no neighbours even when an offset reaches back onto it: the gate asks for current 9 layer 2 and current -3 layer 3 and requires -1, and the C twin sweeps current -2..9 against a walk that falls off the sheet.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5CGc2s.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchMVVZs.o:F_m22.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5CGc2s.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cchMVVZs.o:F_m22.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: an off-sheet cursor has no neighbours, even when an offset reaches back onto the sheet"
     },
     {
       "module": "F",
@@ -2065,8 +2088,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "layer 1 is the neighbour, not the current frame - the gate's drawn cell and the atlas's per-cell red field come out of the neighbour's rectangle.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cct7IkGi.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccqRR6DX.o:F_m23.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cct7IkGi.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccqRR6DX.o:F_m23.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: one step back is the previous frame"
     },
     {
       "module": "F",
@@ -2074,8 +2098,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "opacity/i is the whole law (OnionSkinning.gd:37); the gate's literal sequence 153,76,51,38,30,25,21,19 and the strict fade inequality on the drawn pixel both break.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjEoy9x.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc3vtvmD.o:F_m24.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccjEoy9x.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc3vtvmD.o:F_m24.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the falloff is opacity over i"
     },
     {
       "module": "F",
@@ -2083,8 +2108,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the header says a layer below 1 answers the descriptor's own opacity; the gate asserts 153 there and the twin asserts it at layer 0 and -6.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PMpfQ.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSiU93i.o:F_m25.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc2PMpfQ.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccSiU93i.o:F_m25.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: layer below one is the full strength"
     },
     {
       "module": "F",
@@ -2092,8 +2118,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "blue-red off is the neutral tint that lets coloured art survive a ghost; the gate draws an untinted ghost and requires the source's green and blue to stay, and the twin parses the tint back into its three fields.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccV1vdyH.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJsjRgZ.o:F_m26.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccV1vdyH.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJsjRgZ.o:F_m26.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: with blue-red off a ghost keeps its own colours"
     },
     {
       "module": "F",
@@ -2101,8 +2128,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "Canvas.gd:43-46 tints the past red and the future blue; the direction cue is the point, and both gates read the fields back from the word.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccWx8o5v.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc4fe3GB.o:F_m27.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccWx8o5v.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc4fe3GB.o:F_m27.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the past ghost is red"
     },
     {
       "module": "F",
@@ -2110,8 +2138,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "asking for layer 4 of a two-layer past would put light on the canvas nobody configured; the gate counts the ghosts drawn around every frame at two settings and the twin counts min(capacity, frames on that side) at both ends of the sheet.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccomEqpy.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccI5fgIk.o:F_m28.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccomEqpy.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccI5fgIk.o:F_m28.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a layer past the descriptor's own count is not configured"
     },
     {
       "module": "F",
@@ -2119,8 +2148,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "opacity 0 is the switch that turns onion skinning off; the gate's off-setting arm and the twin's refusal table both require a 0 return.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccU6dbKQ.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyVnoie.o:F_m29.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccU6dbKQ.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyVnoie.o:F_m29.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: a fully transparent onion is off"
     },
     {
       "module": "F",
@@ -2128,8 +2158,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "an afterimage is a translucent layer on top of whatever is already on screen; the gate draws the ghost over a lit field and requires the underneath to survive, and the twin compares its own ALPHA-blended hand operation pixel for pixel.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccmnXM8R.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyWSpZY.o:F_m30.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccmnXM8R.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccyWSpZY.o:F_m30.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: and it composites rather than replaces"
     },
     {
       "module": "F",
@@ -2137,8 +2168,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the per-layer falloff has to reach the blit, not the raw setting: the gate's drawn pixel is strictly darker than the solid field and the twin's hand-built op is the layer-2 value 76, not 153.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cco82Hb4.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp8Z1IF.o:F_m31.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cco82Hb4.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccp8Z1IF.o:F_m31.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: coverage is the falloff at that distance"
     },
     {
       "module": "F",
@@ -2146,8 +2178,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the whole point is the neighbour's cells; the gate's atlas puts a different red field in every cell, so a current-frame ghost is a visible wrong number, and the twin names the cell it expects.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccO35Hre.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccOhTLXk.o:F_m32.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccO35Hre.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccOhTLXk.o:F_m32.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: the source rectangle is the neighbour's own cell"
     },
     {
       "module": "F",
@@ -2155,8 +2188,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "reset_at returns 0 exactly when the region does not resolve and falls back to the plain reset; a caller that trusts a 1 would assume it is standing on the tag's origin.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccYaU5cp.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczyVhVZ.o:F_m33.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccYaU5cp.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cczyVhVZ.o:F_m33.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: reset and region resolution agree on a tag's usability"
     },
     {
       "module": "F",
@@ -2164,8 +2198,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "cycle and ping-pong are the two shapes a caller picks on purpose - the gate's per-mode 512-entry visit tables and the dispatcher arms break the moment the named mode is rewritten.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccStUYoy.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cckB2voF.o:F_m34.cpp:(.text+0x91): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccStUYoy.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cckB2voF.o:F_m34.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: cycle at 480 ms: frame 0, elapsed 0"
     },
     {
       "module": "F",
@@ -2173,8 +2208,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the legacy pair still has to mean what it meant: loop off stops, and the gate's legacy-equivalence arms run every (loop, ping_pong) combination against vxpe2d_anim_update.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBh4TcJ.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccnPfPbk.o:F_m35.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccBh4TcJ.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccnPfPbk.o:F_m35.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: loop 0 ping_pong 0 at delta 483: the step law and the legacy body disagree (frame 7 vs 0, elapsed 0 vs 3)"
     },
     {
       "module": "F",
@@ -2182,8 +2218,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "likewise: ping_pong on reverses at the ends, and the legacy arms compare the two implementations cursor for cursor over a long delta sequence.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw4lmLD.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccG16NL0.o:F_m36.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccw4lmLD.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccG16NL0.o:F_m36.cpp:(.text"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL: loop 1 ping_pong 0 at delta 483: the step law and the legacy body disagree (frame 0 vs 6, elapsed 3 vs 3)"
     },
     {
       "module": "F",
@@ -2191,8 +2228,9 @@
       "expected_sites": 1,
       "expected_red": false,
       "why": "provably neutral, and worth recording because it is the mutant the twin caught in the other direction: for any layer above 255 the divisor is already larger than the largest numerator the descriptor can hold (opacity <= 255 < layer), so the early return and the integer divide below it answer 0 identically. The branch is a documented fast path, not a law - which is exactly why the previous clamp-to-255 spelling of it was a bug (255/255 is 1, not 0) and why this arm is expected green.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJiTzLw.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5oYwtB.o:F_m37.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\ccJiTzLw.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; C:\\Users\\DOXUAN~1\\AppData\\Local\\Temp\\cc5oYwtB.o:F_m37.cpp:(.text"
+      "status": "survived",
+      "occurrences": 1,
+      "first_failure": ""
     },
     {
       "module": "F2",
@@ -2260,8 +2298,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "rx_scaled is the quotient split (base/256)*mult + ((base%256)*mult)/256, which is a floor by construction and has no rounding term; the twin sweeps it against the helper for every frame of the table at three scales and then drives the cursor with the numbers it computed.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m0_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m0_src0.o:F99_m0.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m0_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=41 ctx=69"
     },
     {
       "module": "F99",
@@ -2269,8 +2308,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "rx_base answers one tick for an unset duration and the twin's duration table arms compare all eight frames, including its own zero entry, against the helper.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m1_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m1_src0.o:F99_m1.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m1_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=40 ctx=3"
     },
     {
       "module": "F99",
@@ -2278,8 +2318,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 30 resolves every tag in the table against the twin's own clamped pair, so a region that runs to 99 fails before the cursor is ever stepped - and the total-width arm would then count 100 frames.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m2_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m2_src0.o:F99_m2.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m2_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=30 ctx=0"
     },
     {
       "module": "F99",
@@ -2287,8 +2328,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 31 requires the refusals to leave from and to untouched, which the twin checks with a sentinel pair it fills before the call.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m3_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m3_src0.o:F99_m3.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m3_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=31 ctx=4"
     },
     {
       "module": "F99",
@@ -2296,8 +2338,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the twin walks the table's own ends: the row at tag_count and the row at 0xFFFF both have to answer NULL, and a widened or narrowed count is graded against the count, not the array.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m4_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m4_src0.o:F99_m4.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m4_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=21 ctx=3"
     },
     {
       "module": "F99",
@@ -2305,8 +2348,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 20 finds every non-null name in the table by the name stored in the table, and the last row is the empty-name tag.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m5_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m5_src0.o:F99_m5.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m5_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=20 ctx=0"
     },
     {
       "module": "F99",
@@ -2314,8 +2358,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the twin asserts Idle, wal, walks, a trailing space and two names that do not exist all answer -1; a fold collides on the first of those.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m6_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m6_src0.o:F99_m6.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m6_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=20 ctx=1"
     },
     {
       "module": "F99",
@@ -2323,8 +2368,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "index 4 is the null-named row, and the twin asserts that no name ever finds it: Idle, wal, walks, a trailing space, ghost and nothing all answer -1, and each of them reaches row 4 before any match, so the mutant returns 4 where the table says the name does not exist.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m7_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m7_src0.o:F99_m7.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m7_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=20 ctx=0"
     },
     {
       "module": "F99",
@@ -2332,8 +2378,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "RDUR is 40,40,80,40,40,160,40,40 and the twin drives the cursor with deltas taken from its own split product, so a flat 40 desynchronises the walk at the third frame.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m8_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m8_src0.o:F99_m8.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m8_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=40 ctx=1"
     },
     {
       "module": "F99",
@@ -2341,8 +2388,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "rx_base reads frame 0 for an index past the sheet, and arm 41 compares the helper for frames 8 and 999 as well as every frame in range.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m9_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m9_src0.o:F99_m9.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m9_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/repo"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=40 ctx=1"
     },
     {
       "module": "F99",
@@ -2350,8 +2398,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "rx_visit's k mod n is the closed form of a wrap and the twin walks each region for 2n+2 visits one exact duration at a time, so a cursor that sticks at the end disagrees on the first wrap.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m10_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m10_src0.o:F99_m10.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m10_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=50 ctx=200"
     },
     {
       "module": "F99",
@@ -2359,8 +2408,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the twin never reads state->direction: its triangle wave n-1 -|n-1 - (k mod 2n-2)| is the whole reversal, and the period arm additionally demands that exactly 2n-2 advances return the state to its origin.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m11_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m11_src0.o:F99_m11.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m11_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=50 ctx=300"
     },
     {
       "module": "F99",
@@ -2368,8 +2418,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the same from the other end - and the walk would leave the region, which every cursor arm checks against the resolved from/to pair.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m12_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m12_src0.o:F99_m12.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m12_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=50 ctx=300"
     },
     {
       "module": "F99",
@@ -2377,8 +2428,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "rx_visit clamps a terminal cursor at n-1 forever and the twin's `stops` arm requires finished=1 with a clean clock on the last frame, then checks the ticks after it are no-ops.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m13_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m13_src0.o:F99_m13.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m13_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=50 ctx=100"
     },
     {
       "module": "F99",
@@ -2386,8 +2438,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 51 delivers a whole region's time as one delta - up to 2n+2 durations - and requires the same cursor the frame-by-frame walk reached.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m14_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m14_src0.o:F99_m14.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m14_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=51 ctx=20"
     },
     {
       "module": "F99",
@@ -2395,8 +2448,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 55 steps attack, switches to a region whose origin is behind the cursor and requires the snap; without the near test the cursor keeps its frame and its elapsed time instead.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m15_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m15_src0.o:F99_m15.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m15_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=55 ctx=2"
     },
     {
       "module": "F99",
@@ -2404,8 +2458,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 54 is the editor's own refusal (AnimationTimeline.gd:891-896) and the empty-name tag's region is exactly one frame, so the cursor would keep accumulating and the remainder arm's equality with the whole-delta walk breaks too.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m16_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m16_src0.o:F99_m16.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m16_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=50 ctx=105"
     },
     {
       "module": "F99",
@@ -2413,8 +2468,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "this is the arm that found the bug: rx_walk_frame steps one frame at a time and falls off the sheet, so it refuses a current outside 0..count-1, while the mutant resolves current 9 layer 2 back onto frame 7 - the twin sweeps current -2..9 at every layer to the capacity.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m17_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m17_src0.o:F99_m17.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m17_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=70 ctx=642"
     },
     {
       "module": "F99",
@@ -2422,8 +2478,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the twin grades the same quotient two ways that neither divide: a count of subtractions, and the two-sided floor identity q*i <= opacity < (q+1)*i. A rounded quotient fails the identity's upper half at every layer whose remainder is at least i/2.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m18_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m18_src0.o:F99_m18.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m18_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=71 ctx=514"
     },
     {
       "module": "F99",
@@ -2431,8 +2488,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 82 counts the ghosts that resolve around every frame of the sheet at the full capacity and at past=future=2, and expects min(2, frames on that side) - a cancelled bound counts to the sheet's end both times.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m19_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m19_src0.o:F99_m19.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m19_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=80 ctx=2"
     },
     {
       "module": "F99",
@@ -2440,8 +2498,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the twin parses each tint back into 5/6/5-bit fields and requires 31/63/31 when the flag is off; the mutant answers 31/0/0 on the past side.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m20_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m20_src0.o:F99_m20.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m20_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=72 ctx=2"
     },
     {
       "module": "F99",
@@ -2449,8 +2508,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 81 names the rectangle for layer 2 of frame 5 (cell 3) and the draw arm compares the painted field against a hand-built op for the same cell, so a current-frame ghost is the wrong number in a place the twin can see.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m21_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m21_src0.o:F99_m21.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m21_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=81 ctx=7"
     },
     {
       "module": "F99",
@@ -2458,8 +2518,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the twin asserts reset_at returns 1 for every region it resolves and 0 for one that does not, before it trusts the cursor it left behind.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m22_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m22_src0.o:F99_m22.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m22_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=13 ctx=8"
     },
     {
       "module": "F99",
@@ -2467,8 +2528,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 60 runs the legacy (loop, ping_pong) combinations through both the step helper and vxpe2d_anim_update and requires them to agree; a stopped clip that starts wrapping disagrees immediately.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m23_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m23_src0.o:F99_m23.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m23_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=60 ctx=481"
     },
     {
       "module": "F99",
@@ -2476,8 +2538,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "the same arm, on the other half of the pair.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m24_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m24_src0.o:F99_m24.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m24_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=60 ctx=481"
     },
     {
       "module": "F99",
@@ -2485,8 +2548,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "rx_dur treats an unset scale as 256 and the twin's cursor walks use it, so a halved default moves every boundary the helper itself reports.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m25_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m25_src0.o:F99_m25.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m25_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=40 ctx=0"
     },
     {
       "module": "F99",
@@ -2494,8 +2558,9 @@
       "expected_sites": 1,
       "expected_red": true,
       "why": "arm 81 asserts the blend field is ALPHA and arm 82 compares the painted pixels with its own ALPHA op - a COPY op writes a solid cell, which also breaks the strict fade inequality against the solid field.",
-      "status": "build-failed",
-      "stderr": "C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m26_src6.o:VxpAnim2D.cpp:(.text+0x81): multiple definition of `vxpe_anim_tag_find'; D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m26_src0.o:F99_m26.cpp:(.text+0x81): first defined here\nC:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: D:/MRE/VXPEngine/reports/mutation-gate/_scratch/F99_m26_src6.o:VxpAnim2D.cpp:(.text+0x190): multiple definition of `vxpe_anim_tag_at'; D:/MRE/VXPEngine/"
+      "status": "caught",
+      "occurrences": 1,
+      "first_failure": "FAIL code=81 ctx=7"
     }
   ]
 }

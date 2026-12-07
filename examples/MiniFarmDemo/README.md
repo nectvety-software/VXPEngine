@@ -19,6 +19,7 @@ self-contained after creation. Build-time tools use Python standard library only
 - ScrollPane + List inventory
 - fixed particle pool
 - mutable tile gameplay (hoe / seed / harvest / water)
+- keep-screen-on wrapper (`platforms/VxpPower.h`): green pip top-right, LSK toggles it
 
 ## Controls
 
@@ -26,6 +27,7 @@ self-contained after creation. Build-time tools use Python standard library only
 - 5 / OK: use selected tool on tile in front
 - 0: next tool
 - 1: open inventory
+- Left softkey: toggle keep-screen-on (pip goes green/grey)
 - Inventory: Up/Down select, 5/OK activate, 1/Back close
 - Back: exit
 

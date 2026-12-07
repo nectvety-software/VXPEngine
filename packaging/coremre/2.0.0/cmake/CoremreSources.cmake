@@ -13,7 +13,14 @@ set(COREMRE_SOURCES
   ${_COREMRE_ROOT}/src/graphics/FontManager.cpp
   ${_COREMRE_ROOT}/src/graphics/StaticTilemapLayerCache.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpRender2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpAnim2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpBlend2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpDitherPattern.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpToneMap2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpOutline2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpReplace2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpPalette2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpPosterize2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpSubpix2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpSurface2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpColorGrade.cpp
@@ -32,6 +39,8 @@ set(COREMRE_SOURCES
   ${_COREMRE_ROOT}/src/graphics/VxpStory2D.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpPixelFont.cpp
   ${_COREMRE_ROOT}/src/graphics/VxpVfx2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpHomestead2D.cpp
+  ${_COREMRE_ROOT}/src/graphics/VxpFixedQ14.cpp
   ${_COREMRE_ROOT}/src/action2d/VxpTilemap2D.cpp
   ${_COREMRE_ROOT}/src/action2d/VxpCamera2D.cpp
   ${_COREMRE_ROOT}/src/action2d/VxpBody2D.cpp
@@ -75,4 +84,5 @@ set(COREMRE_SOURCES
   ${_COREMRE_ROOT}/src/physics/TilePixelCollision.cpp
   ${_COREMRE_ROOT}/src/platforms/PlatformCapabilities.cpp
   ${_COREMRE_ROOT}/src/platforms/PlatformLog.cpp
+  ${_COREMRE_ROOT}/src/platforms/VxpPower.cpp
 )

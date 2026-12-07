@@ -24,6 +24,10 @@ it - then measures the resulting object's sections:
     allowed, because it is relocated once and read-only after that.
   * an optional per-source rodata budget fails the gate when a module grows its
     tables past what the docs promise.
+  * the object's undefined symbols are read with objdump's sibling `nm`, and a
+    soft-float helper fails the gate. The integer modules compile with no FPU and
+    no float source, so a `__aeabi_f*` / `__aeabi_d*` entry means a float crept
+    into a render path - the one regression the section sizes cannot see.
 
 Usage:
     python reports/harness_arm_core_gate.py
@@ -54,23 +58,51 @@ OUT_DIR = os.path.join(REPO, "reports", "arm-core-gate")
 
 ARM_GXX_DEFAULT = "C:/msys64/mingw64/bin/arm-none-eabi-g++.exe"
 OBJDUMP_DEFAULT = "C:/msys64/mingw64/bin/arm-none-eabi-objdump.exe"
+NM_DEFAULT = "C:/msys64/mingw64/bin/arm-none-eabi-nm.exe"
 
 # The sample whose toolchain file is treated as the device-build contract.
 TOOLCHAIN_SAMPLE = os.path.join("examples", "VampireVeilDemo", ".vxpe", "cmake",
                                 "toolchain-arm-none-eabi.cmake")
 
 # source -> max rodata bytes the docs promise for that module (None = unbounded)
+#
+# Năm module Pixelorama đo được rodata = 0 trên ARMv5TE (bảng half-extent của
+# outline là ba phép tính per-row, không phải table; posterise/replace/anim cũng
+# vậy), nên ngân sách của chúng là 0: thêm một bảng LUT vào đó phải là một quyết
+# định có tài liệu, không phải một refactor im lặng.
 SOURCES = {
     "src/graphics/VxpBlend2D.cpp": 384,
     "src/graphics/VxpDitherPattern.cpp": 384,
+    "src/graphics/VxpToneMap2D.cpp": 0,
+    "src/graphics/VxpPosterize2D.cpp": 0,
+    "src/graphics/VxpOutline2D.cpp": 0,
+    "src/graphics/VxpReplace2D.cpp": 0,
+    "src/graphics/VxpAnim2D.cpp": 0,
     "src/graphics/VxpPalette2D.cpp": None,
     "src/graphics/VxpRender2D.cpp": None,
     "src/graphics/VxpSubpix2D.cpp": None,
     "src/graphics/VxpSurface2D.cpp": None,
+    "src/graphics/VxpFixedQ14.cpp": 512,  # the 256-entry int16 sine LUT
 }
 
 CXX_FLAGS_RE = re.compile(r'set\(CMAKE_CXX_FLAGS\s+"([^"]+)"')
 VAR_RE = re.compile(r'\$\{([A-Za-z0-9_]+)\}')
+
+# Soft-float entry points: the aeabi float/double helpers, the int->float
+# converters, and libgcc's generic __addsf3/__divdf3 style names. Integer
+# helpers (__aeabi_lmul, __aeabi_idiv, mem*/unwind*) deliberately do not match.
+FLOAT_SYMBOL_RE = re.compile(
+    r"^(?:__aeabi_f|__aeabi_d|__aeabi_[a-z0-9_]+2[fd]$|__aeabi_[fd]2"
+    r"|__(?:add|sub|mul|div|neg|eq|cmp|unord|float|fix|flt)(?:sf|df|tf|xf)[0-9]*$)")
+
+
+def undefined_symbols(nm, obj):
+    proc = subprocess.Popen([nm, "-u", obj], stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, universal_newlines=True)
+    out = proc.communicate()[0]
+    if proc.returncode != 0:
+        raise RuntimeError("%s -u %s exited %d" % (nm, obj, proc.returncode))
+    return [line.split()[-1] for line in out.splitlines() if line.split()]
 
 
 def sha256(path):
@@ -149,6 +181,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cxx", default=ARM_GXX_DEFAULT)
     ap.add_argument("--objdump", default=OBJDUMP_DEFAULT)
+    ap.add_argument("--nm", default=NM_DEFAULT)
     ap.add_argument("--out", default=OUT_DIR)
     args = ap.parse_args()
 
@@ -189,7 +222,14 @@ def main():
             continue
         sizes = section_sizes(args.objdump, obj)
         entry["sections"] = sizes
+        symbols = undefined_symbols(args.nm, obj)
+        floats = sorted(s for s in symbols if FLOAT_SYMBOL_RE.match(s))
+        entry["undefined"] = symbols
+        entry["float_symbols"] = floats
         problems = []
+        if floats:
+            problems.append("soft-float symbols in the undefined list: "
+                            + ", ".join(floats))
         if sizes["data"]:
             problems.append(".data is %d bytes; render modules must hold no "
                             "mutable state" % sizes["data"])
@@ -206,10 +246,10 @@ def main():
         else:
             entry["status"] = "ok"
         results.append(entry)
-        print("%-4s %s  text=%d rodata=%d data=%d bss=%d drelro=%d warn=%d"
+        print("%-4s %s  text=%d rodata=%d data=%d bss=%d drelro=%d warn=%d flt=%d"
               % ("PASS" if not problems else "FAIL", rel, sizes["text"],
                  sizes["rodata"], sizes["data"], sizes["bss"],
-                 sizes["data_rel_ro"], entry["warnings"]))
+                 sizes["data_rel_ro"], entry["warnings"], len(floats)))
         for p in problems:
             print("      ! %s" % p)
 

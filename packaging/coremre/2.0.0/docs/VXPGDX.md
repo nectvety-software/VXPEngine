@@ -376,3 +376,35 @@ Evidence, timings and the contact sheet:
 C-API targets plus the `vxpe_pixelart_sheet` fixture in
 `engine/coremre/tests`, driven by `reports/harness_pixelart_sheet.py`; the
 survey re-runs with `reports/harness_pixeljoint_survey.py`.
+
+## Pixelorama effects (blend modes, dither library, tone map, outline, recolour, animation)
+
+Six more headers port the effects an artist applies *after* the drawing exists,
+from a pinned clone of Pixelorama (`4d1c3289`, MIT — every fact and its source
+file digest lives in `reports/pixelorama-survey/survey.json`):
+
+- `graphics/VxpBlend2D.h` — 21 layer blend modes as integer RGB565, from the
+  editor's 22-case shader switch. `vxpe_blend565` is the formula,
+  `vxpe_blend_cover565` adds the coverage composite, and four rectangle entry
+  points take either storage form with or without an explicit dither matrix. The
+  three cases that need a per-pixel destination alpha stay documented as absent.
+- `graphics/VxpDitherPattern.h` — the four shipped Bayer matrices as byte
+  thresholds plus an authored-matrix entry point, because upstream's library is
+  a directory, not a constant. Tiling is a mask on screen coordinates and
+  ownership is `>=`, both of which are phase, not taste.
+- `graphics/VxpToneMap2D.h` — gradient map (Rec.709 luma, point-sampled ramp),
+  its palette form, and the posterise with the shader's 2x2 ordered offset.
+- `graphics/VxpOutline2D.h` — outline (diamond/circle/square, `inside`,
+  `keep_border_only`) and drop shadow, over the RGB565 and indexed sprite forms
+  with the same coverage predicate their blits use.
+- `graphics/VxpReplace2D.h` — the editor's per-channel tolerance box, priced
+  three ways: rectangle pass, palette pass, index pass.
+- `graphics/VxpAnim2D.h` — named frame regions, the three cursor modes, a Q8.8
+  duration scale and onion skinning with the `opacity / i` falloff.
+
+Evidence, timings and the eight-panel contact sheet:
+[PIXELORAMA_TECHNIQUE.md](PIXELORAMA_TECHNIQUE.md). Gates: the
+`vxpe_blend2d_*`, `vxpe_dither_pattern_*`, `vxpe_tonemap2d_*`, `vxpe_outline2d_*`,
+`vxpe_replace2d_*` and `vxpe_anim2d_*` regression and C-API targets, plus the
+`vxpe_pixelorama_sheet` fixture driven by `reports/harness_pixelorama_sheet.py`;
+the survey re-runs with `reports/harness_pixelorama_survey.py`.

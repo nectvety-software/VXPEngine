@@ -46,6 +46,9 @@ add_library(vxpgdx_test_runtime STATIC
     "${CORE_DIR}/src/action2d/VxpCombat2D.cpp"
     "${CORE_DIR}/src/action2d/VxpInputMap2D.cpp"
     "${CORE_DIR}/src/action2d/VxpHud2D.cpp"
+    "${CORE_DIR}/src/graphics/VxpFixedQ14.cpp"
+    "${CORE_DIR}/src/graphics/VxpHomestead2D.cpp"
+    "${CORE_DIR}/src/platforms/VxpPower.cpp"
 )
 target_include_directories(vxpgdx_test_runtime PUBLIC "${CORE_DIR}/include")
 target_compile_features(vxpgdx_test_runtime PUBLIC cxx_std_17)
@@ -421,6 +424,13 @@ add_executable(vxpe_pixelart_sheet vxpe_pixelart_sheet.cpp)
 target_link_libraries(vxpe_pixelart_sheet PRIVATE vxpgdx_test_runtime)
 target_compile_options(vxpe_pixelart_sheet PRIVATE -Wall -Wextra)
 
+# Pixelorama module contact sheet (A-F). Same deal as the pixel-art sheet: out of
+# CTest because it writes an image, and reports/harness_pixelorama_sheet.py owns
+# the build, the run, the PPM-to-PNG conversion and the invariants in its own log.
+add_executable(vxpe_pixelorama_sheet vxpe_pixelorama_sheet.cpp)
+target_link_libraries(vxpe_pixelorama_sheet PRIVATE vxpgdx_test_runtime)
+target_compile_options(vxpe_pixelorama_sheet PRIVATE -Wall -Wextra)
+
 add_executable(vxpe_posterize2d_regression vxpe_posterize2d_regression.cpp)
 target_link_libraries(vxpe_posterize2d_regression PRIVATE vxpgdx_test_runtime)
 add_test(NAME vxpe_posterize2d_runtime COMMAND vxpe_posterize2d_regression)
@@ -434,3 +444,48 @@ endif()
 
 add_executable(vxpe_posterize2d_lab vxpe_posterize2d_lab.cpp)
 target_link_libraries(vxpe_posterize2d_lab PRIVATE vxpgdx_test_runtime)
+
+# Integer Q14 trigonometry and 3x3 matrices, the math a no-FPU renderer needs and
+# the table three call sites used to hand-roll. The runtime gate re-derives the
+# five-term series, measures it against libm, and also rebuilds the rejected
+# three-term variant to prove the accuracy bound still bites.
+add_executable(vxpe_q14_regression vxpe_q14_regression.cpp)
+target_link_libraries(vxpe_q14_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_q14_runtime COMMAND vxpe_q14_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_q14_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_q14_c_api vxpe_q14_c_api.c)
+set_target_properties(vxpe_q14_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_q14_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_q14_c_api COMMAND vxpe_q14_c_api)
+
+# Keep-screen-on policy around vm_switch_power_saving_mode. The platform call is
+# a recording fake, so the gate pins the event sequence (CREATE, INACTIVE,
+# ACTIVE resend, QUIT restore), the one-call-per-change rule and the idle
+# release with its input re-arm - including the 32-bit clock wrap.
+add_executable(vxpe_power_regression vxpe_power_regression.cpp)
+target_link_libraries(vxpe_power_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_power_runtime COMMAND vxpe_power_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_power_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_power_c_api vxpe_power_c_api.c)
+set_target_properties(vxpe_power_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_power_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_power_c_api COMMAND vxpe_power_c_api)
+
+# Living-scene readability: water surface + float + rod line, crop growth with
+# the one-watering clock, and campfire flame/steam/doneness. The gate checks
+# geometry bounds, the 55 s/15 s/47 s watering example and the exact browning
+# endpoints, not just that some pixels changed.
+add_executable(vxpe_homestead_regression vxpe_homestead_regression.cpp)
+target_link_libraries(vxpe_homestead_regression PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_homestead_runtime COMMAND vxpe_homestead_regression)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(vxpe_homestead_regression PRIVATE -Wall -Wextra)
+endif()
+add_executable(vxpe_homestead_c_api vxpe_homestead_c_api.c)
+set_target_properties(vxpe_homestead_c_api PROPERTIES C_STANDARD 99 LINKER_LANGUAGE CXX)
+target_link_libraries(vxpe_homestead_c_api PRIVATE vxpgdx_test_runtime)
+add_test(NAME vxpe_homestead_c_api COMMAND vxpe_homestead_c_api)

@@ -1272,3 +1272,494 @@ bản đã ký khớp **5/5** frame golden (`state=Stopped frames=62 fps=5`).
   chạy tốt khi gọi trực tiếp. Để logic trong Python, batch file chỉ gọi script.
 - **Console cp1252**: chuỗi trả về từ `signing_service.describe()` đầy dấu tiếng
   Việt và thành mojibake khi in qua `cmd`. Script mà batch gọi phải in ASCII.
+
+## Skill 44 — Chuyển hiệu ứng shader của editor ảnh thành lõi integer RGB565
+
+Áp dụng khi nguồn cảm hứng là một editor GPU (Pixelorama, Aseprite, Godot shader)
+và đích là framebuffer MRE 240×320: không float, không heap, không chia biến
+(ARMv5TE). Sáu module A–F của v4.17 là kết quả của quy trình này.
+
+### Công thức
+
+1. **Khóa bằng chứng trước khi code.** Harness đọc bản clone chốt ở một commit và
+   ghi từng fact kèm `file:line` + sha256 của file đó
+   (`reports/harness_pixelorama_survey.py` → `reports/pixelorama-survey/survey.json`,
+   57 fact / 27 file). Không port một công thức chưa đọc tới dòng shader; ví dụ
+   `Posterize.gdshaderinc` làm tròn **hai lần** (+d rồi −d, mix theo parity 2×2),
+   nên posterise `n` bậc cho `n+1` giá trị chứ không phải `n`.
+2. **Giữ khoảng hở lại thành tài liệu.** Ba mode của Pixelorama (ERASE,
+   INTERSECTION, MATCH_COLORS) cần destination alpha mà target opaque không có, và
+   PASS_THROUGH là bookkeeping của layer group. Vẫn liệt kê chúng trong bảng mode
+   để khoảng hở nhìn thấy được, thay vì âm thầm thu hẹp tập hợp.
+3. **Float → integer có ánh xạ, không có nội suy.** Tỉ lệ (burn/dodge/divide)
+   thành bảng reciprocal Q8, `sqrt` thành bảng Q8, index của ramp thành shift +
+   clamp vì sampler upstream là `filter_nearest, repeat_disable`. Bảng được tính
+   theo luật đã đo, không theo cảm giác.
+4. **Mỗi hiệu ứng phải có một luật kiểm chứng được**, không phải một ảnh mẫu:
+   bất đẳng thức per-channel theo công thức shader; đếm hình học chính xác (nhẫn
+   vuông = `side + 2*width`, inside ăn đúng `width`, để lại `(side-2*width)²`);
+   thứ tự kernel (`width−|i|` < `floor(sqrt((width+0.5)²−i²))` < `width`) buộc
+   thứ tự số ô vẽ được; idempotence (recolour chạy hai lần = 0 điểm đổi); và
+   **bất đẳng thức giữa hai dạng lưu trữ**: sprite index-plane qua palette và
+   plane RGB565 cùng ảnh phải khác nhau 0 điểm ảnh.
+5. **Một screen phase duy nhất.** ô dither lấy từ **tọa độ màn hình** (mask, không
+   chia), và ownership là `coverage >= threshold` theo `modified_uv < threshold ?
+   0 : 1` của shader, không phải `>`. Lệch một cạnh so với hình láng giềng đọc ra
+   thành viền dither bị dời.
+6. **Ma trận là tham số, không phải field của struct.** `VxpeBlendOp` có
+   `dither` 1 byte; game khai báo struct rồi fill bốn field sẽ đưa một con trỏ
+   chưa khởi tạo vào renderer — đó là crash trên thiết bị, không phải lỗi biên dịch.
+   `vxpe2d_blend_rect_pattern(..., pattern)` chọn theo hướng đó.
+7. **Định giá từng arm.** Mỗi mode/mỗi dạng phải có ns/px trong **cùng một run**;
+   nếu chưa đo thì ghi rõ chưa đo (v4.17 chỉ định giá 15/21 blend mode). Chi phí
+   là chỗ quyết định: outline bậc hai theo `width`, shadow chỉ 1.43× blit thường,
+   recolour dạng palette rẻ hơn dạng quét điểm ảnh theo đúng nghĩa "một lời gọi vs
+   mỗi điểm một lần".
+8. **Contact sheet tự assert + harness giữ ảnh.** Sheet vẽ rồi kiểm invariant của
+   chính nó; harness build, chạy, bắt mỗi panel còn pixel, bắt mỗi dòng timing khác
+   0, và convert PPM→PNG bằng stdlib để sha256 trích trong docs tái lập được.
+
+### Gate
+
+```text
+python reports/harness_pixelorama_survey.py
+python reports/harness_pixelorama_sheet.py --benchmark --frames 16
+cd engine/coremre/build-vxpgdx-tests && cmake --build . && ctest
+python reports/harness_arm_core_gate.py
+python tools/pack_core.py && py tools/verify_core.py
+py reports/harness_qeaf_core.py --build
+```
+
+Số đã đo (2026-10-27): ctest **53/53** trong 4.72 s, 14 target mới cho bảy module
+(riêng 14 target đó 0.72 s, bảng 14 dòng giống nhau qua ba lần lặp);
+sheet 640×1024, sha256 `1e3b0824…8a7c91` (`1e3b08247b24407f1d05092febed75dc8d9da565cb3d29b9fa4ec637cd8b1a72`),
+7.842 màu, mỗi panel 18.352–43.370 điểm khác backdrop, fixture checksum
+`F4491E068E52B28E`; ARM gate **11/11** nguồn với `-mthumb -march=armv5te
+-fno-exceptions -fno-rtti`, 0 warning, `.data`/`.bss` rỗng, `.rodata` = 0 ở năm
+module Pixelorama (blend 384 B, dither 382 B + 48 B `.data.rel.ro`); gói
+**361 tệp** / 16 file `docs/`, manifest `f44377e713d9d93a`, zip 1.003.454 B, verify
+OK cả repo lẫn bản cài (hai manifest bằng nhau, đã kiểm bằng sha-256 trực tiếp; hai
+lần pack liên tiếp trên cùng input cũng ra đúng manifest đó);
+`vampire_veil.vxp` 488.999 B; cross-build từ gói 395.343 B tái lập digest
+`81a58368c4af4e32…` — không đổi qua cả tám thế hệ manifest gói (bảy lần dịch), 12 lần
+chạy 8.9–11.1 s, sáu lần re-baseline xen sáu lần reproduced.
+
+### Bẫy đã trả giá
+
+- **`0.0` không phải "miễn phí"**, đó là đồng hồ host chưa phân giải. Năm arm cursor
+  của module F ship thành `0.0` cho tới khi các lời gọi được gộp 4096 lần rồi chia.
+  Giờ harness fail khi một dòng có `ns/` mang giá trị 0.
+- **Nhãn in đè ảnh tạo ra lỗi không phải lỗi vẽ.** Hai panel "hai dạng lưu trữ phải
+  giống nhau" lệch 18 và 23 điểm ảnh chỉ vì chữ. Sheet giờ đo nhãn bằng
+  `vxpe_font_measure`/`vxpe_font_height` + `INK_SLACK = 2` và fail khi nhãn không
+  nằm trong khe hoặc tràn sang ô kế bên.
+- **Header public có `.cpp` nhưng chưa vào `COREMRE_SOURCES`** thì gói vẫn "đẹp" và
+  chỉ chết ở bước link của project dùng nó — `pack_core.py` chặn ngay khi đóng gói.
+- **Một build tree lạc trong `engine/coremre/tests/`** (do ai đó `cmake -S tests`)
+  bị copytree nguyên si vào gói: manifest 1.371 tệp, vẫn ký và verify OK. Bộ lọc
+  vết build + vòng quét trước khi ghi manifest là gate mới của `pack_core.py`.
+- **Gate so digest mà không hỏi input có đổi không** sẽ fail oan đúng lúc phát hành
+  lõi: `3b0a65af… → 81a58368…` là lõi to ra, không phải build không xác định. Điều
+  kiện đúng là *cùng manifest mà khác digest* mới là FAIL.
+- **Docs đã ship không được link tới file không ship.** `pack_core.py` quét mọi
+  `](Something.md)` trong `docs/` của gói và từ chối pack (`tools/pack_core.py:144-154`);
+  chính nó đã chặn phiên này khi `PIXEL_JOINT_TECHNIQUE.md` link
+  `QEAF_INTEGRATION.md` — sửa đúng là ship thêm trang đó (360 → 361 tệp), không phải
+  bỏ link.
+- **Một trang docs đã ship không được trích digest manifest của gói chứa nó.**
+  `manifest.json` lưu sha-256 của từng file và `docs/` nằm trong đó, nên con số vừa
+  in ra đã sai ở lần sửa docs kế tiếp: phiên này manifest dịch năm lần
+  (`30d7… → 2fbd… → bb41… → 102b… → a241… → a857…`) mà không một dòng code nào đổi,
+  và digest `.vxp` vẫn nguyên `81a58368…` — chứng chỉ trắng cho việc docs là
+  build-neutral. Giá trị sống để tra là `package_build.package_manifest` trong
+  `reports/qeaf/integration.json`, do gate ghi mỗi lần chạy.
+- **`colors` của posterise không đơn điệu** theo số bậc nhìn thấy: double-rounding
+  làm alias các band sau mã 29 (đỏ/xanh) và 51 (lục), nên `colors 35` có thể thô hơn
+  `colors 32`. Tài liệu hóa thay vì kẹp im lặng.
+- **Với pixel art, chọn dither vì màu chứ không vì giờ**: nhánh blend bịa 9.719 màu
+  ngoài cặp backdrop/source, nhánh dither bịa 0, còn chênh lệch thời gian ở cỡ 384
+  điểm thì hai chiều đổi chỗ giữa các run.
+- **Onion skin là feature editor/debug**: sáu ghost trên một sprite 16×24 = 29.875 ns
+  so với 3.375 ns cho riêng frame (8.9×). Và `vxpe2d_anim_update` trên clip *có*
+  tag/mode đắt gần gấp đôi clip LEGACY (27.19 vs 14.74 ns/call) kể cả khi game
+  không dùng tag.
+- **Chạy lại benchmark là đổi số trong docs, không phải chỉ đổi artifact.** Hàng ns
+  của phiên này lệch có hệ thống giữa hai run của đúng một lệnh (multiply 51.3 →
+  50.8, luminosity 85.7 → 87.6, LEGACY update 13.20 → 14.74) trong khi fixture
+  checksum, sha256 ảnh và mọi con số đếm được lặp lại y hệt. Docs vì thế chỉ được
+  trích ns của **tệp log đang nằm trong repo**, và các phát ngôn cross-run phải
+  bám vào số đếm (màu tự sinh, số ô, kích thước ring) chứ không bám vào ns.
+- **Trước khi sửa một con số trong docs, phải hỏi trang đó trích tệp nào.**
+  `vxpe_graphics_benchmark` in cả hàng pixel-art lẫn hàng Pixelorama A–F, và
+  `--benchmark` ghi đè `pixelorama_run_log.txt`; `PIXEL_JOINT_TECHNIQUE.md` thì trỏ
+  `pixelart_run_log.txt` (tệp cũ, không bị ghi đè). Lấy log mới đi "đồng bộ" trang
+  cũ sẽ làm trang cũ sai — chính xác là lỗi đã phải revert trong phiên v4.17.
+
+
+## Skill 45 — Biến một snippet toán Q14 thành module lõi (thay ba bảng chép tay)
+
+Áp dụng khi một kit/tài liệu đính kèm có sẵn toán số nguyên (sin/cos, isqrt, ma
+trận) mà repo đang tự dựng lại ở nhiều nơi. `VxpFixedQ14` (v4.18) là kết quả: ba
+bảng sin chép tay — SpinCube3D 256 mục lúc chạy, Soft3DShowcase 1024 mục, kit
+`vxp_q14.h` header-only — gộp thành một bảng `.rodata` 512 byte sau API C.
+
+### Công thức
+
+1. **Đếm bản sao trước khi viết API.** Ba bản sao không chỉ là code trùng: bản
+   header-only là `static int16_t` nên tốn 512 byte **RAM ghi được** cho mỗi
+   translation unit. Ghi con số đó vào header để lý do tồn tại của module kiểm
+   chứng được, không phải cảm giác.
+2. **Sinh bảng bằng tool đã commit, đo bằng libm.** `tools/generate_q14_table.py`
+   dựng 256 mục từ chuỗi Taylor năm số hạng trên `[0, pi/4]` rồi áp đối xứng; test
+   C++ dựng lại độc lập và so từng mục. Sai số phải đo cả **mục** lẫn **đường nội
+   suy** vì runtime chỉ dùng đường nội suy: 0,76/16384 và 2,30/16384
+   (`reports/q14-fixed-point/summary.json`).
+3. **Đo cả biến thể bị loại.** Bản ba số hạng của kit: 47,89/16384 và **bốn mục
+   bằng 16384 liên tiếp** ở đỉnh — vật quay qua 90° đứng hình. Gate dựng lại bản
+   ba số hạng và bắt nó vượt ngưỡng, nên không thể "sửa" test bằng cách quay lại
+   ba số hạng.
+4. **Làm tròn là floor trên delta có dấu.** `s0 + ((s1-s0)*frac >> 8)`; truncate
+   về 0 làm đường cong nhảy lùi một đơn vị khi delta đổi dấu và mất đơn điệu.
+   Test quét **mọi** góc 0..65535, không lấy mẫu.
+5. **API phải biên dịch được bằng C99.** Header `extern "C"`, macro `VXPE_Q14_DEG`
+   là hằng số biểu thức (`static const uint16_t tilt = VXPE_Q14_DEG(23);` ở file
+   scope), mảng ma trận trên stack. Gate `vxpe_q14_c_api.c` biên dịch bằng C, không
+   phải C++.
+6. **`isqrt` dùng restoring digit-pair**: không chia, không float, không trung gian
+   64 bit; là cùng thuật toán bốn module khác đang giữ bản riêng.
+7. **Ma trận: alias-safe và trung thực về helper.** Tích từng hàng ghi vào mảng
+   cục bộ trước khi copy ra `out` (mẫu post-multiply tại chỗ sẽ đọc phần tử đã bị
+   ghi đè). Cộng 64 bit vì ma trận có scale; ở `-Os` GCC hạ xuống `__aeabi_lmul`
+   — helper **số nguyên**, một lần gọi mỗi hàng mỗi ma trận. Comment cũ nói "không
+   kéo helper nào" và đã sai; sửa comment, đừng sửa gate thành lời nói dối.
+8. **Biên của `apply` là hợp đồng, không phải gợi ý.** Ba số hạng `16384*|v|` phải
+   vừa int32 → `|v| <= 40960`; vượt thì dùng `mat3_mul` (nhân rộng). Ghi vào header
+   và kiểm bằng test.
+9. **Handedness phải khớp mẫu đang có**, và được pin bằng góc cardinal:
+   `rot_y(90)` ánh xạ `(1000,0,0) → (0,0,-1000)`, khớp SpinCube3D/VxpSoft3D.
+
+### Gate
+
+```text
+cmake --build <host-tests> --target vxpe_q14_regression vxpe_q14_c_api
+ctest -R vxpe_q14
+arm-none-eabi-nm -u <sample>/main.c.obj | grep __aeabi_f   # phải rỗng
+python reports/harness_arm_core_gate.py              # 12/12, .rodata 512, flt=0
+python reports/harness_fixed_point_lab.py
+```
+
+Số đã đo (2026-10-28): hai gate exit 0; sai số mục 0,76/16384, nội suy
+2,30/16384, biến thể ba số hạng 48,74/16384; `|m·mᵀ − I|` tệ nhất **4/16384**,
+length drift **1** đơn vị; `main.c.obj` của FixedPointLab chỉ có
+`__aeabi_idiv/idivmod/uidiv/uidivmod` + hai helper switch Thumb, không `__aeabi_f*`;
+`.vxp` 66.579 byte.
+
+### Bẫy đã trả giá
+
+- **"Không kéo libgcc" là một khẳng định phải đo bằng `nm -u`.** Ở `-O3` có thể ra
+  `smull`, ở `-Os` ra `__aeabi_lmul`; cùng nguồn, khác cờ, khác kết luận. Comment
+  trong header đã sai đúng kiểu này.
+- **Đừng "tối ưu" 64 bit thành int32 để tránh helper** nếu API cho phép ma trận có
+  scale: tổng ba tích vượt int32 ngay. Muốn bỏ 64 bit thì phải thu hẹp hợp đồng
+  trước, rồi mới sửa code.
+- **Header-only không miễn phí:** mỗi TU nhận một bảng `static` 512 byte **ghi
+  được**; `.rodata` của module mới là 512 byte tổng cộng.
+- **Bảng sinh tay sẽ lệch mà không ai biết**: phải có tool sinh + digest trong
+  report, và test dựng lại bằng thuật toán thứ hai.
+
+## Skill 46 — Chứng minh một pass đồ họa mới bằng fixture tĩnh và gate frame-hash
+
+Áp dụng khi thêm một đường vẽ mới (ánh sáng từng pixel, renderer, hiệu ứng) và
+cần chứng minh nó thật sự chạy trên máy, không chỉ biên dịch. FixedPointLab
+(v4.18) là ví dụ đầy đủ: `reports/harness_fixed_point_lab.py` +
+`examples/FixedPointLab/tests/frame_hashes.json`.
+
+### Công thức
+
+1. **Đưa chân lý lên màn hình.** Selfcheck chạy lúc start, kết quả là mask bit in
+   ngay trên khung (`CHK 0000`; bit sin/cos/cardinal/isqrt/mat/table/text). Ảnh
+   hash được vì thế tự mang bằng chứng số học của nó.
+2. **Tách LIVE và CARD.** LIVE in tick/FPS và tự động quay — chỉ dùng để xem bằng
+   mắt. CARD cố định pose + đèn, **không in tick, không in FPS** ở bất kỳ đâu; đó
+   là khung được hash.
+3. **Mỗi tầng có một phép thay identity.** Phím 1..4 thay lần lượt ma trận, ánh
+   sáng, specular, cả pass bằng đường vẽ khác (cùng code path, khác dữ liệu), tạo
+   bốn ảnh "off". Nếu một tầng là code chết, ảnh off của nó bằng ảnh card.
+4. **Năm khung phải đôi một khác nhau**, không chỉ khác card: hai tầng cùng chết
+   sẽ cho hai ảnh trùng nhau và gate phải bắt được.
+5. **Khung LIVE không làm golden.** Thay vào đó hash **dải cảnh không có chữ**
+   (ở đây y 30..236) bằng parser BMP stdlib (24-bpp, hàng bottom-up) — nếu chỉ
+   tick đổi mà quả cầu đứng yên, digest dải cảnh không đổi và gate đỏ.
+6. **Hợp đồng pen bằng hash:** một tap lên đúng đối tượng phải bằng ảnh của phím
+   tương ứng; tap thứ hai phục hồi đúng ảnh card. Sai toạ độ/pen gửi hai lần đều
+   lộ ra.
+7. **Chứng minh độ nhạy bằng đột biến, trước khi tin gate.** Đổi một hằng số của
+   primitive (`AMBIENT` 30 → 34), build lại, gate phải đỏ **đúng** những khung
+   chứa pass (card, off-1, off-3, tap-back, again) và **không** đỏ các khung không
+   chứa (off-2 đèn phẳng, off-4 pass tắt). Rồi khôi phục và chạy xanh lại.
+8. **Đếm điểm ảnh đổi theo vùng**, đừng chỉ nhìn hash: identity rotation 17.916,
+   đèn phẳng 24.680, specular 396, pass tắt 25.572 điểm thuộc dải cảnh. Con số này
+   biến "có vẻ ổn" thành "tầng này phủ đúng chừng ấy pixel".
+9. **Nhìn ảnh thật**: contact sheet + crop zoom cho từng tầng; harness `--shots`
+   ghi PNG và sheet, và mọi số trong docs trích đúng tệp đã sinh ra nó.
+10. **Nối vào `run_windows.bat test`** để fixture không bị bỏ quên.
+
+### Gate
+
+```text
+python reports/harness_fixed_point_lab.py            # build ARM + VXPTest + 8 golden
+python reports/harness_fixed_point_lab.py --update   # chỉ sau thay đổi có chủ ý
+python reports/harness_fixed_point_lab.py --shots    # PNG + contact sheet
+```
+
+Số đã đo (2026-10-28): boot `state=Stopped frames=97` trong 34,0 s, không
+`loadError`; LIVE 15–16 FPS; card `6353cf2b…`, bốn off `b9cf86e5… / 0de9ec7f… /
+179ddfde… / 526c12d9…`; `card-tap4 == card-off-4`, `card-tap-back == card`,
+`card-again == card`; đột biến đỏ đúng 5 khung, khôi phục xanh (`PASS_ALL`).
+
+### Bẫy đã trả giá
+
+- **Hash khung có tick/FPS thì gate chỉ chứng minh đồng hồ chạy.** LIVE phải bị
+  loại khỏi golden và được kiểm bằng digest vùng cảnh.
+- **Hai tầng "tắt" có thể cho cùng một ảnh** (ví dụ cùng trả về nền) — vì thế phép
+  thay identity phải giữ nguyên đường vẽ, chỉ đổi dữ liệu, và gate phải so đôi một.
+- **Đếm pixel ở cả màn hình làm nhiễu phép đo tầng:** chữ số trên header đổi độ
+  rộng (font UI không đều) nên off-3 lệch 859 điểm toàn khung nhưng chỉ 396 điểm
+  thuộc cảnh; hãy cắt vùng trước khi kết luận.
+- **Toạ độ tap là toạ độ native 240×320**, không phải toạ độ buffer low-res đã phóng
+  2×; tap sai nửa hệ sẽ trượt mục tiêu mà vẫn "có sự kiện".
+- **`--update` sau khi sửa code là che lỗi, không phải sửa lỗi.** Chỉ update khi
+  thay đổi hình ảnh là chủ ý; còn lại phải để gate đỏ và đọc danh sách khung fail.
+
+## Skill 47 — Dựng một lab nhiều module trên một màn, mỗi module tắt được bằng identity
+
+Áp dụng khi vừa port một họ module (blend, dither, tone, outline, recolour, anim)
+và cần **một** mẫu chứng minh tất cả chạy trên máy. PixeloramaLab (v4.18, App ID
+`9821907`) là ví dụ: `reports/harness_pixelorama_lab.py` +
+`examples/PixeloramaLab/tests/frame_hashes.json`.
+
+### Công thức
+
+1. **Một màn = sáu panel cùng cỡ**, ở đây 116×96 tại x 2/122, y 16/114/212, mỗi
+   panel stage 112×82. Mỗi panel chạy một module ở option canonical, nên một khung
+   chụp chứng minh cả sáu cùng lúc thay vì sáu mẫu rời.
+2. **LIVE và CARD tách hẳn.** LIVE: panel 0 chạy module đang focus, panel 1 quét
+   toàn bộ option, readout in luật + mask selfcheck. CARD: cả sáu ở canonical,
+   **không tick, không cursor animation** (frame F cố định 5), không vẽ panel quét.
+3. **Identity phải là dữ liệu khác trên cùng đường vẽ, không phải panel trống:**
+   phím 1..6 thay lần lượt bằng COPY/255, fill phẳng, strip thô, body không
+   ring/shadow, plane+palette chép nguyên, một frame đóng băng. Ảnh off vì thế
+   chứng minh primitive có mặt, không chỉ chứng minh panel được vẽ.
+4. **Readout tự giải thích ảnh:** mỗi module in tên lời gọi, dòng "identity: ...",
+   luật số học bốn dòng, và `selfcheck XXXX OK`. Sai số học hiện trên khung, không
+   nằm trong log.
+5. **Fixture đòi ít nhất bốn đẳng thức:** `card == card-again` (tái nhập),
+   `card-tapA == card-off-1` (một tap = một toggle), `card-tap-back == card`
+   (không nhân đôi sự kiện), bảy ảnh card/off đôi một khác nhau.
+6. **Đo diện tích đổi theo từng identity** trên cả khung (A 1.472 · B 4.224 ·
+   C 4.022 · D 1.194 · E 3.254 · F 1.175 điểm) và nói rõ nó gồm cả caption của
+   panel; con số này chứng minh "module chạm đúng khối pixel", không phải "phủ
+   đúng vùng primitive".
+7. **Đột biến phải vượt ngưỡng lượng tử.** `BLEND_COVERAGE` 176 → 128 làm đỏ 9/11
+   khung (mọi khung có panel A; `card-off-1` xanh vì khung đó chính là identity
+   của A). 176 → 172 vẫn xanh: 4/255 không vượt thang Bayer 4×4 (bước 17/255) và
+   không đổi làm tròn RGB565. Đây là **độ phân giải của gate**, không phải lỗi.
+8. **Selfcheck sáu bit** trên readout: tag, pattern tự soạn, index-plane == bản mở
+   rộng 565, `vxpe_pal_index` trả đúng index của chính nó, outline kernel (kể cả
+   ca từ chối size lạ), và text width đo bằng `vxpe_font_measure` trước khi vẽ.
+9. **Gate vào `run_windows.bat test`**, `--update` chỉ sau thay đổi hình ảnh có
+   chủ ý, `--shots` giữ PNG + contact sheet 4 cột để soi bằng mắt.
+
+### Gate
+
+```text
+python reports/harness_pixelorama_lab.py            # build ARM + VXPTest + 11 golden
+python reports/harness_pixelorama_lab.py --update   # chỉ sau thay đổi có chủ ý
+python reports/harness_pixelorama_lab.py --shots    # PNG + contact sheet
+```
+
+Số đã đo (2026-10-28): `.vxp` 121.619 byte, boot `state=Stopped frames=65` trong
+34,083 s (63–67 giữa các lần), 11 golden / 7 khung card đôi một khác nhau; asset
+sinh 12 frame 24×24 + strip 96×32 + layer 64×48 (`assets_lab.h` 210.225 byte);
+đột biến coverage 128 đỏ 9/11, khôi phục xanh (`PASS_ALL`).
+
+### Bẫy đã trả giá
+
+- **Đột biến nhỏ hơn một bậc lượng tử sẽ xanh** — đừng kết luận gate hỏng và đừng
+  "sửa" gate; hãy chọn đột biến vượt thang (17/255 của Bayer 4×4, hoặc một bậc
+  RGB565) rồi mới tin kết quả.
+- **Khung identity của chính module bị đột biến phải xanh** (ở đây `card-off-1`
+  khi đổi `BLEND_COVERAGE`). Nếu nó cũng đỏ thì phép thay identity đang đi qua
+  primitive đó — tức identity không còn là identity.
+- **Font UI 5×7 không đều advance** (3–5 px mỗi glyph), chữ thường `p` ở 1× trông
+  như `P`; đừng "sửa" glyph vì ảnh chụp mờ. Đo bằng `vxpe_font_measure` (selfcheck
+  bit TEXT) và crop zoom khi cần đọc.
+- **Panel nào cũng có caption và chip**, nên đếm điểm đổi cả khung không quy được
+  về riêng primitive; muốn phép đo theo vùng thì cắt stage trước.
+- **`--update` che lỗi:** golden chỉ được ghi lại khi thay đổi hình ảnh là chủ ý,
+  và commit phải kèm lý do trong changelog.
+
+## Skill 48 — Bọc một API nền tảng "chỉ đúng lúc" thành module lõi dùng chung
+
+Áp dụng khi mọi game phải gọi cùng một API MRE nhưng luật gọi rất dễ sai
+(`vm_switch_power_saving_mode` là ví dụ: chỉ có hiệu lực khi app ở foreground,
+phải trả `turn_on_mode` trước khi mất foreground, không được gọi mỗi frame).
+Module `platforms/VxpPower.h` (v4.19) là khuôn mẫu.
+
+### Công thức
+
+1. **Tách phần tính toán khỏi API nền tảng bằng hook.** `vxpe_power_set_hooks()`
+   cho test host thay `set_mode`/`get_ms`; bản ARM dùng
+   `vm_switch_power_saving_mode`/`vm_get_tick_count` khi có
+   `COREMRE_PLATFORM_MRE`, bản host là no-op. Nhờ vậy cùng một file `.cpp` chạy
+   trong `vxpgdx_test_runtime` mà không cần MRE SDK.
+2. **Một hàm `apply()` duy nhất, idempotent.** Mọi sự kiện đều đổi state rồi gọi
+   `apply(now)`; chỉ gọi API khi `want != applied`. Test đếm số lần gọi thay vì
+   tin vào ảnh chụp.
+3. **Gửi lại sau khi quay lại foreground.** `ACTIVE` sau `INACTIVE` đặt
+   `applied = unknown` để lần kế tiếp luôn gửi, vì nền tảng có thể đã tự đổi mode
+   khi app bị ẩn.
+4. **Thứ tự sự kiện là hợp đồng, không phải chi tiết.** `INACTIVE`/`QUIT` phải
+   được chuyển vào module **trước** khi xóa layer/timer; API trả mode cần app còn
+   foreground. Ghi rõ trong header và trong checklist của README.
+5. **So sánh thời gian bằng phép trừ unsigned** để đúng khi `vm_get_tick_count`
+   tràn 32-bit (~49 ngày). Test wrap: `last=0xFFFFFF00`, mốc `0x100/0x200` chưa
+   nhả, `0x300` nhả.
+6. **Tách quyền sở hữu persistence.** Module chỉ giữ `pref_keep_on` trong RAM và
+   báo thay đổi qua callback; game tự lưu (template dùng `vxpe_cache_save`).
+   IDE ghi default vào `src/vxp_power_config.h` (seed, không bị template ghi đè).
+7. **Emulator phải mô phỏng luật thật.** VXPEmu ghi mọi lần gọi vào `mkemu.log`
+   (module `Power`), mô phỏng timeout 15 giây khi power saving bật, gửi
+   `VM_MSG_QUIT` trước khi xóa app và cảnh báo nếu app thoát khi vẫn keep-on.
+8. **Bằng chứng runtime phải có cả ảnh lẫn log.** Pip góc phải đổi xanh/xám
+   (`reports/power-verify/power-*.png`, hash khác nhau) và log đọc được đúng chuỗi
+   `turn_off_mode -> turn_on_mode -> ...`; ảnh một mình không chứng minh API chạy.
+9. **Hai mẫu dùng chung một module, không copy code.** `template_blank` (C, có
+   persistence + idle limit) và `examples/MiniFarmDemo` (C++, timer vẽ liên tục,
+   LSK toggle, pip vẽ sau Scene2D) đều gọi đúng bảy bước trên; đổi module thì cả
+   hai cùng đổi.
+
+### Gate
+
+```text
+ctest -R vxpe_power            # vxpe_power_runtime + vxpe_power_c_api
+python tools/pack_core.py      # đóng gói lại core sau khi thêm src
+python tools/verify_core.py packaging/coremre/2.0.0
+```
+
+Số đã đo (2026-12-06): 2/2 host test pass; ARM `.vxp` 371.299 byte từ dự án sinh
+bởi template 2.1.0; log VXPEmu: CREATE `turn_off_mode` 21:08:06.557, LSK
+`turn_on_mode` 21:08:08.332, LSK `turn_off_mode` 21:08:09.480, QUIT
+`turn_on_mode` 21:08:10.662 + "app closed with the platform display timeout
+active"; idle 30 s nhả ở 21:12:31.305 rồi phím UP bật lại 21:12:37.109.
+`examples/MiniFarmDemo` build ARM xong với core đóng gói; log
+`reports/power-verify/mini-farm/power-log.txt`: CREATE 21:52:51.496
+`turn_off_mode`, LSK 21:52:54.397 `turn_on_mode`, LSK 21:52:55.531
+`turn_off_mode`, RSK/QUIT 21:52:56.820 `turn_on_mode` + close check.
+
+### Bẫy đã trả giá
+
+- **App không nhận `VM_MSG_QUIT` thì không bao giờ trả `turn_on_mode`.** Trước
+  bản này VXPEmu chỉ gửi CREATE/PAINT rồi xóa app; muốn kiểm chứng "thoát là trả
+  mode" phải sửa emulator gửi QUIT (kèm cảnh báo khi app quên), không chỉ sửa app.
+- **`FindWindow` với lớp `$null` trong PowerShell có thể marshal thành chuỗi
+  rỗng** và không tìm thấy cửa sổ; poll `Process.MainWindowHandle` sau
+  `Refresh()` như script cũ. `Start-Process -ArgumentList` nối chuỗi thô: truyền
+  **một** chuỗi đã quote cho đường dẫn có dấu cách.
+- **Con emulator thừa kế stdout của pipeline** làm `tail` treo dù script đã xong;
+  dùng `Start-Process -RedirectStandardOutput/-Error` để cắt handle.
+- **PrintWindow có thể chậm vài giây sau một khoảng idle dài**, trả khung cũ —
+  grab lặp lại 2 giây một lần rồi mới kết luận pip không đổi (đã gặp: ảnh
+  `idle-rearmed` xám trong khi log đã `turn_off_mode`; grab lại thì xanh).
+- **Chế độ design của template vẽ đè toàn màn bằng component Background**, nên
+  pip phải được vẽ trong cả `draw_design` lẫn `draw_default`; nếu không, mọi ảnh
+  chụp giống nhau và tưởng app đứng.
+- **Cửa sổ `--screen-only` của guest vẽ liên tục có thể trả mãi khung đầu tiên**
+  cho `PrintWindow` lẫn `CopyFromScreen` khi tiến trình không phải foreground
+  tương tác (đã thử flag 0/2, `RedrawWindow`, click kích hoạt: ảnh vẫn trùng hash
+  qua nhiều phiên). Đừng suy ra pip sai; với mẫu đó chỉ trích `mkemu.log`, và ghi
+  rõ trong tài liệu là không có ảnh. Template tĩnh-redraw theo input thì chụp
+  được bình thường.
+
+---
+
+## Skill 49 — Lớp hình ảnh life-sim: một module, ba nhóm, mỗi nhóm tắt được bằng identity
+
+Áp dụng khi làm câu cá / nấu ăn / nông trại trên MRE: ba cảnh này cần cùng một
+bộ tín hiệu thị giác (mặt nước + phao, một đồng hồ cây lớn, lửa/hơi/độ chín) mà
+game nào cũng tự vẽ lại. Module `graphics/VxpHomestead2D.h` (v4.20) gom chúng
+thành một lớp C99, không cấp phát, không giữ state game.
+
+### Công thức
+
+1. **Một module cho cả ba nhóm, state do caller giữ.** Hàm chỉ nhận `fb`, thời
+   gian, `elapsed_ms`, `doneness`, màu. Không có singleton, không đọc
+   `vm_get_tick_count()`; nhờ vậy host test và CARD fixture dùng đúng một đường
+   vẽ.
+2. **Mặt nước phải dùng chung một hàm sóng cho band và phao.**
+   `vxpe2d_water_float_y(base, x, t, wl, amp)` phải bằng
+   `base + vxpe2d_water_wave_y(...)`; nếu phao tự tính sóng riêng, phao sẽ lơ
+   lửng. Giới hạn biên `[-amp, amp]` là hợp đồng test.
+3. **Một đồng hồ cây cho mesh, countdown và nút thu hoạch.** `VxpeGrowClock`
+   chỉ tăng tốc phần sau `watered_at` bằng 5/4, nên tiến độ liên tục tại điểm
+   tưới: chu kỳ 55 s, tưới ở 15 s thì 47 s chín; 46.999 s chưa chín (254), 47 s
+   đúng 255, không tưới ở 47 s chỉ 217.
+4. **Tín hiệu cây gồm bốn thứ tách biệt.** `grow_stage()` chọn số mầm,
+   `grow_tint(progress, seed)` tạo màu theo ô nhưng lặp lại được,
+   `grow_wet_flash()` làm sheen 1,5 s sau tưới, `grow_ripe_pulse()` chỉ chạy khi
+   `progress >= 240`.
+5. **Nhiệt dùng ba lớp + một lerp.** Flame vẽ từng hàng với taper + Q14
+   flicker/sway ở alpha `i/2`, `3i/4`, `i`; steam là ba đĩa trôi; nâu hoá là
+   `heat_brown(raw, cooked, t)`; cung tiến độ bắt đầu 12 giờ và chạy theo chiều
+   kim đồng hồ.
+6. **Mẫu một màn ba vùng, CARD không có text động.** `examples/HomesteadFX`
+   (240x320, C99, App ID 9821914) chia pond / beds / fire. LIVE in tick,
+   growth, doneness, FPS **chỉ trong header 30 px**; CARD cố định t=1200 ms,
+   elapsed=6000 ms, doneness=150. Hash vùng scene y 30..320, không hash header.
+7. **Mỗi nhóm có frame identity riêng.** Phím 1..3 thay một nhóm bằng bản phẳng
+   (1 pond phẳng, 2 bed phẳng, 3 không lửa/hơi/cung), 0 xoá hết. Pen tap trong
+   pond phải bằng đúng phím 1; so cả hash lẫn digest vùng scene để một nhóm
+   không thể "đạt" chỉ nhờ nhãn header đổi.
+8. **Gate phải chứng minh hash còn cắn.** Đổi một số trong primitive
+   (`time_ms * 32u` -> `33u`), build lại, chạy harness và thấy fixture đỏ; sau
+   đó khôi phục. Frame identity phẳng của pond sẽ vẫn xanh vì nó không lấy sóng
+   — đó là biên đúng của test, không phải lỗi.
+
+### Gate
+
+```text
+cd engine/coremre/build-hosttests
+ctest -R vxpe_homestead --output-on-failure     # runtime + c_api
+python reports/harness_homestead_fx.py          # ARM + VXPTest + goldens
+python tools/pack_core.py
+python tools/verify_core.py packaging/coremre/2.0.0
+```
+
+Số đã đo (2026-12-06): host 2/2 pass trong 0,07 s; ARM `.vxp` 55.279 byte;
+VXPTest boot `state=Stopped frames=109`; 7 golden (card, 3 off, tap1,
+tap-back, again); card == card-again và tap-back == card; tap1 == off-1. Mutation
+32u -> 33u build ra `.vxp` cùng kích thước 55.279 byte, card golden
+`caa102c8...f943` thành actual `cfd625e7...c14a9`, kéo theo off-2/off-3/
+tap-back/again; log ở `reports/homestead_fx/mutation_wave.txt`.
+
+### Bẫy đã trả giá
+
+- **Text động nằm trong vùng hash làm fixture luôn đỏ.** Tick/FPS/doneness phải
+  ở header hoặc strip ngoài vùng hash; CARD phải bỏ hẳn text thời gian, không
+  chỉ đặt về 0.
+- **Đừng suy ra "chưa tưới" từ một frame LIVE.** Boot VXPTest mất vài giây nên
+  elapsed có thể đã qua mốc 5 s; muốn kiểm tra sheen phải dùng CARD với
+  elapsed cố định (6000 ms, tuổi sheen 1000 ms), không dựa vào thời điểm chụp.
+- **`grow_wet_flash` phủ checkerboard lên cả đất và mầm.** Ở alpha 60/180 nó
+  đổi màu đất thành xanh-teal; nếu muốn thấy rõ mầm trong fixture, chọn tuổi
+  sheen nhỏ hoặc chấp nhận lớp phủ và kiểm tra bằng màu vùng, đừng đoán bằng mắt
+  trên ảnh thu nhỏ.
+- **CARD phải đóng băng cả ba đầu vào.** Chỉ đóng băng thời gian mà quên growth
+  hoặc doneness thì card-again sẽ khác card; fixture cần t, elapsed, doneness
+  cùng hằng số.
+- **Pen một lần phải bằng đúng một phím.** Nếu `handle_penevt` nhận cả TAP và
+  RELEASE/MOVE, tap sẽ lật hai lần; chỉ xử lý `VM_PEN_EVENT_TAP` và kiểm tra
+  `tap1 == card-off-1`.
+- **Thiếu file test mới làm configure đỏ ngay.** Khi thêm target vào
+  `engine/coremre/tests/CMakeLists.txt`, phải tạo cả `.cpp` (gate runtime) và
+  `.c` (C99 gate); `LINKER_LANGUAGE CXX` cho file C vì test lib là C++.

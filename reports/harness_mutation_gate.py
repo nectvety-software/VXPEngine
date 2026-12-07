@@ -1369,6 +1369,10 @@ def sha256(path):
     return h.hexdigest()
 
 
+ANIM_TU = os.path.join("src", "graphics", "VxpAnim2D.cpp")
+RENDER_TU = os.path.join("src", "graphics", "VxpRender2D.cpp")
+
+
 def link_sources(spec, mpath):
     """Every translation unit a mutant has to link against.
 
@@ -1379,11 +1383,19 @@ def link_sources(spec, mpath):
     so any test that links the render module needs the animation module too.
     Asking every spec to repeat that by hand would leave the next cross-module
     call to fail as a link error in a run whose mutants all "survived" instead.
+
+    The names are compared case-folded against the two paths above rather than
+    against typed literals, because a misspelled byte here does not fail loudly:
+    it silently links the pristine module next to the mutated one and every mutant
+    of that module reports a duplicate-symbol build failure.
     """
     sources = [mpath] + [os.path.join(CORE, p) for p in spec["extra"]]
-    names = [os.path.basename(s).lower() for s in sources]
-    if "vxprender2d.cpp" in names and "vxpeanim2d.cpp" not in names:
-        sources.append(os.path.join(CORE, "src", "graphics", "VxpAnim2D.cpp"))
+    present = set()
+    for path in [spec["source"]] + list(spec["extra"]) + sources:
+        present.add(os.path.basename(path).lower())
+    if os.path.basename(RENDER_TU).lower() in present:
+        if os.path.basename(ANIM_TU).lower() not in present:
+            sources.append(os.path.join(CORE, ANIM_TU))
     return sources
 
 

@@ -1,25 +1,34 @@
 #include "graphics/VxpRender2D.h"
 
+#include "graphics/VxpAnim2D.h"
+#include "graphics/VxpBlend2D.h"
 #include "graphics/VxpPalette2D.h"
 
 #include <stddef.h>
 #include <string.h>
 
-/* Cluster-ordered Bayer matrices, defined here rather than in VxpPalette2D.cpp
- * because every sample links this translation unit and only some link the
- * palette one. They are the core's only dither phase: the gradient, the overlay
- * fade, the indexed sprite blit and the palette lock all threshold against these
- * same numbers, so two dithered layers on one frame never beat against each
- * other into noise. */
+/* Cluster-ordered Bayer matrices, values normalised to 0..15 and 0..63.
+ * defined here rather than in VxpPalette2D.cpp because every sample links this
+ * translation unit and only some link the palette one. They are the core's only
+ * dither phase: the gradient, the overlay fade, the indexed sprite blit and the
+ * palette lock all threshold against these same numbers, so two dithered layers
+ * on one frame never beat against each other into noise.
+ *
+ * The 8x8 row order is Pixelorama's. Its bayer8.png (sha256 1ce86566..., read by
+ * reports/harness_pixelorama_survey.py) puts 3, 35, 11, 43 then 1, 33, 9, 41 in
+ * its fifth row; this table carried 3, 35, 9, 41 then 1, 33, 11, 43, and
+ * survey.json -> facts.core_vs_editor_dither_phase counted that as 10 of 64
+ * cells apart. No core path read the 8x8 table, so the correction moves no
+ * rendered pixel and only aligns the published array with the reference editor. */
 const uint8_t vxpe_bayer4[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 const uint8_t vxpe_bayer8[64] = {
      0, 32,  8, 40,  2, 34, 10, 42,
     48, 16, 56, 24, 50, 18, 58, 26,
     12, 44,  4, 36, 14, 46,  6, 38,
     60, 28, 52, 20, 62, 30, 54, 22,
-     3, 35,  9, 41,  1, 33, 11, 43,
-    51, 19, 59, 25, 49, 17, 57, 27,
-    15, 47,  5, 37, 13, 45,  7, 39,
+     3, 35, 11, 43,  1, 33,  9, 41,
+    51, 19, 59, 27, 49, 17, 57, 25,
+    15, 47,  7, 39, 13, 45,  5, 37,
     63, 31, 55, 23, 61, 29, 53, 21};
 
 /* True when this destination cell is owned by the incoming pixel at the given
@@ -124,8 +133,12 @@ inline uint16_t blend565(uint16_t dst, uint16_t src, uint8_t alpha, uint8_t mode
             return multiply565(dst, src, alpha);
         case VXPE_BLEND_ALPHA:
         case VXPE_BLEND_COPY:
-        default:
             return alpha565(dst, src, alpha);
+        default:
+            /* VXPE_BLEND_DARKEN .. VXPE_BLEND_LUMINOSITY. Kept out of this loop
+             * because they are per-channel table work, not four shifts: the
+             * legacy four stay exactly as fast as they were. */
+            return vxpe_blend_cover565(dst, src, mode, alpha);
     }
 }
 
@@ -619,6 +632,17 @@ void vxpe2d_anim_reset(VxpeAnimState* state) {
 void vxpe2d_anim_update(VxpeAnimState* state, const VxpeAnimClip* clip, uint16_t delta_ms) {
     if (state == nullptr || clip == nullptr || clip->frames == nullptr ||
         clip->frame_count == 0 || state->finished) {
+        return;
+    }
+
+    /* A clip that names a cursor mode or a duration scale belongs to VxpAnim2D, whose
+     * step law is the region-aware, scale-aware one; the guard above already refused
+     * shapes it would refuse. Everything else runs the loop/ping_pong body below
+     * unchanged, so a clip written before that module existed cannot shift by one
+     * tick - which is what the sampled atlases' frame hashes are keyed to. */
+    if (clip->mode != VXPE_ANIM_MODE_LEGACY || clip->duration_scale_q8 != 0u) {
+        vxpe_anim_step(state, clip, static_cast<const VxpeAnimTag*>(nullptr),
+                       delta_ms);
         return;
     }
 

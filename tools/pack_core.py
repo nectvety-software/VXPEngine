@@ -69,6 +69,35 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+# Gói core là source SDK, nên một build tree lạc vào trong nó là hai lỗi cùng
+# lúc: manifest phình (1.371 tệp thay vì ~340, vì engine/coremre/tests từng bị
+# cấu hình một build MSVC ngay trong thư mục) và người dùng tải "gói lõi" về rồi
+# thấy CMakeCache.txt của một máy khác. Danh sách dưới đây chỉ loại đúng dấu vết
+# build, không loại tệp nguồn hay fixture.
+_BUILD_DIR_NAMES = {"Testing", "CMakeFiles", "Debug", "Release",
+                    "RelWithDebInfo", "MinSizeRel"}
+_BUILD_FILE_NAMES = {"CMakeCache.txt", "CTestTestfile.cmake",
+                     "DartConfiguration.tcl", "cmake_install.cmake"}
+_BUILD_SUFFIXES = {".obj", ".o", ".exe", ".lib", ".a", ".dll", ".pdb", ".ilk",
+                   ".tlog", ".log", ".sln", ".ninja", ".deps", ".dir"}
+
+
+def _is_build_junk(name: str) -> bool:
+    return (name in _BUILD_DIR_NAMES or name in _BUILD_FILE_NAMES
+            or name.startswith("build") or name.endswith(".dir")
+            or Path(name).suffix in _BUILD_SUFFIXES)
+
+
+def _copy_source_tree(src: Path, dst: Path) -> None:
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(
+        *[p for p in ("Testing", "CMakeFiles", "Debug", "Release",
+                      "RelWithDebInfo", "MinSizeRel", "build*", "*.dir",
+                      "CMakeCache.txt", "CTestTestfile.cmake",
+                      "DartConfiguration.tcl", "cmake_install.cmake",
+                      "*.obj", "*.o", "*.exe", "*.lib", "*.a", "*.dll",
+                      "*.pdb", "*.ilk", "*.tlog", "*.log", "*.sln", "*.ninja")]))
+
+
 def pack() -> Path:
     if not SIGN_KEY.is_file():
         raise RuntimeError(f"Thiếu khóa ký {SIGN_KEY} (engine sở hữu).")
@@ -77,13 +106,14 @@ def pack() -> Path:
         shutil.rmtree(out)
     (out / "cmake").mkdir(parents=True)
     for part in ("include", "src"):
-        shutil.copytree(CORE_SRC / part, out / part)
-    shutil.copytree(CORE_SRC / "tests", out / "tests")
+        _copy_source_tree(CORE_SRC / part, out / part)
+    _copy_source_tree(CORE_SRC / "tests", out / "tests")
 
     # Ship the VXPGDX asset pipeline with the SDK package so projects can
     # convert Tiled JSON/TMJ and atlas manifests without cloning the repo.
     (out / "tools").mkdir(parents=True, exist_ok=True)
-    for tool_name in ("vxpgdx_pack_tiled.py", "vxpgdx_pack_atlas.py", "generate_pixel_fonts.py"):
+    for tool_name in ("vxpgdx_pack_tiled.py", "vxpgdx_pack_atlas.py", "generate_pixel_fonts.py",
+                      "generate_q14_table.py"):
         shutil.copy2(ROOT / "tools" / tool_name, out / "tools" / tool_name)
     shutil.copytree(CORE_SRC / "fonts", out / "fonts")
     (out / "docs").mkdir(parents=True, exist_ok=True)
@@ -99,12 +129,22 @@ def pack() -> Path:
     shutil.copy2(ROOT / "docs" / "CORE_ACTION2D.md", out / "docs" / "CORE_ACTION2D.md")
     shutil.copy2(ROOT / "docs" / "PIXEL_JOINT_TECHNIQUE.md",
                  out / "docs" / "PIXEL_JOINT_TECHNIQUE.md")
+    shutil.copy2(ROOT / "docs" / "PIXELORAMA_TECHNIQUE.md",
+                 out / "docs" / "PIXELORAMA_TECHNIQUE.md")
     shutil.copy2(ROOT / "docs" / "SPRITE_FORGE_INTEGRATION.md",
                  out / "docs" / "SPRITE_FORGE_INTEGRATION.md")
     shutil.copy2(ROOT / "docs" / "RUNTIME_VERIFICATION.md",
                  out / "docs" / "RUNTIME_VERIFICATION.md")
     shutil.copy2(ROOT / "docs" / "POCKETGEAR_PRESENTATION.md",
                  out / "docs" / "POCKETGEAR_PRESENTATION.md")
+    shutil.copy2(ROOT / "docs" / "QEAF_INTEGRATION.md",
+                 out / "docs" / "QEAF_INTEGRATION.md")
+    shutil.copy2(ROOT / "docs" / "FIXED_POINT_GRAPHICS.md",
+                 out / "docs" / "FIXED_POINT_GRAPHICS.md")
+    shutil.copy2(ROOT / "docs" / "POWER_SCREEN.md",
+                 out / "docs" / "POWER_SCREEN.md")
+    shutil.copy2(ROOT / "docs" / "HOMESTEAD_VISUALS.md",
+                 out / "docs" / "HOMESTEAD_VISUALS.md")
 
     # SDK docs là thứ người dùng đọc trước khi mở source, nên một link nội bộ
     # hỏng (hoặc một guide quên không copy) phải đỏ ngay ở đây.
@@ -149,6 +189,15 @@ def pack() -> Path:
         encoding="utf-8",
     )
     (out / "cmake" / "UseCoremre.cmake").write_text(USE_COREMRE_CMAKE, encoding="utf-8")
+
+    # Bộ lọc sao chép ở trên là ý định; vòng quét này là bằng chứng. Một build
+    # tree lọt vào gói sẽ đổi manifest mà không đổi hành vi, tức là im lặng.
+    junk = sorted(p.relative_to(out).as_posix() for p in out.rglob("*")
+                  if _is_build_junk(p.name))
+    if junk:
+        raise RuntimeError(
+            f"Gói core chứa {len(junk)} vết build (danh sách tệp {VERSION}): "
+            + ", ".join(junk[:12]) + (" ..." if len(junk) > 12 else ""))
 
     # The repository no longer tracks signing/coremre-sign-pub.pem.  Derive the
     # public key from the local private signing key when needed so packaging

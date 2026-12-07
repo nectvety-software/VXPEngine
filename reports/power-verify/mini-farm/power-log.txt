@@ -1,0 +1,16 @@
+MiniFarmDemo (examples/MiniFarmDemo) - VXPEmu power log excerpt
+build: examples/MiniFarmDemo/build-arm/main/mini_farm_demo.vxp (App ID 6051746)
+run: VXPEmu --screen-only --autostart, keys F1 = LSK toggle, F2 = RSK exit
+source log: %APPDATA%\VXPstore\VXPEmu\logs\mkemu.log
+
+[21:52:51.496] [INFO ] [Power] vm_switch_power_saving_mode(turn_off_mode) -> keep-on
+[21:52:54.397] [INFO ] [Power] vm_switch_power_saving_mode(turn_on_mode) -> platform timeout
+[21:52:55.531] [INFO ] [Power] vm_switch_power_saving_mode(turn_off_mode) -> keep-on
+[21:52:56.820] [INFO ] [Power] vm_switch_power_saving_mode(turn_on_mode) -> platform timeout
+[21:52:56.821] [INFO ] [Power] app closed with the platform display timeout active
+
+read: CREATE applies turn_off_mode; first LSK releases it; second LSK re-applies it;
+RSK delivers VM_MSG_QUIT, restores turn_on_mode and the emulator close check reports
+no warning. Screenshots are intentionally not cited for this sample: the emulator's
+screen-only window returned a stale first frame to PrintWindow/CopyFromScreen while
+the process was not the interactive foreground, so only the log asserts the sequence.

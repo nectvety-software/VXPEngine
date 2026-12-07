@@ -113,7 +113,7 @@ if errorlevel 1 goto :failed
 echo [VXPEngine] Dang chay bo tu kiem tra editor, SDK va VXPEmu...
 "%VENV_PY%" -m compileall -q "%ROOT_DIR%app" "%ROOT_DIR%simulator"
 if errorlevel 1 goto :failed
-for %%T in (harness_native_project_picker.py harness_cmake_cache_relocation.py harness_inspector_engine.py harness_inspector_styles.py harness_background_bitmap.py harness_asset_editor_apply.py harness_smart_guides.py harness_camera_layout_bounds.py harness_editor_layout.py harness_hidden_scrollbars.py harness_language_tips.py harness_multi_alignment.py harness_component_library_flow.py harness_design_pipeline.py harness_sim_tools.py harness_demo_build.py harness_surface2d_lab.py harness_pocket_gear.py harness_pocket_gear_signed.py harness_qeaf_core.py) do (
+for %%T in (harness_native_project_picker.py harness_cmake_cache_relocation.py harness_inspector_engine.py harness_inspector_styles.py harness_background_bitmap.py harness_asset_editor_apply.py harness_smart_guides.py harness_camera_layout_bounds.py harness_editor_layout.py harness_hidden_scrollbars.py harness_language_tips.py harness_multi_alignment.py harness_component_library_flow.py harness_design_pipeline.py harness_sim_tools.py harness_demo_build.py harness_surface2d_lab.py harness_pocket_gear.py harness_pocket_gear_signed.py harness_qeaf_core.py harness_fixed_point_lab.py harness_pixelorama_lab.py harness_homestead_fx.py) do (
     echo [TEST] %%T
     "%VENV_PY%" "%ROOT_DIR%reports\%%T"
     if errorlevel 1 goto :failed

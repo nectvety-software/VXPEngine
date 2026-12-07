@@ -1,0 +1,12 @@
+vxp=D:\MRE\VXPEngine\examples\FixedPointLab\build-arm\main\fixed_point_lab.vxp
+seconds=34.009
+state=Stopped
+frames=97
+fps=2
+loadError=
+consoleLines=4
+--- console tail (last 60) ---
+[INFO ] [Loader] Queued D:\MRE\VXPEngine\examples\FixedPointLab\build-arm\main\fixed_point_lab.vxp
+[INFO ] [AudioOut] waveOut backend ready
+[INFO ] [Engine] Worker running — vm_app_log will appear here live
+[INFO ] [Launcher] App started (VM_MSG_CREATE/PAINT queued)

@@ -93,14 +93,65 @@ MyGame/
   depth buffer 16-bit, UV phối cảnh đúng qua nội suy `1/z`, sampling RGB565
   nearest, sáng Lambert phẳng + fog theo khoảng cách, hỗ trợ index 16-bit
   (`mesh16`) và 32-bit (`mesh32`).
-- Tổ chức pipeline (transform → loại near → raster → depth → sample → light)
+- **Cắt near/far.** Mọi đường vẽ tam giác và mesh đều cắt đa giác theo mặt
+  near và far trước khi chiếu: tam giác vắt qua mặt phẳng được cắt còn phần
+  nhìn thấy rồi vẽ, thay vì bị bỏ nguyên cả cái như trước. Điểm cắt mang
+  đúng `near_z`/`far_z` (không phải giá trị nội suy) nên mép cắt nằm trên mặt
+  phẳng chứ không trôi qua; UV và kênh sáng theo đỉnh cũng được nội suy tại
+  chỗ cắt nên texture không bị dồn về một texel.
+- **`cull_backface` và `wrap_uv` trên `VxpeSoft3DMaterial`** (mặc định 0, nên
+  vật liệu cũ giữ nguyên hành vi). Culling bỏ mặt quay lưng theo dấu diện tích
+  có hướng trên màn hình — giảm khoảng nửa lượng tô trên khối kín, và trên
+  khối kín thì **không đổi pixel nào** của ảnh. Wrap lặp texture theo modulo,
+  dùng phép `&` khi cạnh texture là luỹ thừa của 2 (ARMv5TE không có lệnh chia
+  số nguyên, nên `%` mỗi pixel sẽ đắt hơn cả phần sampler).
+- **`vxpe_soft3d_billboard`** — quad luôn hướng camera, depth-test như hình học
+  thường, chiếu thành hình chữ nhật thẳng trục màn hình nhưng vẫn co giãn theo
+  phối cảnh. Đây là sprite 2.5D: đặt trong không gian 3D, bị vật gần hơn che.
+- **Đường tô không chia mỗi pixel.** Ba hàm cạnh và mọi đại lượng nội suy
+  (depth, `1/z`, `u/z`, `v/z`, `illum/z`) đều là hàm affine của (x, y), nên được
+  cộng dồn bằng hằng số thay vì tính lại từng pixel. Riêng phép chia cho `aa`
+  (hai lần diện tích, khác nhau ở từng tam giác nên không gộp được vào đỉnh)
+  được thay bằng DDA chia-dư: mỗi bước cộng phần dư, tràn thì nhớ 1 — **đúng
+  y nguyên** phép chia cũ mà chỉ tốn một phép cộng và một phép so sánh. Kênh
+  sáng và trộn màu dùng `div255` nhân-dịch thay `/255`. Shader là tham số
+  template nên mỗi chế độ có vòng lặp inline riêng, bỏ được lời gọi hàm gián
+  tiếp mỗi pixel. Đo trên ARM (`objdump`, đếm `__aeabi_*div*` mà mỗi pixel đã
+  tô phải đi qua, bật fog): phẳng 8 → 1, textured 13 → 3, Gouraud 9 → 2,
+  textured+Gouraud 14 → 4 phép chia mỗi pixel. Vòng lặp pixel **không còn
+  `__aeabi_lmul`** — nhân 64-bit chỉ còn trong `tri_setup`/`dda_make`, mỗi tam
+  giác một lần. Đổi lại mã lớn hơn: `.axf` text +3.440 B, `.vxp` +3.424 B
+  (75.987 → 79.411), còn `data`/`bss` không đổi. Ảnh ra **giống hệt từng bit**
+  so với trước (10 cảnh, 768.000 pixel, cả màu lẫn depth); đường tô chỉ dùng số
+  nguyên nên kết quả không phụ thuộc kiến trúc.
+- Ba mức chiếu sáng: phẳng (một giá trị), theo mặt (`mesh->illumination`
+  hoặc `light`), và theo đỉnh — `vxpe_soft3d_triangle_gouraud`,
+  `vxpe_soft3d_triangle_textured_gouraud`, `vxpe_soft3d_mesh16_gouraud`,
+  `vxpe_soft3d_mesh32_gouraud`. Kênh sáng nội suy cùng trọng số `1/z` với UV,
+  nên một mặt cong lớn chuyển sắc mượt mà không phải chia nhỏ thêm tam giác.
+  Mặt phẳng nên giữ đường phẳng rẻ hơn; truyền `NULL` cho mảng sáng theo đỉnh
+  sẽ tự rơi về đường theo mặt.
+- Ví dụ chạy được ở 240×320: `examples/Soft3DShowcase` (bốn chặng primitives →
+  lighting → baked shadow → 2.5D billboards, kèm kiểm thử host).
+- Tổ chức pipeline (transform → cắt near/far → raster → depth → sample → light)
   học theo ý tưởng đã công bố của YMGRE (engine C99 CPU ~200KB, raster +
   depth + texture + lighting + bake offline); toàn bộ mã là viết lại độc lập,
   không bundling mã YMGRE (YMGRE dùng giấy phép noncommercial riêng).
 - Bake offline: `tools/vxp_bake_light.py` nướng sáng từng đỉnh trên máy host,
   kèm `vxpe_soft3d_ray_triangle` / `vxpe_soft3d_bake_vertex_light` cho truy vấn
   bóng; chỉ dữ liệu đã bake lên thiết bị — thiết bị không ray-trace realtime.
-- Kiểm thử: `vxpe_soft3d_runtime` (phẳng, texture, mesh16/32, ray, bake).
+- Kiểm thử: `vxpe_soft3d_runtime` (phẳng, texture, mesh16/32, ray, bake;
+  Gouraud: gradient so với phẳng, giá trị tại trọng tâm, mesh16 ≡ mesh32;
+  cắt near/far: tam giác vắt qua mặt phẳng vẫn vẽ và không ghi depth ngoài
+  frustum; culling: đúng chiều thì giữ, đảo chiều thì bỏ, và sống sót qua cắt;
+  wrap: texture lặp cân bằng hai màu còn clamp thì dồn về texel cuối;
+  billboard: thẳng trục màn hình, bị vật gần hơn che, không bị vật xa che;
+  depth nội suy: so từng pixel bên trong với oracle barycentric dạng dấu phẩy
+  động, đòi lệch ≤ 1 và ≥ 90% khớp tuyệt đối — bắt cả trôi số chậm lẫn lệch
+  một đơn vị có hệ thống; chiếu sáng: `illum = 255` tái tạo đúng albedo,
+  `illum = 0` ra đen — bắt lỗi ở `div255`).
+  Mỗi nhóm đều đã được kiểm chứng ngược bằng cách tiêm lỗi vào lõi
+  (`tests/fault_inject_soft3d.py`, 6 lỗi) để chắc rằng bài kiểm thử thật sự bắt được.
 
 ## 9. Phím tắt
 

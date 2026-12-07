@@ -139,14 +139,20 @@ thì gate nói ngay.
 
 ## Còn mở
 
-* **Gói lõi 2.0.0 chưa mang `docs/POCKETGEAR_PRESENTATION.md`.**
-  `tools/pack_core.py` đã copy file đó vào gói từ v4.13, nhưng manifest của cả ba
-  gói trên máy này — `packaging/coremre/2.0.0` (327 tệp, 13 file `docs/`),
+* **Gói lõi 2.0.0 chưa mang `docs/POCKETGEAR_PRESENTATION.md`.** — ĐÃ ĐÓNG ở v4.17
+  (`docs/changelog/CHANGELOG_v4.17.md`): re-stage thành **361 tệp**, manifest cuối
+  `a8575da5a31dafc0`, 16 file `docs/`, mirror sang bản cài và verify OK cả hai bên.
+  `pack_core.py` đã copy file đó vào gói từ v4.13, nhưng manifest của cả ba
+  gói lúc đó — `packaging/coremre/2.0.0` (327 tệp, 13 file `docs/`),
   `packaging/coremre/1.0.0` (194, 0) và bản cài ở `C:\Program Files\VXPEngine`
-  (271, 8) — đều không có nó. Re-stage sẽ thành 328 tệp và **đổi digest manifest**
+  (271, 8) — đều không có nó. Re-stage thành 328 tệp và **đổi digest manifest**
   mà `docs/QEAF_INTEGRATION.md` + `reports/qeaf/integration.json` đang trích, tức
-  phải ký lại gói lõi. Đó là một lần phát hành core, không phải việc của sample,
-  nên lần này chỉ ghi lại khoảng hở (đã ghi ở `docs/QEAF_INTEGRATION.md`).
+  phải ký lại gói lõi — nên lúc đó chỉ ghi lại khoảng hở (đã ghi ở
+  `docs/QEAF_INTEGRATION.md`). Con số cuối là **361 tệp**, không phải 328: lần
+  re-stage ở v4.17 còn mang theo bảy module Pixelorama, rồi thêm chính
+  `QEAF_INTEGRATION.md` khi gate link nội bộ của packer phát hiện
+  `PIXEL_JOINT_TECHNIQUE.md` tham chiếu nó. Bản cài 271-tệp cũng đã được mirror
+  lại; digest cũ `d808eee038f37997` không còn trên máy này.
 * **Cái giá của lựa chọn:** panel rộng bằng khung nên trục X không còn là nơi
   subsample. Sample vẫn dạy LUT + tap 50/50, nhưng dạy trên trục Y; ai muốn lại
   nguyên hình "160→128 ngang" thì phải hẹp hơn `FW`.

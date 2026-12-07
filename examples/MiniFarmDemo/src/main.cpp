@@ -7,6 +7,7 @@
 
 #include "vxpgdx/VxpGdx.h"
 #include "graphics/particles/VxpParticlePool.h"
+#include "platforms/VxpPower.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -27,6 +28,7 @@ enum Direction { DIR_DOWN=0, DIR_LEFT=1, DIR_RIGHT=2, DIR_UP=3 };
 enum Tool { TOOL_HOE=0, TOOL_SEED=1, TOOL_HARVEST=2, TOOL_WATER=3 };
 
 static VMINT g_layer=-1,g_timer=-1;
+static int g_keep_on=1;
 static VMUINT16 g_frame[SCREEN_W*SCREEN_H];
 static uint16_t g_cells[WORLD_TILES*WORLD_TILES];
 
@@ -307,6 +309,10 @@ static void draw_world(){
     vxpe_particles_draw(&g_particles,g_frame,SCREEN_W,SCREEN_H);
 
     g_stage.draw(g_frame,SCREEN_W,SCREEN_H);
+    int px=SCREEN_W-16;
+    vxpe2d_fill_rect(g_frame,SCREEN_W,SCREEN_H,px,6,9,9,RGB565(10,12,18));
+    vxpe2d_fill_rect(g_frame,SCREEN_W,SCREEN_H,px+1,7,7,7,
+                     vxpe_power_is_keeping_on()?RGB565(80,220,120):RGB565(90,96,110));
 }
 
 static void present(){
@@ -342,6 +348,7 @@ static void start(){
     }
     if(g_layer<0)g_layer=vm_graphic_create_layer(0,0,vm_graphic_get_screen_width(),vm_graphic_get_screen_height(),-1);
     if(g_timer<0)g_timer=vm_create_timer(33,tick);
+    vxpe_power_init(g_keep_on,0);
     draw_game();
 }
 
@@ -352,6 +359,12 @@ static void stop(){
 
 extern "C" void handle_keyevt(VMINT event,VMINT key){
     if(event!=VM_KEY_EVENT_DOWN&&event!=VM_KEY_EVENT_REPEAT)return;
+    vxpe_power_notify_input();
+    if(key==VM_KEY_LEFT_SOFTKEY){
+        g_keep_on=vxpe_power_get_keep_on()?0:1;
+        vxpe_power_set_keep_on(g_keep_on);
+        draw_game();return;
+    }
     if(g_inventory_open){
         if(key==VM_KEY_UP||key==VM_KEY_NUM2)g_inventory_list.selectPrevious();
         else if(key==VM_KEY_DOWN||key==VM_KEY_NUM8)g_inventory_list.selectNext();
@@ -371,6 +384,7 @@ extern "C" void handle_keyevt(VMINT event,VMINT key){
 }
 
 extern "C" void handle_penevt(VMINT event,VMINT x,VMINT y){
+    vxpe_power_notify_input();
     if(g_inventory_open){
         if(event==VM_PEN_EVENT_TAP)g_stage.touchDown(x,y,0,0);
         else if(event==VM_PEN_EVENT_MOVE)g_stage.touchDragged(x,y,0);
@@ -388,10 +402,10 @@ extern "C" void handle_penevt(VMINT event,VMINT x,VMINT y){
 }
 
 extern "C" void handle_sysevt(VMINT msg,VMINT){
-    if(msg==VM_MSG_CREATE||msg==VM_MSG_ACTIVE)start();
+    if(msg==VM_MSG_CREATE||msg==VM_MSG_ACTIVE){start();vxpe_power_on_sysevt(msg);}
     else if(msg==VM_MSG_PAINT)draw_game();
-    else if(msg==VM_MSG_INACTIVE)stop();
-    else if(msg==VM_MSG_QUIT){stop();free_game_assets();vm_exit_app();}
+    else if(msg==VM_MSG_INACTIVE){vxpe_power_on_sysevt(msg);stop();}
+    else if(msg==VM_MSG_QUIT){vxpe_power_on_sysevt(msg);stop();free_game_assets();vm_exit_app();}
 }
 
 extern "C" void vm_main(void){

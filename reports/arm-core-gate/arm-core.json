@@ -17,14 +17,37 @@
     "-fno-use-cxa-atexit",
     "-fno-rtti"
   ],
-  "measured_utc": "2026-10-22T14:25:21Z",
+  "measured_utc": "2026-10-27T23:23:03Z",
   "toolchain_file_sha256": "31523737559c0fba2bad000bb151a39a1136bd45874a07c4d67158baa7b1d396",
   "totals": {
-    "sources": 6,
-    "built": 6,
+    "sources": 12,
+    "built": 12,
     "failures": 0
   },
   "results": [
+    {
+      "source": "src/graphics/VxpAnim2D.cpp",
+      "sha256": "18ac890a656cb1ae268521e714c5c6e6184e3197099bdc7a7f32f7ca9093c132",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 938,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "undefined": [
+        "__aeabi_idiv",
+        "memcpy",
+        "memset"
+      ],
+      "float_symbols": [],
+      "problems": [],
+      "status": "ok"
+    },
     {
       "source": "src/graphics/VxpBlend2D.cpp",
       "sha256": "f5a5cc47db4334661fe82c457e5f18072d470a66fcc0aff3831b2450dabbcad0",
@@ -39,6 +62,18 @@
         "bss": 0,
         "data_rel_ro": 0
       },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_uidiv",
+        "__gnu_thumb1_case_uqi",
+        "_GLOBAL_OFFSET_TABLE_",
+        "vxpe_bayer4",
+        "vxpe_dither_pattern_ok",
+        "vxpe_dither_pattern_owned",
+        "vxpe_pal_from_hls",
+        "vxpe_pal_hls"
+      ],
+      "float_symbols": [],
       "problems": [],
       "status": "ok"
     },
@@ -56,6 +91,52 @@
         "bss": 0,
         "data_rel_ro": 48
       },
+      "undefined": [],
+      "float_symbols": [],
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpFixedQ14.cpp",
+      "sha256": "89f67b0eab62c257bc665d8d45e9ae17d03a5a45ca2d7bf3520241ffb0f92073",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 480,
+        "rodata": 512,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "undefined": [
+        "__aeabi_lmul",
+        "memcpy"
+      ],
+      "float_symbols": [],
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpOutline2D.cpp",
+      "sha256": "cea2846ffec7b24e9495c519e3db227c4d192731bd9269a41bbf6bf4e2779a7b",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 2186,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "undefined": [
+        "memset",
+        "vxpe_blend_cover565"
+      ],
+      "float_symbols": [],
       "problems": [],
       "status": "ok"
     },
@@ -73,23 +154,100 @@
         "bss": 0,
         "data_rel_ro": 0
       },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_uidiv",
+        "_GLOBAL_OFFSET_TABLE_",
+        "memset",
+        "vxpe_bayer4",
+        "vxpe_blend_cover565"
+      ],
+      "float_symbols": [],
       "problems": [],
       "status": "ok"
     },
     {
-      "source": "src/graphics/VxpRender2D.cpp",
-      "sha256": "09284640131f7afac29a053d417b7bdcf2a07c2dbfd81a300033e804e5b92656",
+      "source": "src/graphics/VxpPosterize2D.cpp",
+      "sha256": "6af7033f5da4b0db52da9529b65bcbb43e42834605147e435e90417b6ea3d7a2",
       "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
       "exit": 0,
       "warnings": 0,
       "stderr_tail": "",
       "sections": {
-        "text": 5304,
+        "text": 2316,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_uidiv",
+        "_GLOBAL_OFFSET_TABLE_",
+        "memcpy",
+        "memset",
+        "vxpe_bayer8",
+        "vxpe_pal_add",
+        "vxpe_pal_cache_reset",
+        "vxpe_pal_from_hls",
+        "vxpe_pal_hls",
+        "vxpe_pal_index_cached",
+        "vxpe_pal_reset"
+      ],
+      "float_symbols": [],
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpRender2D.cpp",
+      "sha256": "e50fa35340752788ed93f5c8fb589cfdb96500f23d57eda76cedde0a75c1d685",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 5328,
         "rodata": 80,
         "data": 0,
         "bss": 0,
         "data_rel_ro": 0
       },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_idivmod",
+        "__aeabi_ldivmod",
+        "__aeabi_lmul",
+        "__aeabi_uidiv",
+        "__aeabi_uldivmod",
+        "memcpy",
+        "memset",
+        "vxpe_anim_step",
+        "vxpe_blend_cover565"
+      ],
+      "float_symbols": [],
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpReplace2D.cpp",
+      "sha256": "85d54ce7805d8151b5d24ac6294a60fecbbc2421abc57901eb30ae6d6fddf5c0",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 934,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_uidiv",
+        "memset"
+      ],
+      "float_symbols": [],
       "problems": [],
       "status": "ok"
     },
@@ -107,6 +265,8 @@
         "bss": 0,
         "data_rel_ro": 0
       },
+      "undefined": [],
+      "float_symbols": [],
       "problems": [],
       "status": "ok"
     },
@@ -124,6 +284,41 @@
         "bss": 0,
         "data_rel_ro": 0
       },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_ldivmod",
+        "__aeabi_lmul",
+        "__aeabi_uidiv",
+        "memset"
+      ],
+      "float_symbols": [],
+      "problems": [],
+      "status": "ok"
+    },
+    {
+      "source": "src/graphics/VxpToneMap2D.cpp",
+      "sha256": "68d4bd45c9fd0624ec0ada642153d376b295a71f720facacf02b2e3d68d9c2ec",
+      "command": "-fpic -march=armv5te -fvisibility=hidden -mlittle-endian -fdata-sections -ffunction-sections -mthumb -D__MRE_COMPILER_GCC__ -std=c++17 -fno-threadsafe-statics -fno-exceptions -fno-non-call-exceptions -fno-use-cxa-atexit -fno-rtti",
+      "exit": 0,
+      "warnings": 0,
+      "stderr_tail": "",
+      "sections": {
+        "text": 1838,
+        "rodata": 0,
+        "data": 0,
+        "bss": 0,
+        "data_rel_ro": 0
+      },
+      "undefined": [
+        "__aeabi_idiv",
+        "__aeabi_idivmod",
+        "__aeabi_uidiv",
+        "memset",
+        "vxpe_pal_index",
+        "vxpe_pal_ramp",
+        "vxpe2d_rgb565"
+      ],
+      "float_symbols": [],
       "problems": [],
       "status": "ok"
     }

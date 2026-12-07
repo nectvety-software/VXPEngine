@@ -42,6 +42,8 @@ set(COREMRE_SOURCES
     src/graphics/VxpStory2D.cpp
     src/graphics/VxpPixelFont.cpp
     src/graphics/VxpVfx2D.cpp
+    src/graphics/VxpHomestead2D.cpp
+    src/graphics/VxpFixedQ14.cpp
     src/action2d/VxpTilemap2D.cpp
     src/action2d/VxpCamera2D.cpp
     src/action2d/VxpBody2D.cpp
@@ -85,6 +87,7 @@ set(COREMRE_SOURCES
     src/physics/TilePixelCollision.cpp
     src/platforms/PlatformCapabilities.cpp
     src/platforms/PlatformLog.cpp
+    src/platforms/VxpPower.cpp
 )
 
 add_library(coremre STATIC ${COREMRE_SOURCES})

@@ -1,0 +1,31 @@
+{
+  "format": "VXPEngine VXP Project",
+  "format_version": 2,
+  "engine_version": "2.0.0",
+  "name": "PixeloramaLab",
+  "app_name": "pixelorama_lab",
+  "developer": "VXPstore",
+  "template": "blank",
+  "template_version": "2.0.3",
+  "layout_version": 2,
+  "created_at": "2026-10-27T04:15:48.786202+00:00",
+  "modified_at": "2026-10-27T04:15:48.786202+00:00",
+  "screen": {
+    "width": 240,
+    "height": 320,
+    "type": "MRE QVGA Portrait"
+  },
+  "mre": {
+    "sdk_version": "3.0",
+    "api": "File Audio ProMng",
+    "ram_kb": "800",
+    "imsi": "91234567890",
+    "app_id": "9821907"
+  },
+  "app_id": "9821907",
+  "signing": {
+    "owner": "VXPEngine",
+    "cert_id": "1",
+    "app_id_source": "engine"
+  }
+}

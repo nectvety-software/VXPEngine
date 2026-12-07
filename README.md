@@ -121,6 +121,14 @@ card được kiểm tra tự động trong `run_windows.bat test` (xem
 [hướng dẫn kiểm chứng runtime](docs/RUNTIME_VERIFICATION.md) để biết cách chạy
 `VXPTest` headless, cập nhật goldens và kiểm tra pen input).
 
+Hai lab mới đi kèm gate frame-hash trong `run_windows.bat test`:
+[PixeloramaLab](examples/PixeloramaLab/README.md) bày sáu module Pixelorama
+(blend 21 chế độ, thư viện dither, gradient map + posterise, outline/shadow,
+recolour theo tolerance, tag + onion) trên một màn 240×320, mỗi module có ảnh
+"identity" riêng để chứng minh nó thật sự vẽ; [FixedPointLab](examples/FixedPointLab/README.md)
+vẽ một hành tinh khí bằng lõi Q14 số nguyên (hình học 362 đỉnh + tô Lambert/
+Blinn-Phong từng pixel) và in selfcheck số học ngay trên khung.
+
 Chạy `run_windows.bat test` để tự động kiểm tra Inspector, Asset Editor,
 Component Library, DTFE/C bindings, simulator, SDK/VXPEmu và build ARM của cả hai project mẫu.
 

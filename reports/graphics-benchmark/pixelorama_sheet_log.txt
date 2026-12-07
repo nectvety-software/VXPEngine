@@ -1,0 +1,54 @@
+P1 ALPHA drew the same picture as COPY on this ramp pair
+P1 21 mode cells: 20 distinct pictures, 1 repeats, 0 law violations in 0 cells, 0 cells left the ramp untouched
+P2 blend  cov 255: 0 of 3300 pixels are neither backdrop nor source
+P2 blend  cov 160: 3300 of 3300 pixels are neither backdrop nor source
+P2 blend  cov  80: 3300 of 3300 pixels are neither backdrop nor source
+P2 blend  cov  32: 3119 of 3300 pixels are neither backdrop nor source
+P2 dither cov 255: 3300 of 3300 cells own the source, the 4x4 rule names 3300, 0 pixels off the pair
+P2 dither cov 160: 2062 of 3300 cells own the source, the 4x4 rule names 2062, 0 pixels off the pair
+P2 dither cov  80: 1053 of 3300 cells own the source, the 4x4 rule names 1053, 0 pixels off the pair
+P2 dither cov  32: 412 of 3300 cells own the source, the 4x4 rule names 412, 0 pixels off the pair
+P2 blended arms invented 9719 off-pair colours in 13019 changed pixels | dithered arms invented 0 and missed the matrix count on 0 strips
+P2 bayer16 layer at coverage 128: 1659 cells owned, the byte thresholds name 1659, 0 pixels off the pair
+P2 indexed layer through the palette vs the 565 layer over the identical ramp: 0 pixels differ
+P3 Bayer 2x2  2x2 : 2700 of 3600 cells painted, its table names 2700, level shift 6
+P3 Bayer 4x4  4x4 : 2025 of 3600 cells painted, its table names 2025, level shift 4
+P3 Bayer 8x8  8x8 : 1856 of 3600 cells painted, its table names 1856, level shift 2
+P3 Bayer 16x16 16x16: 1816 of 3600 cells painted, its table names 1816, level shift 0
+P3 authored stripes: init 1, 5000 of 10000 cells painted, table names 5000; whole columns per parity 62/0/63/0, 0 columns partially painted
+P3 3x3 authored table: init 0, ok() 0, drawn with a refused pattern painted 1750 cells, the built-in 4x4 names 1750 of 2160
+P4 gradient map 4 steps: 0 off-ramp pixels, 4 steps used (640/729/830/1057), 0 sampler-law mismatches, 22 pixels within one luma code of a bin edge, 3256 of 3256 px changed
+P4 palette gradient map: 16 of 16 entries rewritten, 290 plane cells repainted of 290 covered, plane bytes untouched
+P4 post 4 flat        colors   4 dither   0: 15 distinct channel codes, 3255 of 3256 px changed
+P4 post 4 dithered    colors   4 dither 256: 15 distinct channel codes, 3255 of 3256 px changed
+P4 post 255 = identity colors 255 dither   0: 123 distinct channel codes, 0 of 3256 px changed
+P4 posterise: 2821 pixels the offset moved (1401 even parity, 1420 odd), 0 rectangle pixels off the single-colour sampler, 0 band-law problems
+P5 body has 1160 covered cells of 2304 | rings: diamond 506, circle 606, square 672 | figure inside 1160, border-only 672 ring and 0 body, indexed 672
+P5 solid block: outside ring 448 cells (rule names 448), body under it 576 of 576 | inside ate 320 and left 256 its own colour (rule names 320 eaten, 256 left), 0 third colours, 0 body cells not drawn, 0 ring cells written outside
+P5 indexed vs 565 outline pictures: 0 pixels differ
+P5 width 0, border only: 0 pixels changed
+P6 SHADOW + BODY   offset +5,+5: 284 cells painted, the silhouette rule names 284
+P6 SHADOW ONLY     offset +5,+5: 284 cells painted, the silhouette rule names 284
+P6 OFFSET -9,+7    offset -9,+7: 347 cells painted, the silhouette rule names 347
+P6 INDEXED         offset +5,+5: 284 cells painted, the silhouette rule names 284
+P6 shadow-only cell: 0 body pixels moved by the shadow blit, 1199 painted of 1199 expected across the four cells
+P6 indexed shadow + body vs the 565 pair: 0 pixels differ
+P7 tol   0: 64 of 3072 px accepted (band 1x1x1 codes), 64 recoloured, 0 wrong, second pass moved 0
+P7 tol   8: 128 of 3072 px accepted (band 2x5x3 codes), 128 recoloured, 0 wrong, second pass moved 0
+P7 tol  24: 576 of 3072 px accepted (band 6x12x5 codes), 576 recoloured, 0 wrong, second pass moved 0
+P7 tol 100: 3072 of 3072 px accepted (band 20x40x22 codes), 3072 recoloured, 0 wrong, second pass moved 0
+P7 plane arms: 0 rule violations, 0 pixels a second pass moved
+P7 palette recolour: 1 of 16 entries in the band, 1 reported rewritten, 1 visibly moved
+P7 same plane, remapped palette: 44 sprite pixels repainted, the band names 44 of them
+P7 index collapse 4->6: 44 bytes moved, rule names 44, 0 holes broken, 0 unexpected values, 286 hole cells in the sprite
+P7 byte form beside the untouched plane: 44 pixels differ, the plane moved 44 bytes
+P8 onion layer 1 past: frame 2, alpha 153 of 153, 852 px painted over 213 cells
+P8 onion skin: 0 falloff mismatches, 0 ghosts with the wrong cell count, 0 window refusals disagreed
+P8 mode ONCE  : 0 1 2 3 | 3 3 3 3 | 3 3 3 3  (finished 1)
+P8 mode CYCLE : 0 1 2 3 | 0 1 2 3 | 0 1 2 3  (finished 0)
+P8 mode PINGPONG: 0 1 2 3 | 2 1 0 1 | 2 3 2 1  (finished 0)
+P8 cursor laws: 0 sequence violations, 0 mode endpoint problems, 0 batching disagreements
+P8 tags: walk at 0, Walk at -1, idle at -1, attack region [4,5] ok 1, region 4..40 clamped to [4,5] ok 1, snap lands on frame 4
+P8 duration: frame 0 is 40 ms at scale 256 and 80 ms at 512; one 40 ms tick advanced to 1 and 0
+pixelorama_sheet: wrote D:\MRE\VXPEngine\reports\graphics-benchmark\pixelorama_sheet.ppm (640x1024)
+pixelorama_sheet: OK

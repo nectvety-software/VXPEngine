@@ -96,9 +96,56 @@ int drawn = vxpe25d_batch_flush(&batch,fb,240,320,&camera);
 
 In the host benchmark the combined scene - one full-screen ground pass plus 48 unsorted trees with shadows - measures 0.735 ms/frame at 240×320 versus 0.583 ms for the hand-ordered billboard scene (see `reports/graphics-benchmark/README.md`); correct per-frame sorting and a perspective-correct floor cost about 0.15 ms at QVGA.
 
+## Soft 3D: near/far clipping, back-face culling, texture wrap, world billboards
+
+`graphics/VxpSoft3D.h` grew the four things that separated a demo rasterizer from one you can actually build a scene on. All four default to the previous behaviour, so existing code is unaffected.
+
+**Near/far clipping.** Every triangle and mesh entry point used to project first and drop the whole triangle if any single vertex fell outside `near_z`/`far_z` — so walking the camera towards a wall deleted whole facets at the frustum edge. Clipping now happens in camera space before projection: a `CamV` carries position plus `u_q8`/`v_q8`/illumination, a Sutherland-Hodgman pass cuts the polygon against both planes, and the result is fanned back into triangles. The crossing vertex takes exactly `plane_z` rather than an interpolated approximation, so a clipped edge sits on the plane instead of drifting past it, and UVs and per-vertex light are interpolated at the cut so textures do not collapse to one texel. Every public draw call funnels through one `draw_tri()`, so a shading mode cannot silently keep the old reject-the-whole-triangle behaviour while its sibling is fixed.
+
+**Back-face culling and texture wrap** are two new bytes on `VxpeSoft3DMaterial` (`cull_backface`, `wrap_uv`), both zero after `vxpe_soft3d_material_init`. Culling tests the sign of the screen-space polygon area, which is preserved by clipping and by the fan, so it keeps working on straddling geometry. Wrap reduces the texel index modulo the texture size, using an `&` mask when the edge is a power of two: ARMv5TE has no integer divide instruction, so a `%` per pixel would cost more than the rest of the sampler. One boundary is worth knowing: a UV landing exactly on `width` samples texel 0 when wrapping (the start of the next tile) and the last texel when clamping.
+
+**`vxpe_soft3d_billboard`** places a camera-facing quad at a world position. Because the camera only yaws, its right vector is `(cos_yaw, 0, sin_yaw)`, which makes the projected quad exactly axis-aligned on screen while still scaling with distance and losing the depth test to nearer geometry — that is the 2.5D sprite. It is ordinary geometry to the rasterizer, so it needs no separate sort key and cannot be drawn in the wrong order.
+
+Culling is a correctness tool as much as a speed one: it halves fill on closed solids and, on a closed solid, is **pixel-neutral**. That property is a useful test. Turning it on in `examples/Soft3DShowcase` immediately exposed three winding defects that had been invisible for as long as nothing culled, because shading reads the stored vertex normals rather than the winding: `mesh_cylinder` was wound inside-out end to end, `mesh_plane`'s second triangle per cell faced down while the first faced up, and `mesh_sphere` swept a full 360° so it double-covered itself with an inverted inner layer. With all three fixed, the SHADOW and 2.5D stages render pixel-identically with culling on and off, and PRIMITIVES differs by 18 silhouette pixels.
+
+## Soft 3D: a fill path that divides once per pixel, not eight times
+
+`VxpSoft3D` is a separate rasterizer from `VxpToon3D`, and it kept the textbook inner loop: three 64-bit edge functions recomputed from scratch per candidate pixel, then a 64-bit multiply-accumulate of the three edge values divided by the doubled triangle area to get depth — *before* the depth test, so every pixel in the bounding box paid it whether it survived or not. Shading arrived through a function pointer into a second function that divided each colour channel by 255. On ARMv5TE none of that divides in hardware, so each one was a call into `__aeabi_uldivmod` or `__aeabi_idiv`, the software routines that dominate this core's profile. On the Thumb object `objdump` attributed 5 `ldivmod` to `tex_shade`, 1 `uldivmod` to `raster`, 3 `idiv` to `shade565`, 3 `uidiv` to `mix565` and 1 to `apply_fog`.
+
+The fix rests on one property: every interpolated channel is affine in `(x, y)`, so each can be advanced by a constant delta instead of recomputed. The obstacle is that the divisor — `aa`, twice the signed triangle area — differs per triangle and is not a power of two, so a reciprocal cannot be folded into the vertex values once and for all, and a fixed-point reciprocal loses a unit exactly when the true quotient lands on an integer. The loop therefore carries a **quotient and a remainder** per channel (`Dda` in the source): the remainder stays in `[0, aa)`, so at most one carry is needed per step.
+
+```cpp
+static inline void dda_step(int64_t& v, int64_t& rem, int64_t q, int64_t r,
+                            int64_t aa) {
+    rem += r; v += q;
+    if (rem >= aa) { rem -= aa; v += 1; }   /* floor, not truncation */
+}
+```
+
+This reproduces `floor(num / aa)` exactly, including for negative numerators — `dda_split` normalises the remainder to `[0, aa)` rather than letting C++ truncate towards zero. The x and y gradients of `q` and `r` are computed once per triangle, so the per-pixel work is two adds and one compare.
+
+Three smaller costs went the same way. `div255` replaces the per-channel divide by 255 in shading and fog blending with `(v + 1u + (v >> 8)) >> 8`, which is exact for `v <= 65535`; the `+1` is load-bearing, not a rounding nicety. `Fog` hoists the near/far comparisons and the span out of the pixel loop but **keeps** the plain 32-bit division — `(z - near) * 255` fits in 32 bits, so that is `__aeabi_uidiv` rather than the 64-bit routine, and a Q32 reciprocal of `span` was measurably one low on integer results. And the shaders are now template parameters (`FlatShader`, `TexShader`, `GouraudShader`, `TexGouraudShader`) declaring `static constexpr bool kIz, kIu, kIl`, so `if constexpr` deletes the channels a mode does not use and each mode gets its own inlined loop instead of a per-pixel indirect call.
+
+The result is the only remaining per-pixel divide being the ones a mode genuinely needs — the two a textured triangle spends on `iu/iz` and `iv/iz`, and one on `il/iz` where per-vertex light is interpolated. Counting divide-helper call sites reached per shaded pixel with fog enabled:
+
+| mode | before → after |
+|---|---|
+| flat | 8 → 1 |
+| textured | 13 → 3 |
+| Gouraud | 9 → 2 |
+| textured + Gouraud | 14 → 4 |
+
+The "before" column is one `__aeabi_uldivmod` for depth on **every candidate pixel in the bounding box**, before the depth test, plus three per-channel `__aeabi_idiv` in `shade565`, one `__aeabi_uidiv` in `apply_fog` and three in `mix565`. The pixel loop itself is now pure adds: `objdump` finds no `__aeabi_lmul` in any `raster_t` instantiation or any shader, only in `tri_setup` and `dda_make`, which run once per triangle.
+
+The cost is code size, not memory: the sample's linked `.axf` text grows 34,752 → 38,192 bytes and its `.vxp` 75,987 → 79,411, while `data` (320) and `bss` (233,036) do not move — four template instantiations of the loop are emitted where one indirect-call loop used to be. Nothing allocates, and the caller still owns both buffers.
+
+Rewriting a rasterizer is the kind of change that "looks fine" without being fine, so the requirement was bit-identity, not visual similarity. A temporary harness rendered a deterministic ten-scene corpus (flat, flat with fog, textured, textured with wrap, Gouraud, textured Gouraud, billboard, `mesh16` textured, `mesh32` Gouraud, overlapping depths) and hashed colour and depth per scene: across 768,000 pixels the new loop is pixel- and depth-identical to the old one. Reaching that took three attempts — a Q16-scaled channel, then a Q32 reciprocal, then the DDA — and the first two were each caught by a diff of 163 to 34,361 pixels per scene.
+
+Two of the six faults in `tests/fault_inject_soft3d.py` target this path specifically, and both are caught: dropping the DDA carry (`if (rem >= aa) { rem -= aa; }`) and dropping the `div255` carry. In isolation, removing the DDA carry turns section 10 of `tests/vxpe_soft3d_regression.cpp` from `exact=5053 (100.0%) max_err=0` into `exact=3 (0.1%) max_err=50`; breaking `div255` turns section 11 from `bad_lit=0` into `bad_lit=946`. Section 10 compares every interior pixel's stored depth against a floating-point barycentric oracle, and section 11 pins that `illum = 255` reproduces the albedo exactly while `illum = 0` is black — an assertion that only holds if the 255 divisor is exact.
+
 ## Compatibility and tests
 
-The new 2.5D camera fields are appended to `VxpeCamera25D`; callers that zero-initialize the struct retain the legacy +Z, level camera. Rebuild projects against the updated header because the public struct has grown. Existing renderer entry points and their flat-light behavior are unchanged. Regression coverage checks yaw/pitch projection, extreme-coordinate rejection, per-vertex band transitions, textured per-vertex lighting (proving the Gouraud path yields several cel bands where flat lighting yields one), quad-wrapper byte-equivalence, clipping, and the C API.
+The new 2.5D camera fields are appended to `VxpeCamera25D`; callers that zero-initialize the struct retain the legacy +Z, level camera. Rebuild projects against the updated header because the public struct has grown. `VxpeSoft3DMaterial` also grew two bytes (`cull_backface`, `wrap_uv`) at the end, so zero-initialised or `vxpe_soft3d_material_init`-built materials keep the old behaviour exactly. Existing renderer entry points and their flat-light behavior are unchanged. Regression coverage checks yaw/pitch projection, extreme-coordinate rejection, per-vertex band transitions, textured per-vertex lighting (proving the Gouraud path yields several cel bands where flat lighting yields one), quad-wrapper byte-equivalence, clipping, and the C API.
 
 `tests/vxpe_toon3d_regression.cpp` and `tests/vxpe_toon3d_c_api.c` are the entry points for these paths; both are built and run by `ctest`. The suite pins the fill rule (a quad split into two triangles must report drawn counts that add up to the covered pixel count, and swapping their submission order must not change one pixel) and `depth_bias` (a coincident face pulled towards the camera must win whichever is submitted first).
 

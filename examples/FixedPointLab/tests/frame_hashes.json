@@ -1,0 +1,22 @@
+{
+  "vxp": "fixed_point_lab.vxp",
+  "vxp_bytes": 66579,
+  "screen": "240x320",
+  "boot": {
+    "state": "Stopped",
+    "frames": "97",
+    "fps": "2",
+    "seconds": "34.009"
+  },
+  "note": "Static card of examples/FixedPointLab: the canonical pose (yaw 40, pitch 18, tilt -12) lit from azimuth -45 / elevation 16, then each Q14 stage replaced by its identity with digits 1..4 (card-off-N: 1 identity rotation, 2 flat light, 3 no specular, 4 no per-pixel pass). card-tap4 is the pen proof (one tap on the globe = the key-4 substitution); card-tap-back restores the card and card-again re-enters it after a live excursion and must equal card. Regenerate with `python reports/harness_fixed_point_lab.py --update`. The live-* frames are deliberately not goldens: the header prints the tick and FPS by design, so they only have to differ from each other in the text-free scene strip (y 30..236).",
+  "frames": {
+    "card": "6353cf2ba5594b351dd9b5829e5f5211b773905d64e379ff7316e8b11b1b0ace",
+    "card-off-1": "b9cf86e538605b5492c4a88fd94d260f2a8a2d538c7c780f53cdef399c841315",
+    "card-off-2": "0de9ec7f7da41ce15756f1f902fa378a04ef307a12cf5807cfbc713eb432b9d2",
+    "card-off-3": "179ddfdea68343d3ec055d262c26871ceb64708245ddd034dca9809297047f47",
+    "card-off-4": "526c12d9197d91abd7b8d35c8b874739d6e8bead565781747e1b7277ff462582",
+    "card-tap4": "526c12d9197d91abd7b8d35c8b874739d6e8bead565781747e1b7277ff462582",
+    "card-tap-back": "6353cf2ba5594b351dd9b5829e5f5211b773905d64e379ff7316e8b11b1b0ace",
+    "card-again": "6353cf2ba5594b351dd9b5829e5f5211b773905d64e379ff7316e8b11b1b0ace"
+  }
+}

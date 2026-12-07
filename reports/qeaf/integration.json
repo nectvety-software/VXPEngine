@@ -1,8 +1,8 @@
 {
   "package": {
-    "path": "D:/MRE/VXPEngine/packaging/coremre/2.0.0",
-    "files": 327,
-    "manifest_prefix": "82145afafcb6a9fb"
+    "path": "C:/Program Files/VXPEngine/packaging/coremre/2.0.0",
+    "files": 361,
+    "manifest_prefix": "f44377e713d9d93a"
   },
   "captures": {
     "vxpqeaf-pocketgear-card.png": "card.png",
@@ -11,10 +11,11 @@
   },
   "package_build": {
     "vxp": "D:/MRE/VXPEngine/tmp/qeaf_build/main/pocket_gear.vxp",
-    "bytes": 391911,
-    "sha256": "3b0a65af0eb8914d419c0d0064940d8eb3c467c460f33ed856f815945bf351ed",
-    "seconds": 10.7,
-    "package": "D:/MRE/VXPEngine/packaging/coremre/2.0.0"
+    "bytes": 395343,
+    "sha256": "81a58368c4af4e32d2511d36399b641dc23b378453723eae69e2837d751454d7",
+    "seconds": 9.1,
+    "package": "C:/Program Files/VXPEngine/packaging/coremre/2.0.0",
+    "package_manifest": "f44377e713d9d93a"
   },
   "live": {
     "shot": "D:/MRE/VXPEngine/reports/qeaf/vxpqeaf-live-capture.png",

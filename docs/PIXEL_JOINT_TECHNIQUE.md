@@ -184,7 +184,8 @@ Two findings only looking gives you:
 
 * `engine/coremre/tests/vxpe_palette2d_regression.cpp`,
   `vxpe_dither2d_regression.cpp` and `vxpe_subpix2d_regression.cpp` cover the
-  arithmetic, plus the C99 include gates; 39/39 ctest targets pass.
+  arithmetic, plus the C99 include gates; the tree that ships this page has 53
+  ctest targets and all 53 pass (39 of them pre-date the Pixelorama modules).
 * The sheet probe exits non-zero when a panel stops drawing. Red gate K proved
   it: forcing `clip_x/clip_y` back to 0 in the probe's blit helper made the
   dithered half of P1 empty, and the probe reported
@@ -197,10 +198,17 @@ Two findings only looking gives you:
   `VxpPalette2D.cpp` and `VxpSubpix2D.cpp` for ARMv5TE and packs
   `vampire_veil.vxp` (485,739 bytes, 2026-10-22).
 * `python tools/pack_core.py` then `python tools/verify_core.py` ship the two new
-  headers and both `.cpp` files in `packaging/coremre/2.0.0` (327 files, signature
+  headers and both `.cpp` files in `packaging/coremre/2.0.0` (327 files at that
+  release, signature
   OK). `pack_core.py` also refuses to pack when a shipped `docs/*.md` links to a
   file the package does not carry — it caught a missing
   `RUNTIME_VERIFICATION.md` on its first run, so it is a working gate, not decor.
+  (The v4.17 re-stage that added the Pixelorama modules took the package to 361
+  files; see [QEAF_INTEGRATION.md](QEAF_INTEGRATION.md). That page also explains
+  why no shipped doc quotes this package's manifest digest any more:
+  `manifest.json` holds the sha-256 of every file in the package, the docs are
+  among them, so the number a shipped page cites is invalidated by the next edit
+  to any shipped page. `reports/qeaf/integration.json` carries the live value.)
 * The `*.ppm`/`*.pgm`/`*.pbm binary` rules in `.gitattributes` exist because these
   panels contain no `0x00` byte, so git's auto-detection files them as text and
   `core.autocrlf` injects a CR before every `0x0A` *pixel* byte: in a scratch repo

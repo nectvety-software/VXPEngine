@@ -699,6 +699,12 @@ static uint16_t pxRamp[8];
 static VxpeGradientMap2D pxMap{};
 static VxpePosterize2D pxPostPlain{}, pxPostDither{};
 static VxpePalGradientMap pxPalMap{};
+/* E's two descriptors: the 565 surface is painted from the layer palette, so the
+ * recolour that census runs is a pxLayerPal colour; the plane and palette forms
+ * work on pxArtPal, whose entries the layer palette has no relation to, so they
+ * get a descriptor aimed at an entry that is really in the plane. */
+static VxpeReplaceColor565 pxTol{}, pxTolArt{};
+static VxpePalette2D pxWorkPal{};
 static uint16_t pxReplaced = 0;
 static int pxAccepted = 0;
 static uint8_t pxbMask[(PXB_W * PXB_H + 7) / 8];
@@ -725,9 +731,14 @@ static int pxSelfChecks = 0;
  * parameterised loop would put the loop's own work inside the sample. */
 static uint8_t pxTimedMode = 0, pxTimedCoverage = 255, pxTimedDither = 0;
 static const VxpeDitherPattern* pxTimedPattern = nullptr;
+static const VxpeReplaceColor565* pxTimedTol = nullptr;
 static const VxpeAnimClip* pxTimedClip = nullptr;
 static const VxpeAnimTag* pxTimedTag = nullptr;
 static int pxTimedOnionLayers = 3;
+
+/* Rebuilt between the E censuses, so a claim about "how many pixels the fixture
+ * holds of the target colour" is measured on art no earlier pass has eaten. */
+static void px_fill_e_surface();
 
 static void px_expect(bool ok, const char* what) {
     if (!ok) {
@@ -752,6 +763,17 @@ static int pxb_visible() {
     for (int y = 0; y < PXB_H; ++y)
         for (int x = 0; x < PXB_W; ++x) n += pxb_opaque(x, y);
     return n;
+}
+
+/* The index plane, rebuilt from the formula that made it. The E census needs it
+ * pristine after the timed index remap has already collapsed one entry onto
+ * another, so a byte it reports as untouched is a byte the fixture really drew. */
+static void px_reset_index_plane() {
+    for (int y = 0; y < PX_H; ++y) {
+        for (int x = 0; x < PX_W; ++x) {
+            pxIndex[y * PX_W + x] = (uint8_t)(((x / 8) + (y / 8) * 3) % 24);
+        }
+    }
 }
 
 static void init_pixelorama_fixture() {
@@ -796,11 +818,7 @@ static void init_pixelorama_fixture() {
         artColors[i] = px565of(30 + t, 40 + (t * 2) % 200, 200 - t);
     }
     vxpe_pal_from565(&pxArtPal, artColors, 24);
-    for (int y = 0; y < PX_H; ++y) {
-        for (int x = 0; x < PX_W; ++x) {
-            pxIndex[y * PX_W + x] = (uint8_t)(((x / 8) + (y / 8) * 3) % 24);
-        }
-    }
+    px_reset_index_plane();
     {
         VxpeRamp2D cfg;
         vxpe_pal_ramp_default(&cfg);
@@ -815,6 +833,14 @@ static void init_pixelorama_fixture() {
     vxpe_replace_color_init(&pxTol, pxLayerPal.color[5], pxReplaced, 0);
     pxAccepted = 0;
     for (int i = 0; i < PX_SCREEN; ++i) pxAccepted += (px565[i] == pxLayerPal.color[5]);
+
+    /* The two indexed forms work on pxIndex/pxArtPal, whose entries have no
+     * relation to the layer palette, so a descriptor aimed at pxLayerPal would
+     * accept nothing and the timed lines would measure a scan that could not bite.
+     * Entry 7 of the art palette collapses onto entry 3. */
+    vxpe_replace_color_init(&pxTolArt, pxArtPal.color[7], pxArtPal.color[3], 24);
+    pxWorkPal = pxArtPal;
+    pxTimedTol = &pxTol;
 
     /* D: a 24x24 masked body with its own palette, drawn as both a 565 sprite and
      * an indexed one so the two outline forms are timed on identical art. */
@@ -993,35 +1019,49 @@ static void px_d_plain_blit() {
 }
 
 static void px_e_rect() {
-    vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxTol);
+    vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, pxTimedTol);
 }
 static void px_e_match() {
-    for (int i = 0; i < PX_CALLS; ++i) pxSink += vxpe_replace_color_match565(&pxTol, pxLayer[i & 4095]);
+    for (int i = 0; i < PX_CALLS; ++i) pxSink += vxpe_replace_color_match565(pxTimedTol, pxLayer[i & 4095]);
 }
+/* Steady state, like the blit lines: the band is already collapsed, so this is
+ * the cost of asking the question of a palette that has nothing left to answer.
+ * The first pass, which is the one that rewrites, is measured un-timed in the
+ * census below and reported as an entry count rather than as a rate. */
 static void px_e_pal_entries() {
-    VxpePalette2D copy = pxArtPal;
-    for (int i = 0; i < 256; ++i) pxSink += (uint32_t)vxpe_pal_replace_color(&copy, &pxTol);
+    for (int i = 0; i < 256; ++i) pxSink += (uint32_t)vxpe_pal_replace_color(&pxWorkPal, &pxTolArt);
 }
 static void px_e_index_rect() {
-    vxpe_pal_replace_index_rect(pxIndex, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxArtPal, &pxTol,
+    vxpe_pal_replace_index_rect(pxIndex, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxArtPal, &pxTolArt,
                                 0xFF, 3);
 }
 
+/* A single cursor advance is a handful of integer comparisons, which lands below
+ * the clock's resolution: the first run of this section printed 0.0 for all five
+ * arms, and a 0.0 in a benchmark line is a timer that failed, not work that was
+ * free. So each timed call runs PX_CALLS advances and the print divides. That is
+ * only honest because every arm keeps moving - cycle, ping-pong and the tagged
+ * region never settle, and the once arm resets inside its own loop, because a
+ * settled once cursor takes the early return and would price the guard instead
+ * of the walk. */
 static void px_f_step() {
-    vxpe_anim_step(&pxState, pxTimedClip, pxTimedTag, 16);
+    for (int i = 0; i < PX_CALLS; ++i)
+        vxpe_anim_step(&pxState, pxTimedClip, pxTimedTag, 16);
 }
 static void px_f_step_reset() {
-    vxpe_anim_reset_at(&pxState, pxTimedClip, pxTimedTag);
-    vxpe_anim_step(&pxState, pxTimedClip, pxTimedTag, 16);
+    for (int i = 0; i < PX_CALLS; ++i) {
+        vxpe_anim_reset_at(&pxState, pxTimedClip, pxTimedTag);
+        vxpe_anim_step(&pxState, pxTimedClip, pxTimedTag, 16);
+    }
 }
 static void px_f_duration() {
     for (int i = 0; i < PX_CALLS; ++i) pxSink += vxpe_anim_frame_duration_ms(&pxClipCycle, (uint16_t)(i % PXA_FRAMES));
 }
 static void px_f_legacy_update() {
-    vxpe2d_anim_update(&pxState, &pxClipLegacy, 16);
+    for (int i = 0; i < PX_CALLS; ++i) vxpe2d_anim_update(&pxState, &pxClipLegacy, 16);
 }
 static void px_f_dispatch_update() {
-    vxpe2d_anim_update(&pxState, &pxClipCycle, 16);
+    for (int i = 0; i < PX_CALLS; ++i) vxpe2d_anim_update(&pxState, &pxClipCycle, 16);
 }
 static void px_f_onion_fill() {
     VxpeBlit565 out{};
@@ -1157,6 +1197,37 @@ static int px_changed(int x, int y, int w, int h) {
     return n;
 }
 
+#define PX_LAYER_X 88
+#define PX_LAYER_Y 128
+
+/* The layer window, out of the screen and back in again. The censuses compare two
+ * passes over the same rectangle, and the screen is 240 wide while the layer is 64,
+ * so the copy has to walk rows - a flat memcpy of the buffer's head would compare
+ * the first sixteen rows of the screen against the last sixteen columns of the
+ * layer and find every pixel different. */
+static void px_grab_layer(uint16_t* dst) {
+    for (int row = 0; row < PX_LAYER; ++row)
+        std::memcpy(dst + (size_t)row * PX_LAYER,
+                    px565 + (size_t)(PX_LAYER_Y + row) * PX_W + PX_LAYER_X,
+                    PX_LAYER * sizeof(uint16_t));
+}
+
+static int px_layer_equal(const uint16_t* a, const uint16_t* b) {
+    int n = 0;
+    for (int i = 0; i < PX_LAYER_PX; ++i) n += (a[i] == b[i]);
+    return n;
+}
+
+/* Pixels the historic step owns, from the shipped matrix's own cells and the rule
+ * VxpBlend2D.cpp documents (`coverage > cell * 17`). The window is a whole number
+ * of 4x4 blocks on a 4-aligned origin, so the count does not depend on where the
+ * phase starts and the number is a second route to what the renderer drew. */
+static int px_bayer4_owned(int coverage, int pixels) {
+    int cells = 0;
+    for (int i = 0; i < 16; ++i) cells += coverage > (int)vxpe_bayer4[i] * 17;
+    return pixels / 16 * cells;
+}
+
 static void pixelorama_report(int frames) {
     struct NamedMode { const char* name; uint8_t mode; };
     static const NamedMode PX_MODES[] = {
@@ -1190,24 +1261,30 @@ static void pixelorama_report(int frames) {
     }
     std::puts("");
     /* The two ends of the table: the arithmetic mode that costs three multiplies
-     * and the HLS mode that costs a hue trip, each with the marginal line of
-     * adding coverage and then replacing coverage with a dither. */
-    std::fputs("pixelorama A marginal cost, ns/px: multiply", stdout);
-    for (int arm = 0; arm < 3; ++arm) {
-        for (int m = 2; m >= 0; --m) {   /* multiply then luminosity */
-            const uint8_t mode = m ? VXPE_BLEND_LUMINOSITY : VXPE_BLEND_MULTIPLY;
-            pxTimedMode = mode;
-            pxTimedCoverage = arm == 0 ? 255 : 136;
+     * and the HLS mode that costs a hue trip, each at full coverage, then at a
+     * partial one where every pixel is blended toward, then with the same partial
+     * coverage dithered, where a pixel is either wholly painted or wholly skipped.
+     * The copy baseline is on the same line because it is the floor the other two
+     * are measured against, and because the dithered arm can legitimately come out
+     * under the blended one - it is not doing the same work per pixel. */
+    {
+        static const char* PX_ARM_TAG[3] = {"@255", "@136", "@136-dither"};
+        pxTimedMode = VXPE_BLEND_COPY; pxTimedCoverage = 255; pxTimedDither = 0;
+        const double copyBase = median_ms(px_a_layer_rect, frames) * 1e6 / PX_LAYER_PX;
+        std::printf("pixelorama A marginal cost, ns/px averaged over the rectangle:"
+                    " copy@255 %.1f", copyBase);
+        for (int arm = 0; arm < 3; ++arm) {
+            pxTimedCoverage = (uint8_t)(arm == 0 ? 255 : 136);
             pxTimedDither = (uint8_t)(arm == 2 ? 1 : 0);
-            const double ns = median_ms(px_a_layer_rect, frames) * 1e6 / PX_LAYER_PX;
-            std::printf(" %s%s %.1f", m ? "luminosity" : "multiply",
-                        arm == 0 ? "@255" : (arm == 1 ? "@136" : "@136-dithered"), ns);
-            if (arm == 0) {
-                pxTimedMode = PX_MODES[0].mode;  /* copy, for the baseline below */
-            }
+            pxTimedMode = VXPE_BLEND_MULTIPLY;
+            const double mul = median_ms(px_a_layer_rect, frames) * 1e6 / PX_LAYER_PX;
+            pxTimedMode = VXPE_BLEND_LUMINOSITY;
+            const double lum = median_ms(px_a_layer_rect, frames) * 1e6 / PX_LAYER_PX;
+            std::printf(" | multiply%s %.1f luminosity%s %.1f",
+                        PX_ARM_TAG[arm], mul, PX_ARM_TAG[arm], lum);
         }
+        std::puts("");
     }
-    std::puts("");
     pxTimedMode = VXPE_BLEND_MULTIPLY; pxTimedCoverage = 255; pxTimedDither = 0;
     const double pairMul = median_ms(px_a_blend_pair, frames) * 1e6 / PX_CALLS;
     const double coverMul = median_ms(px_a_cover_pair, frames) * 1e6 / PX_CALLS;
@@ -1220,72 +1297,107 @@ static void pixelorama_report(int frames) {
                 " | luminosity %.1f | cover565 at 136 multiply %.1f luminosity %.1f\n",
                 pairMul, pairSoft, pairLum, coverMul, coverLum);
 
-    /* A censuses: the indexed layer is the same picture, an unknown id is copy,
-     * and a dithered layer owns whole cells instead of mixing new ones in. */
+    /* A censuses: the indexed layer is the same picture as the 565 one, an unknown
+     * id is COPY, and a dithered layer paints whole cells.
+     *
+     * The dither claim is deliberately not "it invents no colour". op.dither
+     * thresholds the *coverage*, and VxpBlend2D.cpp then calls the un-covered mode:
+     * an owned cell gets the blend at full strength, a skipped cell keeps the
+     * backdrop. So the dithered pass is not a sparser version of the blended one,
+     * it is a different picture - which is exactly what the pixel-by-pixel
+     * prediction below checks, and what measuring only the owned count would have
+     * let pass with the wrong law in the documentation. */
     {
         const uint16_t A_BG = px565of(30, 34, 44);
+        static uint16_t blended[PX_LAYER_PX], asIndex[PX_LAYER_PX], dithered[PX_LAYER_PX];
+
         px_reset_bg(A_BG);
         std::memcpy(pxBefore, px565, sizeof pxBefore);
         pxTimedMode = VXPE_BLEND_MULTIPLY; pxTimedCoverage = 136; pxTimedDither = 0;
         px_a_layer_rect();
-        int changed565 = 0;
-        for (int i = 0; i < PX_LAYER_PX; ++i)
-            changed565 += px565[(size_t)(128 + i / PX_LAYER) * PX_W + 88 + (i % PX_LAYER)] !=
-                          pxBefore[(size_t)(128 + i / PX_LAYER) * PX_W + 88 + (i % PX_LAYER)];
-        static uint16_t px565Layer[PX_LAYER_PX];
-        std::memcpy(px565Layer, px565, sizeof px565Layer);
+        const int changed565 = px_changed(PX_LAYER_X, PX_LAYER_Y, PX_LAYER, PX_LAYER);
+        px_grab_layer(blended);
+        const int inventedBlend = px_invented(PX_LAYER_X, PX_LAYER_Y, PX_LAYER, PX_LAYER,
+                                              &pxLayerPal);
+
         px_reset_bg(A_BG);
-        pxTimedMode = VXPE_BLEND_MULTIPLY; pxTimedCoverage = 136; pxTimedDither = 0;
+        std::memcpy(pxBefore, px565, sizeof pxBefore);
         px_a_layer_rect_pal();
-        int disagree = 0;
-        for (int i = 0; i < PX_LAYER_PX; ++i)
-            disagree += px565[(size_t)(128 + i / PX_LAYER) * PX_W + 88 + (i % PX_LAYER)] !=
-                        px565Layer[(size_t)(128 + i / PX_LAYER) * PX_W + 88 + (i % PX_LAYER)];
+        const int changedPal = px_changed(PX_LAYER_X, PX_LAYER_Y, PX_LAYER, PX_LAYER);
+        px_grab_layer(asIndex);
+        const int disagree = PX_LAYER_PX - px_layer_equal(blended, asIndex);
         const double idxNs = median_ms(px_a_layer_rect_pal, frames) * 1e6 / PX_LAYER_PX;
         const double mulNs = median_ms(px_a_layer_rect, frames) * 1e6 / PX_LAYER_PX;
 
         px_reset_bg(A_BG);
         std::memcpy(pxBefore, px565, sizeof pxBefore);
-        pxTimedMode = VXPE_BLEND_MULTIPLY; pxTimedDither = 1; pxTimedCoverage = 136;
-        const double dithNs = median_ms(px_a_layer_rect, frames) * 1e6 / PX_LAYER_PX;
+        pxTimedDither = 1;
         px_a_layer_rect();
-        const int inventedDither = px_invented(88, 128, PX_LAYER, PX_LAYER, &pxLayerPal);
-        const int ownedDither = px_changed(88, 128, PX_LAYER, PX_LAYER);
-        px_reset_bg(A_BG);
-        std::memcpy(pxBefore, px565, sizeof pxBefore);
+        const int ownedDither = px_changed(PX_LAYER_X, PX_LAYER_Y, PX_LAYER, PX_LAYER);
+        px_grab_layer(dithered);
+        /* Predict the dithered pass pixel by pixel: the matrix's own rule names the
+         * cells it owns, an owned cell takes vxpe_blend565 (the mode at full
+         * strength) and a skipped one keeps the backdrop. That is also the answer to
+         * why the dithered pixels do not match the blended pass - op.dither is not a
+         * cheaper way to average, it replaces the average with a decision, so the
+         * two passes are two different pictures by design and the count of cells is
+         * the only thing they share. */
+        int ownedPredicted = 0, predictedExact = 0, matchesBlended = 0;
+        for (int row = 0; row < PX_LAYER; ++row) {
+            for (int col = 0; col < PX_LAYER; ++col) {
+                const int i = row * PX_LAYER + col;
+                const bool owned = 136 > (int)vxpe_bayer4[((PX_LAYER_Y + row) & 3) * 4
+                                                           + ((PX_LAYER_X + col) & 3)] * 17;
+                const uint16_t want = owned
+                    ? vxpe_blend565(A_BG, pxLayer[i], VXPE_BLEND_MULTIPLY) : A_BG;
+                ownedPredicted += owned;
+                predictedExact += (dithered[i] == want);
+                matchesBlended += (dithered[i] == blended[i]);
+            }
+        }
+        const int skipped = px_bayer4_owned(136, PX_LAYER_PX);
+        int onBackdrop = 0;
+        for (int i = 0; i < PX_LAYER_PX; ++i) onBackdrop += (dithered[i] == A_BG);
         pxTimedDither = 0;
-        px_a_layer_rect();
-        const int inventedBlend = px_invented(88, 128, PX_LAYER, PX_LAYER, &pxLayerPal);
 
         /* An id past the table is the editor's switch default, which is NORMAL -
          * so it has to be pixel-identical to COPY, not merely plausible. */
         px_reset_bg(A_BG);
-        pxTimedMode = 99; pxTimedCoverage = 255; pxTimedDither = 0;
+        pxTimedMode = 99; pxTimedCoverage = 255;
         px_a_layer_rect();
         static uint16_t px99[PX_LAYER_PX];
-        for (int i = 0; i < PX_LAYER_PX; ++i)
-            px99[i] = px565[(size_t)(128 + i / PX_LAYER) * PX_W + 88 + (i % PX_LAYER)];
+        px_grab_layer(px99);
         px_reset_bg(A_BG);
         pxTimedMode = VXPE_BLEND_COPY;
         px_a_layer_rect();
-        int unknownDiffers = 0;
-        for (int i = 0; i < PX_LAYER_PX; ++i)
-            unknownDiffers += px99[i] !=
-                px565[(size_t)(128 + i / PX_LAYER) * PX_W + 88 + (i % PX_LAYER)];
+        static uint16_t copyBuf[PX_LAYER_PX];
+        px_grab_layer(copyBuf);
+        const int unknownMatches = px_layer_equal(px99, copyBuf);
 
-        std::printf("pixelorama A census: 565 layer at 136 changed %d of %d px | indexed layer"
-                    " disagrees on %d px (565 %.1f ns/px vs indexed %.1f ns/px) | dithered layer"
-                    " owns %d cells and invents %d colours | blended invents %d | unknown id 99 vs"
-                    " copy differs on %d px\n",
-                    changed565, PX_LAYER_PX, disagree, mulNs, idxNs, ownedDither,
-                    inventedDither, inventedBlend, unknownDiffers);
-        px_expect(disagree == 0, "A: the indexed layer draws the same picture as the 565 layer");
-        px_expect(changed565 > 0, "A: the blended layer actually painted its rectangle");
-        px_expect(inventedDither == 0, "A: a dithered layer keeps only source colours");
-        px_expect(inventedBlend > 0, "A: the blended layer is the one that mixes");
-        px_expect(ownedDither > 0 && ownedDither < PX_LAYER_PX,
-                  "A: the dithered layer owns part of its cells");
-        px_expect(unknownDiffers == 0, "A: a mode id past the table is COPY");
+        std::printf("pixelorama A census: 565 layer at 136 changed %d of %d px and mixed %d of them"
+                    " | indexed layer disagrees on %d px and changed %d (565 %.1f ns/px vs indexed"
+                    " %.1f ns/px) | dithered layer owns %d cells, whole-window rule says %d, phase"
+                    " walk says %d, %d of %d px match the prediction, %d px still exactly the backdrop,"
+                    " %d px happen to equal the blended pass"
+                    " | unknown id 99 vs copy differs on %d px\n",
+                    changed565, PX_LAYER_PX, inventedBlend, disagree, changedPal, mulNs, idxNs,
+                    ownedDither, skipped, ownedPredicted, predictedExact, PX_LAYER_PX, onBackdrop,
+                    matchesBlended, PX_LAYER_PX - unknownMatches);
+        px_expect(disagree == 0 && changedPal == PX_LAYER_PX,
+                  "A: the indexed layer draws the same picture as the 565 layer");
+        px_expect(changed565 == PX_LAYER_PX, "A: the blended layer paints its whole rectangle");
+        px_expect(inventedBlend > 0, "A: the blended layer really does mix new colours in");
+        px_expect(ownedDither == skipped && ownedDither == ownedPredicted,
+                  "A: a dithered layer owns exactly the cells its matrix threshold names");
+        px_expect(predictedExact == PX_LAYER_PX,
+                  "A: every dithered pixel is the full mode on an owned cell and the backdrop"
+                  " on a skipped one");
+        px_expect(onBackdrop == PX_LAYER_PX - skipped,
+                  "A: the cells a dithered layer skips keep the backdrop untouched");
+        px_expect(skipped > 0 && skipped < PX_LAYER_PX,
+                  "A: coverage 136 dithers part of the layer, not all or none of it");
+        px_expect(unknownMatches == PX_LAYER_PX,
+                  "A: a mode id past the table is COPY, pixel for pixel");
     }
 
     /* --- B: the generalised matrices ------------------------------------- */
@@ -1320,13 +1432,14 @@ static void pixelorama_report(int frames) {
             for (int c = 0; c < 3; ++c) {
                 const int coverage = COV[c];
                 px_reset_bg(px565of(20, 20, 30));
+                std::memcpy(pxBefore, px565, sizeof pxBefore);
                 pxTimedPattern = PX_PATTERNS[i];
                 pxTimedCoverage = (uint8_t)coverage;
                 px_b_fill();
                 const int changed = px_changed(0, 0, PX_W, PX_H);
                 const int scan = px_owned_scan(*PX_PATTERNS[i], 0, 0, PX_W, PX_H, coverage);
                 std::printf(" cov%d: drew %d scan %d%s |", coverage, changed, scan,
-                            changed == scan ? "ok" : "MISMATCH");
+                            changed == scan ? " ok" : " MISMATCH");
                 px_expect(changed == scan,
                           "B: the fill owns exactly the cells the matrix says it does");
             }
@@ -1408,13 +1521,13 @@ static void pixelorama_report(int frames) {
         std::fputs("pixelorama D 24x24 masked body, ns/call: plain blit", stdout);
         const double plainNs = median_ms(px_d_plain_blit, frames) * 1e6;
         std::printf(" %.1f | outline565", plainNs);
-        double ring1 = 0, ring2 = 0, ring4 = 0;
+        double ring4 = 0;
         for (int w = 1; w <= 4; w <<= 1) {
             pxOutline.width = (uint8_t)w;
             const double ns = median_ms(px_d_outline565, frames) * 1e6;
             const int side = PXB_W + 2 * w;
             std::printf(" w%d %.1f (%.2f ns/px over %dx%d)", w, ns, ns / (side * side), side, side);
-            if (w == 1) ring1 = ns; else if (w == 2) ring2 = ns; else ring4 = ns;
+            if (w == 4) ring4 = ns;
         }
         pxOutline.width = 4;
         pxOutline.brush = VXPE_OUTLINE_CIRCLE;
@@ -1430,44 +1543,38 @@ static void pixelorama_report(int frames) {
                     median_ms(px_d_shadowpal, frames) * 1e6, visibleBody, PXB_W * PXB_H);
 
         /* Census: an outside ring never touches the body's own pixels, an inside
-         * ring is the only thing that does, the band grows with the width, and a
-         * shadow is erased wherever the body already is. */
+         * ring is the only thing that does, the band grows with the width, the
+         * indexed blit draws the same ring as the 565 one on the same mask, and a
+         * shadow is erased wherever the body already is.
+         *
+         * The ring widths are compared at the same brush (w1 for the 565 and the
+         * indexed arm) on purpose. Two arms of different width can differ for the
+         * width and say nothing about the code path; two arms of the same width
+         * that disagree would mean the palette form found a different shape. */
         const uint16_t D_BG = px565of(16, 22, 34);
         int bodyOutside = 0, ringW1 = 0, ringW4 = 0, bodyInside = 0;
         int ringPal = 0, bodyPal = 0, shadowBody = 0, shadowRing = 0, shadowTotal = 0;
-        for (int arm = 0; arm < 6; ++arm) {
+        for (int arm = 0; arm < 5; ++arm) {
             px_reset_bg(D_BG);
             std::memcpy(pxBefore, px565, sizeof pxBefore);
             int changed = 0, ring = 0, body = 0;
-            if (arm == 0) {
-                pxOutline.width = 1; pxOutline.inside = 0; pxOutline.border_only = 1;
-                px_d_outline565(); px_count_changed(PXB_X - 4, PXB_Y - 4,
-                                                    PXB_W + 8, PXB_H + 8, &changed, &ring, &body);
-                ringW1 = ring; bodyOutside = body;
-            } else if (arm == 1) {
-                pxOutline.width = 4;
-                px_d_outline565(); px_count_changed(PXB_X - 4, PXB_Y - 4,
-                                                    PXB_W + 8, PXB_H + 8, &changed, &ring, &body);
-                ringW4 = ring;
-            } else if (arm == 2) {
-                pxOutline.inside = 1;
-                px_d_outline565(); px_count_changed(PXB_X - 4, PXB_Y - 4,
-                                                    PXB_W + 8, PXB_H + 8, &changed, &ring, &body);
-                bodyInside = body;
-                pxOutline.inside = 0;
-            } else if (arm == 3) {
-                px_d_outlinepal(); px_count_changed(PXB_X - 4, PXB_Y - 4,
-                                                    PXB_W + 8, PXB_H + 8, &changed, &ring, &body);
-                ringPal = ring; bodyPal = body;
-            } else if (arm == 4) {
-                px_d_shadow565(); px_count_changed(PXB_X - 4, PXB_Y - 4,
-                                                   PXB_W + 8 + 4, PXB_H + 8 + 4,
-                                                   &changed, &ring, &body);
-                shadowBody = body; shadowRing = ring; shadowTotal = changed;
-            } else {
-                pxOutline.width = 4;
-            }
+            pxOutline.width = (arm == 1) ? 4 : 1;
+            pxOutline.inside = (arm == 2) ? 1 : 0;
+            pxOutline.border_only = 1;
+            if (arm == 4) px_d_shadow565();
+            else if (arm == 3) px_d_outlinepal();
+            else px_d_outline565();
+            const int pad = (arm == 4) ? 4 : 0;
+            px_count_changed(PXB_X - 4, PXB_Y - 4, PXB_W + 8 + pad, PXB_H + 8 + pad,
+                             &changed, &ring, &body);
+            if (arm == 0) { ringW1 = ring; bodyOutside = body; }
+            else if (arm == 1) { ringW4 = ring; }
+            else if (arm == 2) { bodyInside = body; }
+            else if (arm == 3) { ringPal = ring; bodyPal = body; }
+            else { shadowBody = body; shadowRing = ring; shadowTotal = changed; }
         }
+        pxOutline.inside = 0;
+        pxOutline.width = 1;
         std::printf("pixelorama D census: outline w1 outside ring %d body px touched %d | w4 ring %d"
                     " | inside=1 body px touched %d | indexed ring %d body %d | shadow moved %d px,"
                     " ring %d, body px touched %d\n",
@@ -1477,8 +1584,8 @@ static void pixelorama_report(int frames) {
                   "D: an outside ring grows around the shape without eating it");
         px_expect(ringW4 > ringW1, "D: a wider brush reaches more pixels");
         px_expect(bodyInside > 0, "D: inside=1 is the arm that repaints the body");
-        px_expect(ringPal == ringW1 + (ringPal - ringW1) && bodyPal == 0 && ringPal > 0,
-                  "D: the indexed ring grows without touching the sprite's own cells");
+        px_expect(ringPal == ringW1 && bodyPal == 0,
+                  "D: the indexed blit draws the same ring as the 565 one, and eats no cells");
         px_expect(shadowBody == 0 && shadowRing > 0,
                   "D: a shadow is erased wherever the body already is");
     }
@@ -1487,91 +1594,144 @@ static void pixelorama_report(int frames) {
     {
         VxpeReplaceColor565 wide;
         vxpe_replace_color_init(&wide, pxLayerPal.color[5], pxReplaced, 24);
-        std::printf("pixelorama E full-screen 240x320 recolour: tolerance 0 %.1f ns/px | tolerance 24 %.1f ns/px"
-                    " | band %d x %d x %d codes, match helper %.2f ns/call\n",
-                    median_ms(px_e_rect, frames) * 1e6 / PX_SCREEN,
-                    [&]() { double s = 0; for (int i = 0; i < 9; ++i) {
-                        vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &wide);
-                        auto a = Clock::now();
-                        vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &wide);
-                        s += std::chrono::duration<double, std::nano>(Clock::now() - a).count();
-                    } return s / 9 / PX_SCREEN; }(),
-                    wide.n_r, wide.n_g, wide.n_b,
-                    median_ms(px_e_match, frames) * 1e6 / PX_CALLS);
-        std::printf("pixelorama E indexed forms: palette recolour %.1f ns/call over %d entries"
-                    " (plane bytes %d px untouched) | index remap %.1f ns/byte\n",
-                    median_ms(px_e_pal_entries, frames) * 1e6 / 256, pxArtPal.count, PX_SCREEN,
-                    median_ms(px_e_index_rect, frames) * 1e6 / PX_SCREEN);
+
+        /* Both arms go through the same timed unit with the descriptor swapped by
+         * the knob, so the two numbers on the line are the same loop over the same
+         * surface and only the band differs. Steady state, like the blit lines:
+         * the first pass writes, the ones sampled here find the band already
+         * collapsed, which is the cost a game pays on the frames after a hit. */
+        pxTimedTol = &pxTol;
+        const double exactNs = median_ms(px_e_rect, frames) * 1e6 / PX_SCREEN;
+        const double matchExactNs = median_ms(px_e_match, frames) * 1e6 / PX_CALLS;
+        pxTimedTol = &wide;
+        const double wideNs = median_ms(px_e_rect, frames) * 1e6 / PX_SCREEN;
+        const double matchWideNs = median_ms(px_e_match, frames) * 1e6 / PX_CALLS;
+        pxTimedTol = &pxTol;
+        std::printf("pixelorama E full-screen 240x320 recolour, steady state: tolerance 0 %.1f ns/px"
+                    " | tolerance 24 %.1f ns/px (band %d x %d x %d codes) | match helper"
+                    " tolerance 0 %.2f ns/call, tolerance 24 %.2f ns/call\n",
+                    exactNs, wideNs, wide.n_r, wide.n_g, wide.n_b, matchExactNs, matchWideNs);
+
+        const double palNs = median_ms(px_e_pal_entries, frames) * 1e6 / 256;
+        const double indexNs = median_ms(px_e_index_rect, frames) * 1e6 / PX_SCREEN;
+        std::printf("pixelorama E indexed forms, steady state: palette recolour %.2f ns/call over %d entries"
+                    " | index remap scan %.3f ns/byte over %d bytes\n",
+                    palNs, pxArtPal.count, indexNs, PX_SCREEN);
 
         /* Census: at tolerance 0 the accepted set is exactly the pixels already
-         * equal to the target; a second pass is a no-op; and the palette form
-         * recolours every pixel of an entry without writing one byte of plane. */
+         * equal to the target; a second pass is a no-op; a wider band accepts
+         * exactly the pixels its own match helper names; the palette form
+         * recolours every pixel of an entry without writing one byte of plane; and
+         * the index form moves exactly the bytes whose entry the band accepts. */
         px_fill_e_surface();
         std::memcpy(pxBefore, px565, sizeof pxBefore);
         vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxTol);
         const int exactChanged = px_changed(0, 0, PX_W, PX_H);
-        const int stillTarget = [&]() { int n = 0; for (int i = 0; i < PX_SCREEN; ++i)
-            n += (px565[i] == pxLayerPal.color[5]); return n; }();
-        const int secondChanged = [&]() {
-            std::memcpy(pxBefore, px565, sizeof pxBefore);
-            vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxTol);
-            return px_changed(0, 0, PX_W, PX_H); }();
+        int stillTarget = 0;
+        for (int i = 0; i < PX_SCREEN; ++i) stillTarget += (px565[i] == pxLayerPal.color[5]);
+        std::memcpy(pxBefore, px565, sizeof pxBefore);
+        vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxTol);
+        const int secondChanged = px_changed(0, 0, PX_W, PX_H);
         px_fill_e_surface();
         std::memcpy(pxBefore, px565, sizeof pxBefore);
         vxpe2d_replace_color_rect(px565, px565, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &wide);
         const int wideChanged = px_changed(0, 0, PX_W, PX_H);
+        int wideExpected = 0;
+        for (int i = 0; i < PX_SCREEN; ++i)
+            wideExpected += vxpe_replace_color_match565(&wide, pxBefore[i]) != 0;
 
-        const uint8_t planeBefore = pxIndex[0];
+        px_reset_index_plane();
+        int acceptedEntries = 0;
+        for (int i = 0; i < pxArtPal.count; ++i)
+            acceptedEntries += vxpe_replace_color_match565(&pxTolArt, pxArtPal.color[i]) != 0;
+        uint32_t planeSumBefore = 0;
+        for (int i = 0; i < PX_SCREEN; ++i) planeSumBefore += pxIndex[i];
         VxpePalette2D artCopy = pxArtPal;
-        const int rewritten = vxpe_pal_replace_color(&artCopy, &wide);
+        const int rewritten = vxpe_pal_replace_color(&artCopy, &pxTolArt);
         int entriesDiffer = 0;
-        for (int i = 0; i < pxArtPal.count; ++i) entriesDiffer += (artCopy.color[i] != pxArtPal.color[i]);
+        for (int i = 0; i < pxArtPal.count; ++i)
+            entriesDiffer += (artCopy.color[i] != pxArtPal.color[i]);
+        uint32_t planeSumAfter = 0;
+        for (int i = 0; i < PX_SCREEN; ++i) planeSumAfter += pxIndex[i];
+
+        /* The timed remap has already collapsed entry 7 onto 3 once, so the probe
+         * reads the plane as the remap will find it and the expected count comes
+         * from the same bytes, not from the formula that built them. */
         uint8_t planeProbe[64];
         for (int i = 0; i < 64; ++i) planeProbe[i] = pxIndex[i];
-        vxpe_pal_replace_index_rect(pxIndex, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxArtPal, &wide, 0xFF, 3);
+        const uint8_t planeBefore = pxIndex[0];
+        int acceptedBytes = 0;
+        for (int i = 0; i < 64; ++i) {
+            const uint8_t b = pxIndex[i];
+            acceptedBytes += (b < pxArtPal.count && b != 3 &&
+                              vxpe_replace_color_match565(&pxTolArt, pxArtPal.color[b]) != 0);
+        }
+        vxpe_pal_replace_index_rect(pxIndex, PX_W, PX_H, 0, 0, 0, PX_W, PX_H, &pxArtPal,
+                                    &pxTolArt, 0xFF, 3);
         int planeBytesMoved = 0;
         for (int i = 0; i < 64; ++i) planeBytesMoved += (pxIndex[i] != planeProbe[i]);
 
         std::printf("pixelorama E census: tolerance 0 accepted %d px (fixture holds %d target px),"
-                    " %d target px left, second pass moved %d px | tolerance 24 accepted %d px"
-                    " | palette form rewrote %d entries / %d differ and left byte %02X as %02X"
-                    " | index form moved %d of the first 64 plane bytes to 3\n",
-                    exactChanged, pxAccepted, stillTarget, secondChanged, wideChanged,
-                    rewritten, entriesDiffer, planeBefore, pxIndex[0], planeBytesMoved);
+                    " %d target px left, second pass moved %d px | tolerance 24 accepted %d px,"
+                    " band names %d | palette form rewrote %d entries of %d accepted, %d differ,"
+                    " plane sum %u before and %u after | index form moved %d of the first 64 bytes,"
+                    " %d of them accepted, byte 0 was %02X and is %02X\n",
+                    exactChanged, pxAccepted, stillTarget, secondChanged, wideChanged, wideExpected,
+                    rewritten, acceptedEntries, entriesDiffer,
+                    (unsigned)planeSumBefore, (unsigned)planeSumAfter,
+                    planeBytesMoved, acceptedBytes, planeBefore, pxIndex[0]);
         px_expect(exactChanged == pxAccepted && stillTarget == 0,
                   "E: tolerance 0 accepts exactly the pixels equal to the target");
         px_expect(secondChanged == 0, "E: the same recolour run twice is a no-op");
-        px_expect(wideChanged >= exactChanged, "E: a wider tolerance accepts at least as much");
-        px_expect(rewritten == entriesDiffer,
+        px_expect(wideChanged == wideExpected && wideChanged >= exactChanged,
+                  "E: a wider band accepts exactly the pixels its match helper names");
+        px_expect(rewritten == acceptedEntries && rewritten == entriesDiffer,
                   "E: the palette form reports the entries it actually rewrote");
-        px_expect(planeBytesMoved > 0, "E: the index form moves plane bytes");
+        px_expect(acceptedEntries > 0 && artCopy.color[3] == pxArtPal.color[3],
+                  "E: the collapse target sits outside its own band");
+        px_expect(planeSumBefore == planeSumAfter,
+                  "E: the palette form recolours without writing a byte of plane");
+        px_expect(planeBytesMoved == acceptedBytes && acceptedBytes > 0,
+                  "E: the index form moves exactly the accepted bytes");
     }
 
     /* --- F: the cursor and onion skin ------------------------------------ */
     {
+        /* Each arm starts from a fresh cursor. The once clip finishes, and a
+         * finished cursor takes the early return, so sampling it from wherever the
+         * previous arm left it would price the guard rather than the walk. */
         pxTimedClip = &pxClipOnce; pxTimedTag = nullptr;
-        const double onceNs = median_ms(px_f_step_reset, frames) * 1e6 / 1;
+        vxpe_anim_reset_at(&pxState, pxTimedClip, nullptr);
+        const double onceNs = median_ms(px_f_step_reset, frames) * 1e6 / PX_CALLS;
         pxTimedClip = &pxClipCycle;
-        const double cycleNs = median_ms(px_f_step, frames) * 1e6;
+        vxpe_anim_reset_at(&pxState, pxTimedClip, nullptr);
+        const double cycleNs = median_ms(px_f_step, frames) * 1e6 / PX_CALLS;
         pxTimedClip = &pxClipPing;
-        const double pingNs = median_ms(px_f_step, frames) * 1e6;
+        vxpe_anim_reset_at(&pxState, pxTimedClip, nullptr);
+        const double pingNs = median_ms(px_f_step, frames) * 1e6 / PX_CALLS;
         pxTimedClip = &pxClipCycle; pxTimedTag = &pxaTags[1];
-        const double tagNs = median_ms(px_f_step, frames) * 1e6;
+        vxpe_anim_reset_at(&pxState, pxTimedClip, pxTimedTag);
+        const double tagNs = median_ms(px_f_step, frames) * 1e6 / PX_CALLS;
         pxTimedTag = nullptr;
         pxTimedClip = &pxClipSlow;
-        const double slowNs = median_ms(px_f_step, frames) * 1e6;
+        vxpe_anim_reset_at(&pxState, pxTimedClip, nullptr);
+        const double slowNs = median_ms(px_f_step, frames) * 1e6 / PX_CALLS;
         pxTimedClip = &pxClipLegacy;
-        const double legacyNs = median_ms(px_f_legacy_update, frames) * 1e6;
+        vxpe2d_anim_reset(&pxState);
+        const double legacyNs = median_ms(px_f_legacy_update, frames) * 1e6 / PX_CALLS;
         pxTimedClip = &pxClipCycle;
-        const double dispatchNs = median_ms(px_f_dispatch_update, frames) * 1e6;
-        std::printf("pixelorama F cursor, ns/call at a 16 ms tick: once (reset+step) %.1f | cycle %.1f"
-                    " | pingpong %.1f | cycle inside tag attack %.1f | duration x2 %.1f\n",
+        vxpe2d_anim_reset(&pxState);
+        const double dispatchNs = median_ms(px_f_dispatch_update, frames) * 1e6 / PX_CALLS;
+        std::printf("pixelorama F cursor, ns/step at a 16 ms tick: once (reset+step) %.2f"
+                    " | cycle %.2f | pingpong %.2f | cycle inside tag attack %.2f"
+                    " | duration x2 %.2f\n",
                     onceNs, cycleNs, pingNs, tagNs, slowNs);
+        pxTimedOnionLayers = 3;
+        const double onionFillNs = median_ms(px_f_onion_fill, frames) * 1e6 / 6;
         std::printf("pixelorama F helpers, ns/call: frame_duration %.2f | legacy update %.2f"
                     " | dispatched update %.2f | onion op fill (2 x 3 layers) %.1f\n",
                     median_ms(px_f_duration, frames) * 1e6 / PX_CALLS, legacyNs, dispatchNs,
-                    [&]() { pxTimedOnionLayers = 3;
-                            return median_ms(px_f_onion_fill, frames) * 1e6 / 6; }());
+                    onionFillNs);
         px_reset_bg(px565of(14, 12, 24));
         pxTimedOnionLayers = 1;
         const double bodyOnly = median_ms(px_f_body, frames) * 1e6;
@@ -1621,27 +1781,40 @@ static void pixelorama_report(int frames) {
                       "F: a tagged cursor never leaves its region");
             px_expect(backHome, "F: one period of a cycle returns the cursor to its origin");
         }
-        int alphaMismatch = 0, ghostCount = 0, ghostExpected = 0;
+        /* Two different questions, so two different counts. vxpe_onion_frame answers
+         * for any layer up to the table's capacity - "is there a frame that far from
+         * here" - while vxpe_onion_blit additionally respects the descriptor's own
+         * past/future window. With past and future at 3 and a capacity of 8, the
+         * first counts every in-range neighbour and the second fills only six, and
+         * a census that conflated them would have called the six a bug. */
+        int alphaMismatch = 0, inRangeAll = 0, windowPast = 0, windowFuture = 0;
         for (int layer = 1; layer <= VXPE_ONION_MAX; ++layer) {
             const uint8_t a = vxpe_onion_alpha(layer, &pxOnion);
             alphaMismatch += (a != (uint8_t)(pxOnion.opacity / layer));
-            ghostCount += (vxpe_onion_frame(6, layer, 0, PXA_FRAMES) >= 0);
-            ghostCount += (vxpe_onion_frame(6, layer, 1, PXA_FRAMES) >= 0);
+            inRangeAll += (vxpe_onion_frame(6, layer, 0, PXA_FRAMES) >= 0);
+            inRangeAll += (vxpe_onion_frame(6, layer, 1, PXA_FRAMES) >= 0);
         }
-        for (int layer = 1; layer <= pxOnion.past; ++layer) ghostExpected += (6 - layer >= 0);
-        for (int layer = 1; layer <= pxOnion.future; ++layer) ghostExpected += (6 + layer < PXA_FRAMES);
+        for (int layer = 1; layer <= pxOnion.past; ++layer) windowPast += (6 - layer >= 0);
+        for (int layer = 1; layer <= pxOnion.future; ++layer)
+            windowFuture += (6 + layer < PXA_FRAMES);
         VxpeBlit565 op{};
-        int filled = 0;
+        int filledPast = 0, filledFuture = 0;
         for (int layer = 1; layer <= VXPE_ONION_MAX; ++layer) {
-            filled += vxpe_onion_blit(&pxClipCycle, &pxOnion, 6, layer, 0, 20, 40, PXA_FW, PXA_FH, &op);
-            filled += vxpe_onion_blit(&pxClipCycle, &pxOnion, 6, layer, 1, 20, 40, PXA_FW, PXA_FH, &op);
+            filledPast += vxpe_onion_blit(&pxClipCycle, &pxOnion, 6, layer, 0, 20, 40,
+                                          PXA_FW, PXA_FH, &op);
+            filledFuture += vxpe_onion_blit(&pxClipCycle, &pxOnion, 6, layer, 1, 20, 40,
+                                            PXA_FW, PXA_FH, &op);
         }
-        std::printf("pixelorama F onion census: opacity %d over 8 layers matches opacity/i on %d of 8"
-                    " | %d in-bounds neighbours of frame 6 (past %d + future %d expected) and %d ops filled\n",
-                    pxOnion.opacity, 8 - alphaMismatch, ghostCount, pxOnion.past, pxOnion.future, filled);
+        std::printf("pixelorama F onion census: opacity %d over %d layers matches opacity/i on %d"
+                    " | frame helper in range on %d of %d neighbours of frame 6"
+                    " | window past %d future %d, blit filled %d past and %d future\n",
+                    pxOnion.opacity, VXPE_ONION_MAX, VXPE_ONION_MAX - alphaMismatch, inRangeAll,
+                    2 * VXPE_ONION_MAX, windowPast, windowFuture, filledPast, filledFuture);
         px_expect(alphaMismatch == 0, "F: every ghost's coverage is the falloff law opacity/i");
-        px_expect(ghostCount == ghostExpected && filled == ghostExpected,
-                  "F: the ghost count is exactly the in-bounds neighbours");
+        px_expect(filledPast == windowPast && filledFuture == windowFuture,
+                  "F: the blit fills exactly the descriptor's in-range window");
+        px_expect(inRangeAll > filledPast + filledFuture,
+                  "F: the frame helper answers for more layers than the window draws");
     }
     std::printf("pixelorama fixture checksum: A-F surfaces %016llX | anim sheet %d frames x %dx%d,"
                 " %d tags, durations %d..%d ms\n",
@@ -1787,6 +1960,8 @@ int main(int argc,char** argv){
         std::printf("pixel-art fixture checksum (dithered blit + indexed blit over %04X): %016llX\n",
             PA_BG, (unsigned long long)checksum(paFb, A2_W * A2_H));
     }
+    init_pixelorama_fixture();
+    pixelorama_report(frames);
     width=240;height=320;uint64_t firstFrame=0,lastFrame=0;
     for(int frame=0;frame<8;++frame){int phase=frame*8;draw_retro_mall(width,height,phase);uint64_t hash=checksum(pixels3d,width*height);
         if(frame==0)firstFrame=hash;if(frame==7)lastFrame=hash;
@@ -1794,5 +1969,12 @@ int main(int argc,char** argv){
         write_ppm(path,pixels3d,width,height);
     }
     if(firstFrame==lastFrame){std::fputs("camera/water/fish frame sequence did not animate\n",stderr);return 2;}
+    /* The pixelorama censuses are assertions, not commentary. A benchmark that
+     * prints a wrong count and exits 0 is worse than one that fails, because the
+     * harness records the log as a pass. */
+    if(pxSelfChecks){
+        std::printf("pixelorama census failures: %d\n", pxSelfChecks);
+        return 3;
+    }
     return 0;
 }

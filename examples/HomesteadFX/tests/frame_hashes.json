@@ -1,0 +1,21 @@
+{
+  "vxp": "homestead_fx.vxp",
+  "vxp_bytes": 55279,
+  "screen": "240x320",
+  "boot": {
+    "state": "Stopped",
+    "frames": "109",
+    "fps": "3",
+    "seconds": "34.01"
+  },
+  "note": "Static card of examples/HomesteadFX at time 1200 ms, growth elapsed 6000 ms (79/255 after the 5 s watering) and doneness 150, with no tick/FPS text. Digits 1..3 replace one family with a flat identity (card-off-1 flat pond, card-off-2 flat bed, card-off-3 no fire/steam/arc). card-tap1 is the pen proof (one tap on the pond = key 1); card-tap-back restores the card and card-again re-enters it after a live excursion. Regenerate with `python reports/harness_homestead_fx.py --update`. The live-* frames are not goldens: the header prints tick/FPS by design, so they only have to differ in the text-free scene strip (y 30..320).",
+  "frames": {
+    "card": "caa102c8a0669759d928abb0bd0e35d7d3654dcd17ae48ad31ded0598d96f943",
+    "card-off-1": "830119ee118524d666e1fd9b5b401210ba48a7d40456156aae3b035ade73a8e6",
+    "card-off-2": "14b2bdf9e515860717a26abdc7f3b181e3b032e176f1085d5d0468c6ee21d4ef",
+    "card-off-3": "5f7f800b7260f564db814dc758d155dcc8e58ca9dcfd30d67126bf4e88d4316a",
+    "card-tap1": "830119ee118524d666e1fd9b5b401210ba48a7d40456156aae3b035ade73a8e6",
+    "card-tap-back": "caa102c8a0669759d928abb0bd0e35d7d3654dcd17ae48ad31ded0598d96f943",
+    "card-again": "caa102c8a0669759d928abb0bd0e35d7d3654dcd17ae48ad31ded0598d96f943"
+  }
+}

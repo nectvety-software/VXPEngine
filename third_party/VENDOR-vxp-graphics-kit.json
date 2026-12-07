@@ -1,0 +1,39 @@
+{
+  "package": "vxp-graphics-kit",
+  "purpose": "The attached VXP Graphics Kit: a graphics guide, AI prompts and seven skills distilled while porting a YMGRE-style 3D globe to MRE, plus the header-only Q14/3x3 snippet and a host preview harness. VXPEngine took the Q14 math into the core as graphics/VxpFixedQ14.h and keeps the kit here as the reference the module is measured against.",
+  "origin": "User-supplied attachment `files (1).zip` (sha256 38806f5718f12fdf9139b6b48efbf9c325f02aa0ea828d8842b0a570f9ec6cc8), whose member VXP_Graphics_Kit.zip (sha256 9df0f1d0a41d917cf4972ca5b203737a5f5f5931aee650626fe5640bc0ed3ed4) is the tree below with the outer VXP_Graphics_Kit/ directory stripped. No upstream URL is asserted in the kit itself.",
+  "license": "Kit docs and code: free to use in your own projects. YMGRE assets/code referenced by the guide: NON-COMMERCIAL - permission from the author is required for commercial use. The kit ships no YMGRE assets, only the guide and the porting notes.",
+  "license_file": "vxp-graphics-kit/README.md",
+  "vendored_on": "2026-10-28",
+  "method": "unzip the attached archive to tmp/graphics_kit, then copy kit/VXP_Graphics_Kit/. to third_party/vxp-graphics-kit/; every file was compared byte-for-byte against the zip member before this manifest was written",
+  "included": [
+    "/README.md",
+    "/ai/PROMPT.md",
+    "/ai/PROMPT_TEMPLATES.md",
+    "/ai/skills/vxp-2d-fx",
+    "/ai/skills/vxp-asset-bake",
+    "/ai/skills/vxp-gfx-verify",
+    "/ai/skills/vxp-graphics-core",
+    "/ai/skills/vxp-pixel-lighting",
+    "/ai/skills/vxp-soft3d-textured",
+    "/ai/skills/vxp-ymgre-port",
+    "/docs/01_GRAPHICS_GUIDE.md",
+    "/snippets/vxp_q14.h",
+    "/snippets/host_preview",
+    "/tests/test_q14.c"
+  ],
+  "excluded": [],
+  "why_vendored": "The core's VxpFixedQ14.h claims this kit is the third hand-rolled sine table it replaces, and reports/q14-fixed-point/summary.json measures the kit's three-term table (48.74/16384 max error, four equal entries at the peak) against the shipped five-term one. Those claims are only checkable while the snippet is in the tree, and the same header notes which skill each lighting step came from.",
+  "verification": {
+    "files": 20,
+    "bytes": 60118,
+    "digest_sha256": "d64d2c404d7bdd798cad8d508963f36cc86d2c9142f45eda656d1b4b0f64bdc9",
+    "how": "sha256 of the concatenation of '<posix path relative to third_party/vxp-graphics-kit>\u0000<sha256(file bytes)>\n' for every file, records sorted by path. .gitattributes pins that tree with -text so a clone on any platform holds these exact bytes.",
+    "q14_snippet_sha256": "608b7ef7a821b793c597490c0add0a4e94666e0f0933f737897361e1db319af8"
+  },
+  "engine_requirements": {
+    "runtime": "none: the kit is documentation, prompts, and a header the core replaced; it is not compiled into any sample",
+    "host_preview": "snippets/host_preview/build_host.sh needs a host C compiler and writes a PPM; VXPEngine's own host gates do not use it"
+  },
+  "modification_policy": "The vendored tree is read-only. Engine-side behaviour lives in engine/coremre/src/graphics/VxpFixedQ14.cpp and tools/generate_q14_table.py; never patch the kit in place, because the digest above pins these bytes."
+}

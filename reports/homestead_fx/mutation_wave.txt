@@ -1,0 +1,9 @@
+OK  build: examples\HomesteadFX\build-arm\main\homestead_fx.vxp (55279 bytes)
+OK  boot: state=Stopped frames=110
+OK  semantics: live animating, 4 distinct card scenes, card deterministic, pen = one water toggle
+FAIL  card: golden=caa102c8a0669759d928abb0bd0e35d7d3654dcd17ae48ad31ded0598d96f943 actual=cfd625e734086cda8cc028d134d600ef0bcd9e6fa7af148f9555f4f5c86c14a9
+FAIL  card-off-2: golden=14b2bdf9e515860717a26abdc7f3b181e3b032e176f1085d5d0468c6ee21d4ef actual=d61e23b1427d7c75e2e92016401bddb735e274d3a542dce6fc89bf0d2c7cd841
+FAIL  card-off-3: golden=5f7f800b7260f564db814dc758d155dcc8e58ca9dcfd30d67126bf4e88d4316a actual=ee61698b9223bc3a995debdfc5b11073a4cca42cc91214a776e01445a2838baa
+FAIL  card-tap-back: golden=caa102c8a0669759d928abb0bd0e35d7d3654dcd17ae48ad31ded0598d96f943 actual=cfd625e734086cda8cc028d134d600ef0bcd9e6fa7af148f9555f4f5c86c14a9
+FAIL  card-again: golden=caa102c8a0669759d928abb0bd0e35d7d3654dcd17ae48ad31ded0598d96f943 actual=cfd625e734086cda8cc028d134d600ef0bcd9e6fa7af148f9555f4f5c86c14a9
+      frames kept in tmp\homestead_fx_8yxw5f7f (card*.bmp)

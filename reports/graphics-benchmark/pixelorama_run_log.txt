@@ -1,0 +1,56 @@
+VXPE GRAPHICS BENCHMARK (median per frame; host clock, not device FPS)
+2.5D billboards 120x160: 0.165 ms/frame; color buffer 38400 B; checksum C65E579F53461D10
+2.5D billboards 240x320: 0.576 ms/frame; color buffer 153600 B; checksum 32FB1BA76EC49D6D
+2.5D ground+batch 120x160: 0.211 ms/frame; color buffer 38400 B; checksum 1E6C0940283BFD9A
+2.5D ground+batch 240x320: 0.728 ms/frame; color buffer 153600 B; checksum 181D66D8710A1531
+3D textured mall 120x160: 2.331 ms/frame; color+depth 76800 B; checksum 3546E0DB097D7E6A
+3D textured mall 240x320: 8.926 ms/frame; color+depth 307200 B; checksum D6482FDA655B1378
+3D exact 120x160: 1.356 ms/frame; color+depth 76800 B; checksum AC028D139031B85B
+3D affine 120x160: 0.831 ms/frame; speedup 1.63x; changed pixels 131/19200; checksum FA62EE2864D3E09E
+3D exact 240x320: 4.662 ms/frame; color+depth 307200 B; checksum 928B59D911CE5D3E
+3D affine 240x320: 2.519 ms/frame; speedup 1.85x; changed pixels 721/76800; checksum 6432645ACF5548FE
+action2d 16x21-tile layer (86016 px): whole-tile copy 0.147 ms | 1:1 blit with flips 0.546 ms | generic resample 1.404 ms (copy 9.56x, 1:1 blit 2.57x)
+action2d game frame 240x320 (2 tile layers + 7 masked sprites + 7 bodies + camera): 0.660 ms/frame; color buffer 153600 B; checksum 24FEA0DB5764F994
+action2d simulation only (1 controller + 6 steppers + camera follow/shake): 0.004 ms
+pixel-art 16x24 masked blit (384 px, steady state): opaque copy 0.0041 ms | alpha-136 blend 0.0050 ms | alpha-136 Bayer dither 0.0041 ms | blend is 1.24x the dithered cost
+pixel-art blit pixels off the source palette in the 16x24 rect: copy 0 | alpha-136 blended 190 | alpha-136 dithered 0
+pixel-art ADD flash 16x24 at alpha 128: blended 0.0053 ms | dithered 0.0046 ms | blend is 1.14x the dithered cost
+indexed vs 565 blit (identical pixels): indexed 0.0036 ms | indexed+dither 0.0029 ms | 565 copy 0.0041 ms | 565 rescaled to 48x72 0.0568 ms
+art footprint, 2-frame 32x24 character: RGB565 plane 1536 B | indexed plane 768 B | shared 1-bit mask 96 B | palette 3 entries x 2 B
+full-screen 240x320 dusk fade over a sky gradient at alpha 136: blended 0.789 ms invents 76800 pixel colours | dithered 0.258 ms invents 0 | blend is 3.05x the dithered cost
+full-screen 240x320 sky gradient: plain 0.113 ms | Bayer-dithered 0.188 ms (+66.0%)
+palette lock 240x320 onto 32 entries, off-palette field, one pass: no cache 26.007 ms = 338.6 ns/px | cache reset per pass 0.514 ms = 6.7 ns/px | dithered, cache reset per pass 2.977 ms = 38.8 ns/px
+palette lock 240x320, warm cache on already-locked art, per pass: plain 0.520 ms | dithered 0.522 ms
+camera mapping per sprite call (1400 calls/unit): integer floor 8.1 ns | Q8 round-once 10.6 ns
+subpixel walker tick: 8.4 ns | 32-step hue-drifted ramp: 1.3 us | atlas quantise 768 px onto 32 entries: uncached 0.248 ms, cached 0.004 ms
+pixel-art fixture checksum (dithered blit + indexed blit over 4A5A): 8CDC127A32C5A4A9
+
+pixelorama A-F (median per unit, steady state; host clock, not device FPS)
+pixelorama A layer composite, 64x64 source at full coverage, ns/px (4096 px/call): copy 9.0 alpha 9.3 multiply 50.8 screen 48.6 overlay 52.5 hard_light 50.7 soft_light 60.3 difference 27.8 exclusion 40.0 subtract 27.6 divide 34.0 hue 63.7 saturation 76.9 color 81.3 luminosity 87.6
+pixelorama A marginal cost, ns/px averaged over the rectangle: copy@255 9.0 | multiply@255 51.9 luminosity@255 85.3 | multiply@136 64.2 luminosity@136 100.7 | multiply@136-dither 34.4 luminosity@136-dither 53.5
+pixelorama A single-pair helpers, ns/call: blend565 multiply 48.2 | soft_light 55.6 | luminosity 76.3 | cover565 at 136 multiply 60.8 luminosity 90.7
+pixelorama A census: 565 layer at 136 changed 4096 of 4096 px and mixed 4096 of them | indexed layer disagrees on 0 px and changed 4096 (565 63.9 ns/px vs indexed 66.2 ns/px) | dithered layer owns 2048 cells, whole-window rule says 2048, phase walk says 2048, 4096 of 4096 px match the prediction, 2048 px still exactly the backdrop, 0 px happen to equal the blended pass | unknown id 99 vs copy differs on 0 px
+pixelorama B full-screen 240x320 dithered fill at coverage 136, ns/px (76800 px): bayer2 2.0 bayer4 2.1 bayer8 2.1 bayer16 2.2 custom16 2.0 | plain fill 1.4
+pixelorama B per-helper-call ns: cell() bayer2 8.59 bayer4 8.51 bayer8 8.61 bayer16 8.54 custom16 8.56| owned() bayer2 10.13 bayer4 10.13 bayer8 10.15 bayer16 10.13 custom16 10.15
+pixelorama B census, whole-screen owned cells vs the matrix's own thresholds:
+  bayer2   cov0: drew 0 scan 0 ok | cov136: drew 57600 scan 57600 ok | cov255: drew 76800 scan 76800 ok |
+  bayer4   cov0: drew 0 scan 0 ok | cov136: drew 43200 scan 43200 ok | cov255: drew 76800 scan 76800 ok |
+  bayer8   cov0: drew 0 scan 0 ok | cov136: drew 42000 scan 42000 ok | cov255: drew 76800 scan 76800 ok |
+  bayer16  cov0: drew 0 scan 0 ok | cov136: drew 41100 scan 41100 ok | cov255: drew 76800 scan 76800 ok |
+  custom16 cov0: drew 0 scan 0 ok | cov136: drew 69900 scan 69900 ok | cov255: drew 76800 scan 76800 ok |
+pixelorama C full-screen 240x320 per pixel: gradient map 14.8 ns/px (LUT read + 2 shifts) | posterise dither 0 7.2 | posterise dither 256 7.3 | indexed plane map 2.2 ns/byte
+pixelorama C helpers, ns/call: luma709 10.51 | ramp-from-keys build (4 keys, 8 colours) 0.3 us
+pixelorama C census over a 240-wide luma sweep: gradient map uses 6 colours (ramp has 8) | posterise colors=4 plain 8 colours / 5 red codes, dithered 14 colours / 5 red codes
+pixelorama C indexed census: 24 entries resolved, plane pass vs per-byte LUT disagree on 0 of 256 bytes, 232 stale bytes pass through unchanged
+pixelorama D 24x24 masked body, ns/call: plain blit 6125.0 | outline565 w1 18062.5 (26.72 ns/px over 26x26) w2 37562.5 (47.91 ns/px over 28x28) w4 126562.5 (123.60 ns/px over 32x32) | brushes w4 diamond 126562.5 circle 168375.0 square 173312.5
+pixelorama D indexed and shadow, ns/call: outline_pal 128750.0 | shadow565 8750.0 | shadow_pal 9375.0 (body covers 330 of 576 cells)
+pixelorama D census: outline w1 outside ring 64 body px touched 0 | w4 ring 280 | inside=1 body px touched 60 | indexed ring 64 body 0 | shadow moved 109 px, ring 109, body px touched 0
+pixelorama E full-screen 240x320 recolour, steady state: tolerance 0 4.8 ns/px | tolerance 24 4.8 ns/px (band 5 x 12 x 5 codes) | match helper tolerance 0 5.65 ns/call, tolerance 24 6.16 ns/call
+pixelorama E indexed forms, steady state: palette recolour 104.25 ns/call over 24 entries | index remap scan 5.274 ns/byte over 76800 bytes
+pixelorama E census: tolerance 0 accepted 4800 px (fixture holds 4800 target px), 0 target px left, second pass moved 0 px | tolerance 24 accepted 4800 px, band names 4800 | palette form rewrote 3 entries of 3 accepted, 3 differ, plane sum 883200 before and 883200 after | index form moved 16 of the first 64 bytes, 16 of them accepted, byte 0 was 00 and is 00
+pixelorama F cursor, ns/step at a 16 ms tick: once (reset+step) 19.13 | cycle 22.99 | pingpong 23.62 | cycle inside tag attack 29.94 | duration x2 4.14
+pixelorama F helpers, ns/call: frame_duration 7.74 | legacy update 14.74 | dispatched update 27.19 | onion op fill (2 x 3 layers) 31.2
+pixelorama F one animated frame at 16x24: body only 3375.0 ns | body + 6 ghosts 29875.0 ns (+4416.7 ns per ghost)
+pixelorama F census: legacy vs dispatched agree on 129 of 129 deltas | 2000 tagged steps stayed in attack [6..9], 0 escapes | walk period 360 ms returns the cursor home: yes
+pixelorama F onion census: opacity 153 over 8 layers matches opacity/i on 8 | frame helper in range on 11 of 16 neighbours of frame 6 | window past 3 future 3, blit filled 3 past and 3 future
+pixelorama fixture checksum: A-F surfaces F4491E068E52B28E | anim sheet 12 frames x 16x24, 3 tags, durations 40..80 ms

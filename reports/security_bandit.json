@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-10-16T23:14:16Z",
+  "generated_at": "2026-10-27T23:58:32Z",
   "metrics": {
     "D:\\MRE\\VXPEngine\\app\\color_utils.py": {
       "CONFIDENCE.HIGH": 0,
@@ -1116,7 +1116,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 4086,
+      "loc": 4171,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1312,6 +1312,19 @@
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
       "loc": 1710,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\MRE\\VXPEngine\\app\\widgets\\pixel_art_templates.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 84,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1558,7 +1571,7 @@
       "SEVERITY.LOW": 114,
       "SEVERITY.MEDIUM": 2,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 43821,
+      "loc": 43990,
       "nosec": 0,
       "skipped_tests": 0
     }

@@ -1,0 +1,35 @@
+{
+  "generator": "tools/generate_q14_table.py",
+  "table": {
+    "path": "engine/coremre/src/graphics/Q14SinTable.inc",
+    "entries": 256,
+    "ctype": "int16_t",
+    "bytes": 512,
+    "scale": "Q14 (16384 = 1.0), angle 16-bit (65536 = one turn)",
+    "sha256": "ebd7bb9a3336c1604f1e046b11d0bb7eafed181cb770d39bff663c78de20a8fe"
+  },
+  "shipped_five_terms": {
+    "max_entry_error_q14": 0.76,
+    "entries_correctly_rounded": 212,
+    "max_interpolated_error_q14": 2.3,
+    "max_interpolated_error_percent": 0.014,
+    "worst_angle_16bit": 11917,
+    "worst_angle_deg": 65.46,
+    "plateau_entries_at_peak": 1
+  },
+  "kit_three_terms": {
+    "max_entry_error_q14": 47.89,
+    "entries_correctly_rounded": 104,
+    "max_interpolated_error_q14": 48.74,
+    "max_interpolated_error_percent": 0.2975,
+    "worst_angle_16bit": 48129,
+    "worst_angle_deg": 264.38,
+    "plateau_entries_at_peak": 4,
+    "source": "third_party/vxp-graphics-kit/snippets/vxp_q14.h"
+  },
+  "series": {
+    "octant_step_q16": 102944,
+    "terms": "x - x^3/6 + x^5/120 - x^7/5040 + x^9/362880",
+    "precedent": "examples/Soft3DShowcase/src/mesh.cpp:20-24"
+  }
+}

@@ -150,3 +150,21 @@ build's own frames under `reports/pocketgear/signed/` for by-eye review.
 * **The console is cp1252.** `signing_service.describe()` returns a
   diacritic-heavy Vietnamese string that arrives as mojibake through a batch
   file; scripts that print through `cmd` should stay ASCII.
+* **Repacking `coremre` does not update the IDE that builds against it.** The
+  installed IDE links its *own* bundled core: `app/vxp_runner.py:_core_package_dir()`
+  resolves `packaging/coremre/<version>` relative to the IDE root and passes
+  `-DCOREMRE_PACKAGE_DIR=<that path>`. Running `tools/pack_core.py` refreshes the
+  repository's copy only — a build launched from `C:\Program Files\VXPEngine`
+  keeps compiling the core that shipped with the installer. The symptom is a link
+  failure such as `undefined reference to 'vxpe_soft3d_mesh16_gouraud'` for a
+  function that is plainly declared in the header the compiler just accepted,
+  because an example puts `../../engine/coremre/include` on the include path while
+  linking the packaged library. Two ways to tell which copy was used: the
+  `[Core] coremre <ver> — chữ ký và toàn vẹn OK (N tệp)` line, whose `N` matches
+  whichever package the IDE verified (compare it with your freshly packed one),
+  and the `coremre.dir/...` object paths in the compile log, which spell out the
+  package root. Fix by refreshing the installed `packaging/coremre/<version>`
+  (needs admin) or by running the IDE from the repository (`run_windows.bat`).
+  `examples/Soft3DShowcase/CMakeLists.txt` now hashes the in-tree headers against
+  the package's and fails at *configure* time with the list of skewed files, so
+  this stops presenting itself as a core defect.

@@ -1,0 +1,13 @@
+vxp=D:\MRE\VXPEngine\examples\HomesteadFX\build-arm\main\homestead_fx.vxp
+seconds=34.01
+state=Stopped
+frames=109
+fps=3
+loadError=
+consoleLines=5
+--- console tail (last 60) ---
+[INFO ] [Loader] Queued D:\MRE\VXPEngine\examples\HomesteadFX\build-arm\main\homestead_fx.vxp
+[INFO ] [AudioOut] waveOut backend ready
+[INFO ] [Engine] Worker running — vm_app_log will appear here live
+[INFO ] [Launcher] App started (VM_MSG_CREATE/PAINT queued)
+[Power] simulated LCD backlight off after 15 s idle (power saving on; rendering continues)

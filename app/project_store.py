@@ -52,6 +52,8 @@ class ProjectInfo:
     package_name: str = "com.vxp.test"
     layout_version: int = 1
     template_version: str = ""
+    keep_screen_on: bool = True
+    idle_dim_seconds: int = 0
 
     @property
     def folder(self): return Path(self.path)
@@ -125,6 +127,14 @@ class ProjectStore:
         projects=[]; seen=set(); valid=set(ProjectInfo.__dataclass_fields__)
         for item in raw if isinstance(raw,list) else []:
             if not isinstance(item,dict): continue
+            # Hai nền tảng khác nhau không dùng chung registry. Entry của QEAPP /
+            # VQEAF (do IDE khác ghi vào cùng thư mục) không bao giờ là project
+            # của engine này — loại ngay, kể cả khi đường dẫn còn tồn tại, thay vì
+            # để nó lọt vào danh sách như một project MRE VXP.
+            if str(item.get("kind") or "").strip().lower() in {"qeapp", "qen"}:
+                continue
+            if "VQEAF" in str(item.get("framework") or "").upper():
+                continue
             norm={k:v for k,v in item.items() if k in valid}
             # compat: legacy projects may only have package_name; map it to app_name
             if "app_name" not in norm and "package_name" in item:
@@ -273,11 +283,15 @@ class ProjectStore:
         # Mỗi project có một App ID riêng do engine cấp (máy retail yêu cầu id khác 0).
         app_id=generate_app_id(self.reserved_app_ids())
         aspect="4:3" if vw > vh else "3:4"
+        keep_screen_on=bool(kwargs.get("keep_screen_on", True))
+        try: idle_dim_seconds=max(0, int(kwargs.get("idle_dim_seconds", 0) or 0))
+        except (TypeError, ValueError): idle_dim_seconds=0
         project=ProjectInfo(name=project_name, path=str(project_dir.resolve()), created_at=now, modified_at=now,
                             preview_variant=abs(hash(str(project_dir)))%6, app_name=app, developer=developer,
                             ram_kb=ram_kb, api_list=api_list, template_key=tk, app_id=app_id,
                             viewport_width=vw, viewport_height=vh, aspect_ratio=aspect,
-                            platform=f"MRE VXP ({vw}x{vh})", package_name=pkg_name)
+                            platform=f"MRE VXP ({vw}x{vh})", package_name=pkg_name,
+                            keep_screen_on=keep_screen_on, idle_dim_seconds=idle_dim_seconds)
         self._write_template(project)
         return self.upsert(project)
     def register_existing(self, path):
@@ -316,6 +330,9 @@ class ProjectStore:
                 app_id=validate_app_id(candidate); break
             except (ValueError, TypeError): continue
         template=data.get("template", "blank")
+        power=data.get("power") or {}
+        try: idle_dim_seconds=max(0, int(power.get("idle_dim_seconds", 0) or 0))
+        except (TypeError, ValueError): idle_dim_seconds=0
         info=ProjectInfo(name=str(name), path=str(root), created_at=data.get("created_at") or now, modified_at=now,
                          app_name=data.get("app_name") or self.app_name_from_project(str(name)),
                          developer=data.get("developer") or "VXPstore",
@@ -326,7 +343,9 @@ class ProjectStore:
                          viewport_height=int(pick("viewport_height", screen.get("height", 320), int)),
                          package_name=data.get("package_name") or self.package_from_project_name(str(name)),
                          layout_version=max(1, int(pick("layout_version", 1, int))),
-                         template_version=str(data.get("template_version", "") or ""))
+                         template_version=str(data.get("template_version", "") or ""),
+                         keep_screen_on=bool(power.get("keep_screen_on", True)),
+                         idle_dim_seconds=idle_dim_seconds)
         info.aspect_ratio="4:3" if info.viewport_width > info.viewport_height else "3:4"
         info.platform=f"MRE VXP ({info.viewport_width}x{info.viewport_height})"
         return info
@@ -336,9 +355,44 @@ class ProjectStore:
         project.layout_version=manager.layout_version
         project.template_version=manager.version
         purge_signing_artifacts(project.folder)
-        self._patch_cmake(project); self._patch_scripts(project); self._write_descriptor(project)
+        self._patch_cmake(project); self._patch_scripts(project)
+        self._write_power_config(project)
+        self._write_descriptor(project)
         if project.template_key=="blank": self._strip_to_blank(project)
         manager.finalize(project.folder,copied,initialize=True)
+    def _write_power_config(self, project):
+        """Ghi mặc định VxpPower vào src/vxp_power_config.h của project.
+
+        File này là seed: template không ghi đè khi sync, nên cài đặt dự án
+        vẫn giữ nguyên qua các bản template mới. main.c đọc macro bằng
+        __has_include, project cũ chưa có file vẫn build với mặc định."""
+        header=project.folder/"src"/"vxp_power_config.h"
+        if not header.parent.exists(): return
+        try: seconds=max(0, int(project.idle_dim_seconds))
+        except (TypeError, ValueError): seconds=0
+        keep=int(bool(project.keep_screen_on))
+        text=(
+            "/* VxpPower defaults for this project. Regenerated by the IDE project settings;\n"
+            " * edit the options there instead of hand-tuning this file. */\n"
+            "#ifndef VXP_POWER_CONFIG_H\n"
+            "#define VXP_POWER_CONFIG_H\n\n"
+            "/* 1 = the player gets \"keep screen on\" by default; 0 = the platform timeout\n"
+            " * applies until the player enables it in the app's settings. */\n"
+            f"#define VXP_POWER_KEEP_ON_DEFAULT {keep}\n\n"
+            "/* Release keep-on after this many ms without key or pen activity. 0 keeps the\n"
+            " * screen on for as long as the app is in the foreground. */\n"
+            f"#define VXP_POWER_IDLE_LIMIT_MS {seconds * 1000}u\n\n"
+            "#endif\n"
+        )
+        header.write_text(text, encoding="utf-8")
+    def update_power_settings(self, project, keep_screen_on, idle_dim_seconds):
+        """Cập nhật cài đặt giữ sáng từ IDE: header cho build + descriptor."""
+        project.keep_screen_on=bool(keep_screen_on)
+        try: project.idle_dim_seconds=max(0, int(idle_dim_seconds))
+        except (TypeError, ValueError): project.idle_dim_seconds=0
+        self._write_power_config(project)
+        self._write_descriptor(project)
+        return self.touch(project)
     @staticmethod
     def _template_manager():
         template_dir=Path(__file__).resolve().parent.parent/"template_blank"
@@ -391,7 +445,7 @@ class ProjectStore:
         project.descriptor.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
     def _descriptor_payload(self, project):
         orientation="Landscape" if project.viewport_width > project.viewport_height else "Portrait"
-        payload={"format":"VXPEngine VXP Project","format_version":2,"engine_version":ENGINE_VERSION,"name":project.name,"app_name":project.app_name,"developer":project.developer,"template":project.template_key,"template_version":project.template_version,"layout_version":project.layout_version,"created_at":project.created_at,"modified_at":project.modified_at,"screen":{"width":project.viewport_width,"height":project.viewport_height,"type":f"MRE QVGA {orientation}"},"mre":{"sdk_version":"3.0","api":project.api_list,"ram_kb":project.ram_kb,"imsi":project.imsi}}
+        payload={"format":"VXPEngine VXP Project","format_version":2,"engine_version":ENGINE_VERSION,"name":project.name,"app_name":project.app_name,"developer":project.developer,"template":project.template_key,"template_version":project.template_version,"layout_version":project.layout_version,"created_at":project.created_at,"modified_at":project.modified_at,"screen":{"width":project.viewport_width,"height":project.viewport_height,"type":f"MRE QVGA {orientation}"},"mre":{"sdk_version":"3.0","api":project.api_list,"ram_kb":project.ram_kb,"imsi":project.imsi},"power":{"keep_screen_on":bool(getattr(project,"keep_screen_on",True)),"idle_dim_seconds":max(0,int(getattr(project,"idle_dim_seconds",0) or 0))}}
         if project.descriptor.exists():     # giữ các trường lạ do bản khác ghi thêm
             try:
                 old=json.loads(project.descriptor.read_text(encoding="utf-8"))

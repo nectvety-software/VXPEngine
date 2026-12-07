@@ -7,6 +7,12 @@
 # (and the tree is read-only upstream code, so it must not be rewritten).
 third_party/agent-sprite-forge/** -text
 
+# Vendored VXP Graphics Kit: same deal. verification.digest_sha256 in
+# third_party/VENDOR-vxp-graphics-kit.json is computed over the bytes in the
+# attached archive, and the kit's README is UTF-8 Vietnamese, which already
+# loses meaning under a lossy conversion - never let eol normalisation touch it.
+third_party/vxp-graphics-kit/** -text
+
 # Never let the auto-detection above treat image data as text: a `text` rule
 # matching a whole directory silently stripped one CR byte out of the PNGs in
 # engine/coremre/tests/data/sprite_forge, which is a corrupt asset, not a

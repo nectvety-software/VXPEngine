@@ -53,6 +53,7 @@ from widgets.home_page import HomePage
 from widgets.icons import app_icon, icon
 from widgets.log_format import append_colored_log
 from widgets.new_project_dialog import NewProjectDialog
+from widgets.project_settings_dialog import ProjectSettingsDialog
 from widgets.keyframe_editor import KeyframeEditorWindow
 from widgets.library_import import LibraryImportDialog
 from widgets.panel_frame import PanelFrame
@@ -871,6 +872,11 @@ class MainWindow(QWidget):
         env_list_action.triggered.connect(self._show_environment_list)
         settings_menu.addAction(env_list_action)
         settings_menu.addSeparator()
+        project_settings_action = QAction(
+            icon("fa5s.sliders-h"), "Cài đặt dự án…", self
+        )
+        project_settings_action.triggered.connect(self._edit_project_settings)
+        settings_menu.addAction(project_settings_action)
         refresh_assets_action = QAction(icon("fa5s.folder-open"), "Làm mới tài nguyên Assets", self)
         refresh_assets_action.setShortcut("F5")
         refresh_assets_action.triggered.connect(self._refresh_project_assets)
@@ -1018,6 +1024,38 @@ class MainWindow(QWidget):
             self.home_page.set_projects(self.project_store.load())
             self._open_project(project)
             return
+
+    def _edit_project_settings(self) -> None:
+        if self.current_project is None:
+            NoticeDialog(
+                "Chưa mở dự án",
+                "Hãy mở một dự án trước khi chỉnh cài đặt chạy.",
+                self,
+            ).exec()
+            return
+        dialog = ProjectSettingsDialog(
+            self.current_project.name,
+            self.current_project.keep_screen_on,
+            self.current_project.idle_dim_seconds,
+            self,
+        )
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        try:
+            self.current_project = self.project_store.update_power_settings(
+                self.current_project,
+                dialog.keep_screen_on,
+                dialog.idle_dim_seconds,
+            )
+        except (OSError, ValueError) as error:
+            NoticeDialog("Không thể lưu cài đặt dự án", str(error), self, error=True).exec()
+            return
+        keep = "bật" if self.current_project.keep_screen_on else "tắt"
+        idle = self.current_project.idle_dim_seconds
+        self._append_console(
+            f"[Cài đặt dự án] Giữ màn hình: {keep} • tự nhả: "
+            + (f"{idle} giây" if idle > 0 else "không")
+        )
 
     def _open_project_folder(self) -> None:
         remembered = str(self._settings.value("projects/last_browse_directory", "") or "").strip()

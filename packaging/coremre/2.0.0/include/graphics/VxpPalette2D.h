@@ -156,6 +156,23 @@ void vxpe_pal_remap(VxpePalette2D* out, const VxpePalette2D* src,
 uint16_t vxpe_pal_shift565(uint16_t color565, int16_t hue_q10,
                            uint16_t sat_q8, uint16_t val_q8);
 
+/*
+ * The core's one HLS model, exposed so the blend module's hue/saturation/
+ * colour/luminosity modes split and re-join components on exactly the same
+ * definition the ramp and shift paths use. Two HLS models in one frame read as
+ * colour drift, the same way two dither matrices read as noise.
+ * Hue is Q10 turns (1024 = 360 degrees); saturation and luminance are 0..255
+ * with luminance = (max + min) / 2.
+ */
+typedef struct VxpeHls {
+    int16_t h_q10;
+    uint8_t s;
+    uint8_t l;
+} VxpeHls;
+
+void vxpe_pal_hls(uint16_t color565, VxpeHls* out);
+uint16_t vxpe_pal_from_hls(const VxpeHls* hls);
+
 /* Build an n-step ramp (n <= VXPE_PALETTE_MAX) from one base colour. Returns the
  * number of steps written, or 0 for invalid arguments. */
 int vxpe_pal_ramp(uint16_t* out, int n, uint16_t base565, const VxpeRamp2D* cfg);

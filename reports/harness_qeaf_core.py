@@ -8,7 +8,8 @@ the package is only usable by the engine that produced it.
 
 Default (headless) checks:
   * tools/verify_core.py accepts the selected package (RSA signature + per-file
-    SHA-256), and the package really carries the headers the sample includes -
+    SHA-256), and the package really carries the headers the sample includes plus
+    the ones the newest core release ships -
     two packages can share a version string with different contents, so the
     manifest digest is what identifies one
   * every archived VXPQeaf framebuffer still matches its VXPEmu golden pixel for
@@ -21,7 +22,10 @@ Default (headless) checks:
 
 `--build` adds the cross-build: VXPQeaf's tools/build_core_app.ps1 configures the
 sample with -DCOREMRE_PACKAGE_DIR (never the engine work tree) and produces a
-.vxp whose size is compared with the recorded one.
+.vxp whose digest is compared with the recorded one *only when the recorded one
+came from the same package manifest*; a new core release re-baselines instead of
+failing, and a digest change under an unchanged manifest is a real
+non-determinism bug.
 
 `--live` additionally boots that .vxp on VXPQeaf through tools/run_core_app.ps1,
 presses key 7 to freeze the card and captures the framebuffer from the emulator
@@ -60,6 +64,10 @@ STATE = REPORTS / "integration.json"
 REQUIRE = [
     "include/graphics/VxpPalette2D.h",
     "include/graphics/VxpSubpix2D.h",
+    "include/graphics/VxpBlend2D.h",
+    "include/graphics/VxpToneMap2D.h",
+    "include/graphics/VxpOutline2D.h",
+    "include/graphics/VxpAnim2D.h",
     "include/action2d/VxpTilemap2D.h",
 ]
 
@@ -130,7 +138,8 @@ def check_signature(pkg: Path) -> None:
 def check_headers(pkg: Path) -> None:
     missing = [h for h in REQUIRE if not (pkg / h).is_file()]
     if missing:
-        fail(f"package {pkg} lacks headers the sample includes: {', '.join(missing)}")
+        fail(f"package {pkg} lacks headers the sample and the current core "
+             f"release need: {', '.join(missing)}")
     else:
         ok(f"package carries all {len(REQUIRE)} required headers")
 
@@ -215,25 +224,40 @@ def build_against_package(pkg: Path) -> dict | None:
     if proc.returncode != 0 or not vxp.is_file():
         fail("package cross-build failed:\n" + tail + "\n" + proc.stderr[-800:])
         return None
+    manifest_prefix = sha256(pkg / "manifest.json")[:16]
     info = {
         "vxp": vxp.as_posix(),
         "bytes": vxp.stat().st_size,
         "sha256": sha256(vxp),
         "seconds": round(time.time() - started, 1),
         "package": pkg.as_posix(),
+        "package_manifest": manifest_prefix,
     }
-    ok(f"clean cross-build produced {vxp.name} ({info['bytes']} B in {info['seconds']} s)")
+    ok(f"clean cross-build produced {vxp.name} ({info['bytes']} B in {info['seconds']} s) "
+       f"from package manifest {manifest_prefix}")
     previous = {}
     if STATE.is_file():
         try:
             previous = json.loads(STATE.read_text(encoding="utf-8")).get("package_build", {})
         except (ValueError, OSError):
             previous = {}
-    if previous.get("sha256") and previous["sha256"] != info["sha256"]:
-        fail("package cross-build is not reproducible: sha256 "
-             f"{previous['sha256'][:16]}... -> {info['sha256'][:16]}...")
+    # "Reproducible" means the same *inputs* give the same bytes. A new core
+    # release changes the inputs on purpose, so the recorded digest is only a
+    # comparison when the package manifest is still the one that produced it -
+    # otherwise every release trips a gate that is really asking a different
+    # question, and a genuine non-determinism bug hides inside the expected
+    # churn it just caused.
+    if previous.get("sha256") and previous.get("package_manifest") == manifest_prefix:
+        if previous["sha256"] != info["sha256"]:
+            fail("same package manifest, different .vxp digest: the cross-build is "
+                 f"not deterministic ({previous['sha256'][:16]}... -> "
+                 f"{info['sha256'][:16]}...)")
+        else:
+            ok("cross-build reproduced the recorded .vxp digest for this manifest")
     elif previous.get("sha256"):
-        ok("cross-build reproduced the recorded .vxp digest")
+        ok(f"package manifest changed ({previous.get('package_manifest', '?')[:16]} -> "
+           f"{manifest_prefix}), so {previous['sha256'][:16]}... -> "
+           f"{info['sha256'][:16]}... is a new baseline, not a regression")
     return info
 
 

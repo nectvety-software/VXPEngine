@@ -1,0 +1,25 @@
+{
+  "vxp": "pixelorama_lab.vxp",
+  "vxp_bytes": 121619,
+  "screen": "240x320",
+  "boot": {
+    "state": "Stopped",
+    "frames": "65",
+    "fps": "1",
+    "seconds": "34.083"
+  },
+  "note": "Static card of examples/PixeloramaLab: all six Pixelorama arms at their canonical option, then each arm replaced by its identity with digits 1..6 (card-off-N). card-tapA/card-tap-back are the pen proof (one tap on panel A = the key-1 substitution, a second tap restores the card); card-again re-enters the card after a live tour and must equal card. Regenerate with `python reports/harness_pixelorama_lab.py --update`. The live-* frames are deliberately not goldens: the readout prints the tick and arm F prints the animation cursor, so they change every frame by design and only have to differ from each other.",
+  "frames": {
+    "card": "b8e7ef6b5ee1aeff94f3917461f426e5c30b94af7b8a84f8e45f8b1bfa01b2bc",
+    "card-off-1": "e6469917a3b3f675bd68e9b2ca32b54d51a04c210807153a371739d4800ae472",
+    "card-off-2": "b765105e6070ea69d40e0a2921f54fcb6986f4335cf6bba399c3188e7b478c36",
+    "card-off-3": "97b70a8de55f5371dbb73607cddb7ba526877fd91b3e8c2f4b9cb9181d4eea17",
+    "card-off-4": "9d3d5bade0b2c58666936c1f176474fd36b3fcfd9c26bd7e59af650776c77573",
+    "card-off-5": "d4019d45fb5e5a32e93d54a224e55e9c0b862f1fa02af8e8686e93240cfe9b03",
+    "card-off-6": "83d6379993bb25799cf2f47a416a35e88e9a70409686f984aa311ae790cf29ae",
+    "card-again": "b8e7ef6b5ee1aeff94f3917461f426e5c30b94af7b8a84f8e45f8b1bfa01b2bc",
+    "card-tapA": "e6469917a3b3f675bd68e9b2ca32b54d51a04c210807153a371739d4800ae472",
+    "card-tap-back": "b8e7ef6b5ee1aeff94f3917461f426e5c30b94af7b8a84f8e45f8b1bfa01b2bc",
+    "card-off-1-restored": "b8e7ef6b5ee1aeff94f3917461f426e5c30b94af7b8a84f8e45f8b1bfa01b2bc"
+  }
+}
